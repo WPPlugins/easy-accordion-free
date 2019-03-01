@@ -1,316 +1,240 @@
 <?php
-/*
-Plugin Name: Easy Accordion Free
-Plugin URI: http://shapedplugin.com/plugin/easy-accordion-pro
-Description: This plugin will enable accordion features in your wordpress site. 
-Author: ShapedPlugin
-Author URI: http://shapedplugin.com
-Version: 1.2
-*/
+/**
+ * Plugin name: Easy Accordion
+ * Plugin URI:  https://shapedplugin.com
+ * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
+ * Author:      ShapedPlugin
+ * Author URI:  https://shapedplugin.com
+ * Version:     2.0.0
+ * Text Domain: easy-accordion-free
+ * Domain Path: /languages/
+ *
+ * @package easy-accordion-free
+ * */
 
-/* Adding Latest jQuery from Wordpress */
-function lazy_p_wp_accordion_free_jquery() {
-	wp_enqueue_script('jquery');
-}
-add_action('init', 'lazy_p_wp_accordion_free_jquery');
-
-/*Some Set-up*/
-define('LAZY_P_WP_ACCORDION_FREE', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' );
-
-
-
-/* Including all files */
-function lazy_p_wp_accordion_free_files() {
-wp_enqueue_script('lazy-p-accordion-main-js', LAZY_P_WP_ACCORDION_FREE.'js/jquery.beefup.min.js', array('jquery'), 1.0, true);
-wp_enqueue_style('lazy--p-accordion-main-css', LAZY_P_WP_ACCORDION_FREE.'css/style.css');
-}
-add_action( 'wp_enqueue_scripts', 'lazy_p_wp_accordion_free_files' );
-
-
-
-function easy_accordion_free_wrapper( $atts, $content = null  ) {
-
-	extract( shortcode_atts( array(
-		'id' => ''
-	), $atts ) );
-
-	
-	
-	return '
-		<script type="text/javascript">
-			jQuery(document).ready(function() {
-				jQuery(".easy_accordion_single'.$id.' .single_accordion").beefup({
-					openSingle : true,
-					trigger: ".ea-item-head",
-					content: ".ea-item-body",
-					openClass : "ea-item-expand",
-					animation : "slide",
-					openSpeed : "200",
-					closeSpeed : "200",
-					scroll : false
-				});
-			});
-		</script>
-		
-		<div id="ea_one" class="easy_accordion_wrapper easy_accordion_single'.$id.' '.$id.'">'.do_shortcode($content).'</div>
-		
-	';
-}	
-add_shortcode('efaccordion', 'easy_accordion_free_wrapper');
-
-function easy_accordion_free_items( $atts, $content = null  ) {
-
-	extract( shortcode_atts( array(
-		'title' => '',
-		'text' => '',
-	), $atts ) );
-
-	return '
-	<div class="single_accordion">
-		<h2 class="ea-item-head">'.$title.'</h2>
-		<div class="ea-item-body">'.$text.'</div>		
-	</div>
-	';
-}	
-add_shortcode('efitems', 'easy_accordion_free_items');
-
-
-
-// Registering Custom post
-add_action( 'init', 'wap_accordion_free_create_custom_post' );
-function wap_accordion_free_create_custom_post() {
-	register_post_type( 'eaf-items',
-		array(
-			'labels' => array(
-				'name' => __( 'Accordion Items' ),
-				'singular_name' => __( 'Accordion Item' ),
-				'add_new_item' => __( 'Add New Accordion Item' )
-			),
-			'public' => true,
-			'supports' => array('title', 'editor', 'custom-fields', 'thumbnail'),
-			'has_archive' => true,
-			'rewrite' => array('slug' => 'accordion-item'),
-		)
-	);
-	
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
 }
 
+/**
+ * The main class.
+ */
+class SP_EASY_ACCORDION_FREE {
+	/**
+	 * The loader that's responsible for maintaining and registering all hooks that power
+	 * the plugin.
+	 *
+	 * @since    2.0.0
+	 * @access   protected
+	 * @var      Easy_Accordion_Free_Loader    $loader    Maintains and registers all hooks for the plugin.
+	 */
+	public $loader;
+	/**
+	 * Currently plugin version.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @var string
+	 */
+	public $version = '2.0.0';
 
+	/**
+	 * The name of the plugin.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @var string
+	 */
+	public $plugin_name = 'easy-accordion-free';
 
-
-// Accordion form shortcode
-function wap_accordion_items_shortcode($atts){
-	extract( shortcode_atts( array(
-		'id' => '01',		
-		'items' => '10',		
-	), $atts, 'wcp_testimonial' ) );
-	
-    $q = new WP_Query(
-        array('posts_per_page' => -1, 'post_type' => 'eaf-items')
-        );	
-
-			
-	$list = '
-	
-		<script type="text/javascript">
-			jQuery(document).ready(function() {
-				jQuery(".easy_accordion_single'.$id.' .single_accordion").beefup({
-					openSingle : true,
-					trigger: ".ea-item-head",
-					content: ".ea-item-body",
-					openClass : "ea-item-expand",
-					animation : "slide",
-					openSpeed : "200",
-					closeSpeed : "200",
-					scroll : false
-				});
-			});
-		</script>		
-	
-		<div id="ea_one" class="easy_accordion_wrapper easy_accordion_single'.$id.'">	
-		
-	';
-	while($q->have_posts()) : $q->the_post();
-		$idd = get_the_ID();
-		$content_main = do_shortcode(get_the_content());
-		$content_autop = wpautop(trim($content_main));
-		
-
-		
-		$list .= '
-		
-		
-		<div class="single_accordion">
-			<h2 class="ea-item-head">' .do_shortcode( get_the_title() ). '</h2>
-			<div class="ea-item-body">' .do_shortcode( $content_autop ). '</div>		
-		</div>	
-		
-
-		'; 		
-
- 		
-	endwhile;
-	$list.= '</div>';
-	
-	
-	wp_reset_query();
-	return $list;
-}
-add_shortcode('eaf_items', 'wap_accordion_items_shortcode');	
-
-
-
-// Hooks your functions into the correct filters
-function eaf_add_mce_button() {
-	// check user permissions
-	if ( !current_user_can( 'edit_posts' ) && !current_user_can( 'edit_pages' ) ) {
-		return;
+	/**
+	 * Plugin textdomain.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @var string
+	 */
+	public $domain = 'easy-accordion-free';
+	/**
+	 * Plugin file.
+	 *
+	 * @var string
+	 */
+	private $file = __FILE__;
+	/**
+	 * Holds class object
+	 *
+	 * @var   object
+	 * @since 2.0.0
+	 */
+	private static $instance;
+	/**
+	 * Initialize the SP_EASY_ACCORDION_FREE() class
+	 *
+	 * @since  2.0.0
+	 * @return object
+	 */
+	public static function init() {
+		if ( ! isset( self::$instance ) && ! ( self::$instance instanceof SP_EASY_ACCORDION_FREE ) ) {
+			self::$instance = new SP_EASY_ACCORDION_FREE();
+			self::$instance->setup();
+		}
+		return self::$instance;
 	}
-	// check if WYSIWYG is enabled
-	if ( 'true' == get_user_option( 'rich_editing' ) ) {
-		add_filter( 'mce_external_plugins', 'eadf_add_tinymce_plugin' );
-		add_filter( 'mce_buttons', 'eaff_register_mce_button' );
+	/**
+	 * Define the core functionality of the plugin.
+	 *
+	 * Set the plugin name and the plugin version that can be used throughout the plugin.
+	 * Load the dependencies, define the locale, and set the hooks for the admin area and
+	 * the public-facing side of the site.
+	 *
+	 * @since 2.0.0
+	 */
+	public function setup() {
+		$this->define_constants();
+		$this->includes();
+		$this->load_dependencies();
+		$this->set_locale();
+		$this->define_admin_hooks();
+		$this->define_common_hooks();
+	}
+	/**
+	 * Define constant if not already set
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param string      $name Define constant.
+	 * @param string|bool $value Define constant.
+	 */
+	public function define( $name, $value ) {
+		if ( ! defined( $name ) ) {
+			define( $name, $value );
+		}
+	}
+
+	/**
+	 * Define constants
+	 *
+	 * @since 2.0.0
+	 */
+	public function define_constants() {
+		$this->define( 'SP_EA_VERSION', $this->version );
+		$this->define( 'SP_PLUGIN_NAME', $this->plugin_name );
+		$this->define( 'SP_EA_PATH', plugin_dir_path( __FILE__ ) );
+		$this->define( 'SP_EA_URL', plugin_dir_url( __FILE__ ) );
+		$this->define( 'SP_EA_BASENAME', plugin_basename( __FILE__ ) );
+		$this->define( 'SP_EA_INCLUDES', SP_EA_PATH . '/includes' );
+	}
+	/**
+	 * Register all of the hooks related to the admin area functionality
+	 * of the plugin.
+	 *
+	 * @since    2.0.0
+	 * @access   private
+	 */
+	private function define_admin_hooks() {
+
+		$plugin_admin = new Easy_Accordion_Free_Admin( SP_PLUGIN_NAME, SP_EA_VERSION );
+
+		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_admin_styles' );
+		$this->loader->add_filter( 'post_updated_messages', $plugin_admin, 'eap_updated_messages', 10, 2 );
+		$this->loader->add_filter( 'manage_sp_easy_accordion_posts_columns', $plugin_admin, 'filter_accordion_admin_column' );
+
+		$this->loader->add_action(
+			'manage_sp_easy_accordion_posts_custom_column', $plugin_admin,
+			'display_accordion_admin_fields', 10, 2
+		);
+		$this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'sp_eap_review_text', 10, 2 );
+		$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'after_easy_accodion_row_meta', 10, 4 );
+		$this->loader->add_action( 'activated_plugin', $plugin_admin, 'sp_ea_redirect_after_activation', 10, 2 );
+		// Help Page.
+		$help_page = new Easy_Accordion_Free_Help( SP_PLUGIN_NAME, SP_EA_VERSION );
+		$this->loader->add_action( 'admin_menu', $help_page, 'help_admin_menu', 40 );
+		$this->loader->add_filter( 'plugin_action_links', $help_page, 'add_plugin_action_links', 10, 2 );
+	}
+		/**
+		 * Define the locale for this plugin for internationalization.
+		 *
+		 * Uses the Easy_Accordion_Free_I18n class in order to set the domain and to register the hook
+		 * with WordPress.
+		 *
+		 * @since    2.0.0
+		 * @access   private
+		 */
+	private function set_locale() {
+
+		$plugin_i18n = new Easy_Accordion_Free_I18n();
+
+		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+
+	}
+	/**
+	 * Register common hooks.
+	 *
+	 * @since 2.0.0
+	 * @access private
+	 */
+	private function define_common_hooks() {
+		$plugin_cpt = new Easy_Accordion_Free_Post_Type( $this->plugin_name, $this->version );
+		$this->loader->add_action( 'init', $plugin_cpt, 'easy_accordion_post_type', 10 );
+	}
+		/**
+		 * Included required files.
+		 *
+		 * @return void
+		 */
+	public function includes() {
+		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-loader.php';
+		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-post-types.php';
+		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-i18n.php';
+		require_once SP_EA_PATH . 'admin/views/eap-mce-button/button.php';
+		require_once SP_EA_PATH . '/public/views/scripts.php';
+		require_once SP_EA_PATH . '/admin/class-easy-accordion-free-admin.php';
+		require_once SP_EA_PATH . '/admin/views/help.php';
+		require_once SP_EA_PATH . '/admin/views/meta-box/sp-framework.php';
+		require_once SP_EA_PATH . '/public/views/class-easy-accordion-free-shortcode.php';
+		require_once SP_EA_PATH . '/public/views/deprecated/shortcode-deprecated.php';
+	}
+	/**
+	 * Load the required dependencies for this plugin.
+	 *
+	 * Include the following files that make up the plugin:
+	 *
+	 * - Easy_Accordion_Free_Loader. Orchestrates the hooks of the plugin.
+	 * - Easy_Accordion_Free_i18n. Defines internationalization functionality.
+	 * - Easy_Accordion_Free_Admin. Defines all hooks for the admin area.
+	 * - Easy_Accordion_Free_Public. Defines all hooks for the public side of the site.
+	 *
+	 * Create an instance of the loader which will be used to register the hooks
+	 * with WordPress.
+	 *
+	 * @since    2.0.0
+	 * @access   private
+	 */
+	private function load_dependencies() {
+		$this->loader = new Easy_Accordion_Free_Loader();
+
+	}
+	/**
+	 * Run the loader to execute all of the hooks with WordPress.
+	 *
+	 * @since    2.0.0
+	 */
+	public function run() {
+		$this->loader->run();
 	}
 }
-add_action('admin_head', 'eaf_add_mce_button');
 
-// Declare script for new button
-function eadf_add_tinymce_plugin( $plugin_array ) {
-	$plugin_array['my_mce_button'] = plugin_dir_url( __FILE__ ) .'/js/mce-button.js';
-	return $plugin_array;
+/**
+ * Main instance of Easy Accordion
+ *
+ * Returns the main instance of the Easy Accordion.
+ *
+ * @since 2.0.0
+ */
+function sp_ea() {
+	$plugin = SP_EASY_ACCORDION_FREE::init();
+	$plugin->loader->run();
 }
-
-// Register new button in the editor
-function eaff_register_mce_button( $buttons ) {
-	array_push( $buttons, 'my_mce_button' );
-	return $buttons;
-}
-
-
-
-
-
-
-function add_eafree_options_framwrork()  
-{  
-	add_options_page('Purchase Easy Accordion Pro for cool features', '', 'manage_options', 'eaf-settings','eaf_options_framwrork');  
-}  
-add_action('admin_menu', 'add_eafree_options_framwrork');
-
-
-
-if ( is_admin() ) : // Load only if we are viewing an admin page
-
-
-
-// Function to generate options page
-function eaf_options_framwrork() {
-?>
-
-
-	
-<div class="wrap">
-	<style type="text/css">
-		.welcome-panel-column p{padding-right:20px}
-		.installing_message h2{background: none repeat scroll 0 0 green;
-color: #fff;
-line-height: 30px;
-padding: 20px;
-text-align: center;}
-	</style>
-	<div class="installing_message">
-		<h2>Thank you for installing our free plugin</h2>
-	</div>
-	
-
-	<div class="welcome-panel" id="welcome-panel">
-		
-		<div class="welcome-panel-content">
-			<h3>Want some cool features of this plugin?</h3>
-			<p class="about-description">We've added more features in our premium version of this plugin. Let see some amazing features.</p>
-	<div class="welcome-panel-column-container">
-		<div class="welcome-panel-column">
-			<h4>Accordion from post & it’s category</h4>
-			<p>You can insert accordion from general post. Also, you can embed accordion from custom category too. You can limit how many items will show.</p>
-			<a href="http://shapedplugin.com/demo/easy-accordion-pro/" target="_blank" class="button button-primary">See Demo</a>
-		</div>
-		
-		<div class="welcome-panel-column">
-			<h4>Accordion from custom post & its taxonomy</h4>
-			<p>You can insert accordion in any custom post too! Like WooCommerce product or contact forms. You can embed them from custom taxonomy too!</p>
-			<a href="http://shapedplugin.com/demo/easy-accordion-pro/" target="_blank" class="button button-primary">See Demo</a>
-		</div>
-		
-		<div class="welcome-panel-column welcome-panel-last">
-			<h4>Three amazing themes</h4>
-			<p>In premium version of this plugin, you are ready to use three amazing theme for accordion. We are planning to add more theme in that premium version.</p>
-			<a href="http://shapedplugin.com/demo/easy-accordion-pro/" target="_blank" class="button button-primary">See Demo</a>
-		</div>
-	</div>
-	
-	<div class="welcome-panel-column-container">
-		
-		<div class="welcome-panel-column">
-			<h4>UNLIMITED colors Supported</h4>
-			<p>Match the accordion with your website’s color scheme without any problem. You can add colors in accordion. Its very easy to add your theme color scheme in your accordion. You can use color name or HEX code.</p>
-			<a href="http://shapedplugin.com/demo/easy-accordion-pro/" target="_blank" class="button button-primary">See Demo</a>
-		</div>
-		
-		<div class="welcome-panel-column">
-			<h4>Accordion timer & other settings</h4>
-			<p>You can control accordion time & it’s effect. Currently supported fade & slide effect. You can change accordion time as well. Its very easy to add.</p>
-			<a href="http://shapedplugin.com/demo/easy-accordion-pro/" target="_blank" class="button button-primary">See Demo</a>
-		</div>
-		
-		<div class="welcome-panel-column welcome-panel-last">
-			<h4>& more ....</h4>
-			<p>There are many more function in premium version. Why you so late? Just purchase premium version & Enable awesome features in your wordpress website.</p>
-			<a href="http://shapedplugin.com/plugin/easy-accordion-pro" target="_blank" class="button button-primary">Buy Premium Version Now.</a>
-		</div>
-		
-	</div>
-
-	<br/><br/>
-		
-		<div class="pr-eap-button" style="text-align: center; margin-bottom: 20px; margin-top: 140px; ">
-			<h3>Cool! you are ready to enable those features in only $15. </h3>
-			<p class="about-description">Watch demo before purchase. I know you like the demos. Thanks for reading features. Good luck with creating accordions in your wordpress site.</p>
-
-			<a href="http://shapedplugin.com/plugin/easy-accordion-pro/" class="button button-primary button-hero">Buy Premium Version Now. Only $15</a><br/><br/>
-		</div>
-	
-	
-		</div>
-	</div>
-
-
-</div>
-	
-
-
-	<?php
-}
-
-
-
-endif;  // EndIf is_admin()
-
-
-register_activation_hook(__FILE__, 'easy_accordion_free_activate');
-add_action('admin_init', 'easy_accordion_free_redirect');
-
-function easy_accordion_free_activate() {
-    add_option('easy_accordion_free_do_activation_redirect', true);
-}
-
-function easy_accordion_free_redirect() {
-    if (get_option('easy_accordion_free_do_activation_redirect', false)) {
-        delete_option('easy_accordion_free_do_activation_redirect');
-        if(!isset($_GET['activate-multi']))
-        {
-            wp_redirect("options-general.php?page=eaf-settings");
-        }
-    }
-}
-
-?>
+sp_ea();

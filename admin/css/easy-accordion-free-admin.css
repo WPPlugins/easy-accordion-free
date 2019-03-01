@@ -1,0 +1,49 @@
+#adminmenu .menu-icon-sp_easy_accordion .wp-menu-image img {
+    width: 20px;
+    padding: 4px 0;
+    margin-top: 4px;
+}
+
+/* Help Page */
+.sp-eap-text-center{
+    text-align: center;
+}
+div.sp-eap-help .wp-badge{
+    border: none;
+    background: url(../img/wpcp-icon-256.png) right no-repeat;
+    background-size: 80px 80px;
+    box-shadow: none;
+    height: auto;
+    top: -75px;
+}
+
+div.sp-eap-help .headline-feature.feature-video iframe{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+div.sp-eap-help .feature-section .sp-eap-feature{
+    background-color: #fff;
+    padding: 20px 20px;
+    border: 1px solid #ddd;
+}
+div.sp-eap-help .feature-section .sp-eap-feature h3{
+    font-size: 16px;
+    margin-top: 18px;
+}
+
+div.sp-eap-help .feature-section i.sp-eap-font-icon{
+    font-size: 30px;
+    display: block;
+    color: #fd946f;
+    font-family: fontawesome;
+    font-style: normal;
+}
+@media (max-width: 500px) {
+    div.sp-eap-help .wp-badge {
+        background-position-x: center;
+        top: 0;
+    }
+}
