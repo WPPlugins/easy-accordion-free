@@ -261,6 +261,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.1 - Mar 01, 2019 =
+* Fix: WordPress 5.1 compatible issue.
+
 = 2.0.0 - Feb 15, 2019 =
 * New: New Improved Admin Dashboard UI.
 * New: One Customizable Default Theme.

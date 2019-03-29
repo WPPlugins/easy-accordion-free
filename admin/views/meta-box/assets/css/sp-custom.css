@@ -40,7 +40,6 @@
 	margin-right: 7px;
 }
 
-
 #sp_eap_shortcode_options.postbox {
 	border: none;
 	-webkit-box-shadow: none;
@@ -54,7 +53,6 @@
 #sp_eap_shortcode_options > .hndle.ui-sortable-handle {
  display: none;
 }
-
 
 .eapro_shortcode .eapro-col-lg-3 .selectable,
 .sp-field-notice .sp-notice.sp-front-end-shortcode .eapro-sc-code.selectable{
@@ -163,6 +161,24 @@ div.sp-eap-help.about-wrap h1 {
 	font-size: 2.6em;
 }
 
+.about-wrap.sp-eap-help .about-text{
+    min-height: 60px;
+}
+.about-wrap.sp-eap-help hr {
+    order: 0;
+    height: 0;
+    margin: 0;
+    border-top: 1px solid rgba(0,0,0,.1);
+}
+div.sp-eap-help .headline-feature.feature-video {
+    position: relative;
+    margin: 40px 0;
+    padding-bottom: 56.25%;
+    width: 100%;
+    max-width: 100%;
+    height: 0;
+    text-align: center;
+}
 div.sp-eap-help .headline-feature.feature-video iframe {
 	position: absolute;
 	top: 0;
