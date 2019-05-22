@@ -34,6 +34,13 @@ $options[] = array(
 	// Begin fields.
 	'fields' => array(
 		array(
+			'id'      => 'eap_data_remove',
+			'type'    => 'checkbox',
+			'title'   => __( 'Remove Data when Uninstall?', 'easy-accordion-pro' ),
+			'desc'    => __( 'Check this box if you would like Easy Accordion Pro to completely remove all of its data when the plugin is deleted.', 'easy-accordion-pro' ),
+			'default' => false,
+		),
+		array(
 			'type'    => 'subheading',
 			'content' => __( 'Enqueue or Dequeue CSS', 'easy-accordion-free' ),
 		),
@@ -57,7 +64,7 @@ $options[] = array(
 	'fields' => array(
 
 		array(
-			'id'    => 'custom_css',
+			'id'    => 'ea_custom_css',
 			'type'  => 'textarea',
 			'title' => __( 'Custom CSS', 'easy-accordion-free' ),
 			'desc'  => __( 'Type your custom CSS.', 'easy-accordion-free' ),

@@ -53,19 +53,19 @@ $options[] = array(
 					'title'           => __( 'Accordion', 'easy-accordion-free' ),
 					'button_title'    => 'Add Accordion',
 					'wrap_class'      => 'eap_accordion_content_wrapper',
-					'accordion_title' => 'Accordion',
+					'accordion_title' => 'Item',
 					'fields'          => array(
 						array(
 							'id'         => 'accordion_content_title',
 							'type'       => 'text',
 							'wrap_class' => 'eap_accordion_content_source',
-							'title'      => __( 'Accordion Title', 'easy-accordion-free' ),
+							'title'      => __( 'Title', 'easy-accordion-free' ),
 						),
 						array(
 							'id'         => 'accordion_content_description',
 							'type'       => 'wysiwyg',
 							'wrap_class' => 'eap_accordion_content_source',
-							'title'      => __( 'Accordion Description', 'easy-accordion-free' ),
+							'title'      => __( 'Description', 'easy-accordion-free' ),
 							'settings'   => array(
 								'textarea_rows' => 10,
 								'tinymce'       => true,
@@ -157,8 +157,8 @@ $options[] = array(
 				),
 				array(
 					'id'      => 'eap_mutliple_collapse',
-					'type'    => 'switcher',
-					'title'   => __( 'Enable Collapsible', 'easy-accordion-free' ),
+					'type'    => 'checkbox',
+					'title'   => __( 'Collapsible', 'easy-accordion-free' ),
 					'desc'    => __( 'Check to open multiple accordions together.', 'easy-accordion-free' ),
 					'default' => false,
 				),
@@ -194,6 +194,13 @@ $options[] = array(
 					'after'      => __( '(px)', 'easy-accordion-free' ),
 					'default'    => 200,
 					'dependency' => array( 'eap_accordion_layout|eap_accordion_fillspace', '==|==', 'vertical|true' ),
+				),
+				array(
+					'id'      => 'eap_preloader',
+					'type'    => 'switcher',
+					'title'   => __( 'Preloader', 'easy-accordion-pro' ),
+					'desc'    => __( 'Accordion will be hidden until page load completed.', 'easy-accordion-pro' ),
+					'default' => false,
 				),
 			), // End: fields.
 		), // End: Accordion section.
@@ -354,13 +361,13 @@ $options[] = array(
 				),
 				array(
 					'type'    => 'subheading',
-					'content' => __( 'Accordion Title & Description', 'easy-accordion-free' ),
+					'content' => __( 'Accordion Item Title & Description', 'easy-accordion-free' ),
 				),
 				array(
 					'id'         => 'eap_border_css',
 					'type'       => 'border',
-					'title'      => __( 'Accordion Border', 'easy-accordion-free' ),
-					'desc'       => __( 'Set accordion border. Defualt value is 1px.', 'easy-accordion-free' ),
+					'title'      => __( 'Item Border', 'easy-accordion-free' ),
+					'desc'       => __( 'Set Item border. Defualt value is 1px.', 'easy-accordion-free' ),
 					'default'    => array(
 						'width' => 1,
 						'style' => 'solid',
@@ -420,7 +427,7 @@ $options[] = array(
 			'fields' => array(
 				array(
 					'type'    => 'pronotice',
-					'content' => __( 'These Typography (840+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Pro Version</a> only.', 'wp-carousel-free' ),
+					'content' => __( 'These Typography (840+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Pro Version</a> only.', 'easy-accordion-free' ),
 				),
 				array(
 					'id'         => 'section_title_font_load',
@@ -463,15 +470,15 @@ $options[] = array(
 				array(
 					'id'      => 'eap_title_font_load',
 					'type'    => 'switcher',
-					'title'   => __( 'Load Accordion Title Font', 'easy-accordion-free' ),
-					'desc'    => __( 'On/Off google font for the  accordion title.', 'easy-accordion-free' ),
+					'title'   => __( 'Load Item Title Font', 'easy-accordion-free' ),
+					'desc'    => __( 'On/Off google font for the  accordion item title.', 'easy-accordion-free' ),
 					'default' => true,
 				),
 				array(
 					'id'           => 'eap_title_typography',
 					'type'         => 'typography_advanced',
-					'title'        => __( 'Accordion Title Font', 'easy-accordion-free' ),
-					'desc'         => __( 'Set title font properties.', 'easy-accordion-free' ),
+					'title'        => __( 'Item Title Font', 'easy-accordion-free' ),
+					'desc'         => __( 'Set item title font properties.', 'easy-accordion-free' ),
 					'default'      => array(
 						'family'    => 'Open Sans',
 						'variant'   => '600',
@@ -491,15 +498,15 @@ $options[] = array(
 				array(
 					'id'      => 'eap_desc_font_load',
 					'type'    => 'switcher',
-					'title'   => __( 'Load Accordion Description Font', 'easy-accordion-free' ),
-					'desc'    => __( 'On/Off google font for the accordion description.', 'easy-accordion-free' ),
+					'title'   => __( 'Load Item Description Font', 'easy-accordion-free' ),
+					'desc'    => __( 'On/Off google font for the accordion item description.', 'easy-accordion-free' ),
 					'default' => true,
 				),
 				array(
 					'id'           => 'eap_content_typography',
 					'type'         => 'typography_advanced',
-					'title'        => __( 'Accordion Description Font', 'easy-accordion-free' ),
-					'desc'         => __( 'Set Accordion Description font properties.', 'easy-accordion-free' ),
+					'title'        => __( 'Item Description Font', 'easy-accordion-free' ),
+					'desc'         => __( 'Set item Description font properties.', 'easy-accordion-free' ),
 					'default'      => array(
 						'family'    => 'Open Sans',
 						'variant'   => '500',
@@ -517,7 +524,7 @@ $options[] = array(
 				),
 			), // end: fields
 		), // end: Typography section
-							// end: a section
+		// end: a section
 		array(
 			'name'   => 'sp_eap_upgrade_area',
 			'title'  => __( 'Upgrade to Pro', 'easy-accordion-free' ),

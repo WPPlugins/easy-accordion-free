@@ -5,6 +5,7 @@ jQuery(function ($) {
         var _this = $(this);
         var ea_active = _this.data('ea-active');
         var ea_mode = _this.data('ea-mode');
+        var preloader = _this.data('preloader'); 
         if (ea_mode === 'vertical') {
             if (ea_active === 'ea-click') {
                 $("#" + accordion_id).each(function () {
@@ -20,6 +21,9 @@ jQuery(function ($) {
                             e.stopPropagation();
                         })
                     });
+                });
+                $("#" + accordion_id + " > .card .ea-header a ").click(function (event) {
+                    event.preventDefault();
                 });
             }
             if (ea_active === 'ea-hover') {
@@ -43,6 +47,13 @@ jQuery(function ($) {
                     e.stopPropagation();
                 })
             };
+        }
+        if ( preloader === 1 ) {
+            var preloader_id = $('.accordion-preloader').attr('id');
+            jQuery(window).load(function () {
+                jQuery('#' + preloader_id).animate({ opacity: 0, }, 500).remove();
+                jQuery('#' + accordion_id).find('.card').animate({ opacity: 1 }, 500);
+            });
         }
     });
 });

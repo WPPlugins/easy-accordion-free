@@ -16,7 +16,7 @@ class SP_EAP_Framework extends SP_EAP_Framework_Abstract {
 	 * @access public
 	 * @var string
 	 */
-	public $unique = SP_OPTION;
+	public $unique = SP_EAP_OPTION;
 
 	/**
 	 *
@@ -72,7 +72,7 @@ class SP_EAP_Framework extends SP_EAP_Framework_Abstract {
 		if ( ! empty( $this->options ) ) {
 
 			$this->sections   = $this->get_sections();
-			$this->get_option = get_option( SP_OPTION );
+			$this->get_option = get_option( SP_EAP_OPTION );
 			$this->addAction( 'admin_init', 'settings_api' );
 			$this->addAction( 'admin_menu', 'admin_menu' );
 
@@ -233,10 +233,10 @@ class SP_EAP_Framework extends SP_EAP_Framework_Abstract {
 
 		do_action( 'sp_validate_save_after', $request );
 
-		// set transient
+		// set transient.
 		$transient_time = ( sp_language_defaults() !== false ) ? 30 : 10;
 		set_transient(
-			'sp-framework-transient', array(
+			'sp-eap-framework-transient', array(
 				'errors'     => $add_errors,
 				'section_id' => $section_id,
 			), $transient_time
@@ -298,7 +298,7 @@ class SP_EAP_Framework extends SP_EAP_Framework_Abstract {
 	// option page html output
 	public function admin_page() {
 
-		$transient  = get_transient( 'sp-framework-transient' );
+		$transient  = get_transient( 'sp-eap-framework-transient' );
 		$has_nav    = ( count( $this->options ) <= 1 ) ? ' sp-show-all' : '';
 		$section_id = ( ! empty( $transient['section_id'] ) ) ? $transient['section_id'] : $this->sections[0]['name'];
 		$section_id = sp_get_var( 'sp-section', $section_id );

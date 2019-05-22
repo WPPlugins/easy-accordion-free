@@ -261,6 +261,13 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.2 - Mar 29, 2019 =
+* Fix: Custom CSS issue.
+* New: IE10+, Edge, Tablet, iPhone & All browser support.
+* New: Remove Data when Uninstall.
+* New: Accordion Preloader.
+* Improved: Title tag changed h2 to h3.
+
 = 2.0.1 - Mar 01, 2019 =
 * Fix: WordPress 5.1 compatible issue.
 

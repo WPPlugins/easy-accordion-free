@@ -63,7 +63,7 @@ if ( ! function_exists( 'sp_export_options' ) ) {
 		header( 'Pragma: no-cache' );
 		header( 'Expires: 0' );
 
-		echo sp_encode_string( get_option( SP_OPTION ) );
+		echo sp_encode_string( get_option( SP_EAP_OPTION ) );
 
 		die();
 	}

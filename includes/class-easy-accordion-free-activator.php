@@ -21,7 +21,6 @@
  */
 class Easy_Accordion_Free_Activator {
 
-
 	/**
 	 * Easy Accordion Free activator.
 	 *

@@ -147,7 +147,7 @@ abstract class SP_EAP_Framework_Options extends SP_EAP_Framework_Abstract {
 
 		$out = '';
 
-		if ( ( isset( $this->field['debug'] ) && $this->field['debug'] === true ) || ( defined( 'SP_OPTIONS_DEBUG' ) && SP_OPTIONS_DEBUG ) ) {
+		if ( ( isset( $this->field['debug'] ) && $this->field['debug'] === true ) || ( defined( 'SP_EAP_OPTIONS_DEBUG' ) && SP_EAP_OPTIONS_DEBUG ) ) {
 
 			$value = $this->element_value();
 
@@ -160,7 +160,7 @@ abstract class SP_EAP_Framework_Options extends SP_EAP_Framework_Abstract {
 			$out .= "\n\n";
 			$out .= '<strong>' . __( 'USAGE', 'easy-accordion-free' ) . ':</strong>';
 			$out .= "\n";
-			$out .= ( isset( $this->field['id'] ) ) ? "sp_get_option( '" . $this->field['id'] . "' );" : '';
+			$out .= ( isset( $this->field['id'] ) ) ? "sp_eap_get_option( '" . $this->field['id'] . "' );" : '';
 
 			if ( ! empty( $value ) ) {
 				$out .= "\n\n";
@@ -175,12 +175,12 @@ abstract class SP_EAP_Framework_Options extends SP_EAP_Framework_Abstract {
 
 		}
 
-		if ( ( isset( $this->field['debug_light'] ) && $this->field['debug_light'] === true ) || ( defined( 'SP_OPTIONS_DEBUG_LIGHT' ) && SP_OPTIONS_DEBUG_LIGHT ) ) {
+		if ( ( isset( $this->field['debug_light'] ) && $this->field['debug_light'] === true ) || ( defined( 'SP_EAP_OPTIONS_DEBUG_LIGHT' ) && SP_EAP_OPTIONS_DEBUG_LIGHT ) ) {
 
 			$out .= '<pre>';
 			$out .= '<strong>' . __( 'USAGE', 'easy-accordion-free' ) . ':</strong>';
 			$out .= "\n";
-			$out .= ( isset( $this->field['id'] ) ) ? "sp_get_option( '" . $this->field['id'] . "' );" : '';
+			$out .= ( isset( $this->field['id'] ) ) ? "sp_eap_get_option( '" . $this->field['id'] . "' );" : '';
 			$out .= "\n";
 			$out .= '<strong>' . __( 'ID', 'easy-accordion-free' ) . ':</strong>';
 			$out .= "\n";

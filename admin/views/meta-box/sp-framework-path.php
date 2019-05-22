@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 defined( 'SP_EAP_F_VERSION' ) || define( 'SP_EAP_F_VERSION', '1.1.0' );
-defined( 'SP_OPTION' ) || define( 'SP_OPTION', '_sp_options' );
+defined( 'SP_EAP_OPTION' ) || define( 'SP_EAP_OPTION', '_sp_eap_options' );
 
 
 if ( ! function_exists( 'sp_eap_get_path_locate' ) ) {
@@ -127,12 +127,12 @@ if ( ! function_exists( 'sp_eap_locate_template' ) ) {
  * @since 1.0.0
  * @version 1.0.0
  */
-if ( ! function_exists( 'sp_get_option' ) ) {
-	function sp_get_option( $option_name = '', $default = '' ) {
+if ( ! function_exists( 'sp_eap_get_option' ) ) {
+	function sp_eap_get_option( $option_name = '', $default = '' ) {
 
-		$options = apply_filters( 'sp_get_option', get_option( SP_OPTION ), $option_name, $default );
+		$options = apply_filters( 'sp_eap_get_option', get_option( SP_EAP_OPTION ), $option_name, $default );
 
-		if ( ! empty( $option_name ) && ! empty( $options[ $option_name ] ) ) {
+		if ( isset( $option_name ) && isset( $options[ $option_name ] ) ) {
 			return $options[ $option_name ];
 		} else {
 			return ( ! empty( $default ) ) ? $default : null;
@@ -151,11 +151,11 @@ if ( ! function_exists( 'sp_get_option' ) ) {
 if ( ! function_exists( 'sp_set_option' ) ) {
 	function sp_set_option( $option_name = '', $new_value = '' ) {
 
-		$options = apply_filters( 'sp_set_option', get_option( SP_OPTION ), $option_name, $new_value );
+		$options = apply_filters( 'sp_set_option', get_option( SP_EAP_OPTION ), $option_name, $new_value );
 
 		if ( ! empty( $option_name ) ) {
 			$options[ $option_name ] = $new_value;
-			update_option( SP_OPTION, $options );
+			update_option( SP_EAP_OPTION, $options );
 		}
 
 	}
@@ -170,7 +170,7 @@ if ( ! function_exists( 'sp_set_option' ) ) {
  */
 if ( ! function_exists( 'sp_get_all_option' ) ) {
 	function sp_get_all_option() {
-		return get_option( SP_OPTION );
+		return get_option( SP_EAP_OPTION );
 	}
 }
 
@@ -183,7 +183,7 @@ if ( ! function_exists( 'sp_get_all_option' ) ) {
  */
 if ( ! function_exists( 'sp_get_multilang_option' ) ) {
 	function sp_get_multilang_option( $option_name = '', $default = '' ) {
-		$value     = sp_get_option( $option_name, $default );
+		$value     = sp_eap_get_option( $option_name, $default );
 		$languages = sp_language_defaults();
 		$default   = $languages['default'];
 		$current   = $languages['current'];
@@ -388,4 +388,4 @@ if ( ! function_exists( 'sp_get_locale' ) ) {
  * @since 1.0.0
  * @version 1.0.0
  */
-load_textdomain( 'sp-framework', SP_EAP_F_DIR . '/languages/' . sp_get_locale() . '.mo' );
+load_textdomain( 'sp-framework', SP_EAP_F_DIR . '/languages/' . sp_get_locale() . '.pot' );

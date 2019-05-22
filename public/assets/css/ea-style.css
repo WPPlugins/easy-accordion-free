@@ -1,4 +1,4 @@
-* {
+.sp-easy-accordion * {
     box-sizing: border-box;
     padding: 0;
     margin: 0
@@ -17,11 +17,11 @@
     outline: none
 }
 
-.sp-easy-accordion h3:before {
+.sp-easy-accordion .ea-header:before {
     content: none
 }
 
-.sp-easy-accordion h3 {
+.sp-easy-accordion .ea-header {
     margin-top: 0
 }
 
