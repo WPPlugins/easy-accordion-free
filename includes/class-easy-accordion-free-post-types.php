@@ -99,7 +99,7 @@ class Easy_Accordion_Free_Post_Type {
 				'show_ui'             => true,
 				'show_in_admin_bar'   => false,
 				'menu_position'       => apply_filters( 'sp_easy_accordion_menu_position', 116 ),
-				'menu_icon'           => SP_EA_URL . '/admin/img/icon32.png',
+				'menu_icon'           => SP_EA_URL . '/admin/img/ea-icon.svg',
 				'rewrite'             => false,
 				'query_var'           => false,
 				'supports'            => array(

@@ -27,15 +27,9 @@ jQuery(function ($) {
                 });
             }
             if (ea_active === 'ea-hover') {
-                $("#" + accordion_id + " > .card").hover(
-                    function (e) {
-                        $(this).children(".sp-collapse").spcollapse("show");
-                        e.stopPropagation();
-                    }, function (e) {
-                        $(this).children(".sp-collapse").spcollapse("hide");
-                        e.stopPropagation();
-                    }
-                );
+                $("#" + accordion_id + " > .card").mouseover(function () {
+                    $(this).children(".sp-collapse").spcollapse("show");
+                });
                 $("#" + accordion_id + " > .card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
                     $(this).parent(".card").removeClass("ea-expand");
                     $(this).siblings(".ea-header").find(".ea-expand-icon").addClass('fa-plus').removeClass('fa-minus');
@@ -48,7 +42,7 @@ jQuery(function ($) {
                 })
             };
         }
-        if ( preloader === 1 ) {
+        if ( preloader == 1 ) {
             var preloader_id = $('.accordion-preloader').attr('id');
             jQuery(window).load(function () {
                 jQuery('#' + preloader_id).animate({ opacity: 0, }, 500).remove();

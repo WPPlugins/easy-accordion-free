@@ -46,7 +46,12 @@ class Easy_Accordion_Free_Help {
 	 */
 	public function help_admin_menu() {
 		add_submenu_page(
-			'edit.php?post_type=sp_easy_accordion', __( 'Easy Accordion Help', 'easy-accordion-free' ), __( 'Help', 'easy-accordion-free' ), 'manage_options', 'eap_help', array(
+			'edit.php?post_type=sp_easy_accordion',
+			__( 'Easy Accordion Help', 'easy-accordion-free' ),
+			__( 'Help', 'easy-accordion-free' ),
+			'manage_options',
+			'eap_help',
+			array(
 				$this,
 				'help_page_callback',
 			)
@@ -66,8 +71,9 @@ class Easy_Accordion_Free_Help {
         <div class="wrap about-wrap sp-eap-help">
 			<p class="about-text">' . esc_html__(
 		'Thank you for installing Easy Accordion! You\'re now running the most popular Easy Accordion plugin.
-			This video will help you get started with the plugin.', 'easy-accordion-free'
-		) . '</p>
+			This video will help you get started with the plugin.',
+    'easy-accordion-free'
+) . '</p>
 						<div class="wp-badge"></div>
 
 			<hr>

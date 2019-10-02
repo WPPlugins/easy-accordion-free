@@ -5,7 +5,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 // Load LCP file.
 require_once 'plugin-main.php';
 
-if ( true == ( sp_eap_get_option( 'eap_data_remove', false ) ) ) {
+if ( true == ( eap_get_option( 'eap_data_remove', false ) ) ) {
 	// Delete Accordions and shortcodes.
 	global $wpdb;
 	$wpdb->query( "DELETE FROM wp_posts WHERE post_type = 'sp_easy_accordion'" );
@@ -13,16 +13,16 @@ if ( true == ( sp_eap_get_option( 'eap_data_remove', false ) ) ) {
 	$wpdb->query( 'DELETE FROM wp_term_relationships WHERE object_id NOT IN (SELECT id FROM wp_posts)' );
 
 	// Remove option.
-	delete_option( '_sp_eap_options' );
+	delete_option( 'sp_eap_settings' );
 	delete_option( '_transient_timeout_sp-eap-framework-transient' );
 	delete_option( '_transient_sp-eap-framework-transient' );
 	delete_option( '_transient_timeout_eapro-metabox-transient' );
 	delete_option( '_transient_eapro-metabox-transient' );
 
 	// Remove options in Multisite.
-	delete_site_option( '_sp_eap_options' );
-	delete_site_option( '_transient_timeout_sp-eap-framework-transient' );
-	delete_site_option( '_transient_sp-eap-framework-transient' );
+	delete_site_option( 'sp_eap_settings' );
+	delete_site_option( '_transient_timeout_spf-eap-framework-transient' );
+	delete_site_option( '_transient_spf-eap-framework-transient' );
 	delete_site_option( '_transient_timeout_eapro-metabox-transient' );
 	delete_site_option( '_transient_eapro-metabox-transient' );
 }

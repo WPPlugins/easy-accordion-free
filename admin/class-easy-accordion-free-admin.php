@@ -35,6 +35,11 @@ class Easy_Accordion_Free_Admin {
 	 * @return void
 	 */
 	public function enqueue_admin_styles() {
+		$current_screen        = get_current_screen();
+		$the_current_post_type = $current_screen->post_type;
+		if ( 'sp_easy_accordion' === $the_current_post_type ) {
+			wp_enqueue_style( 'font-awesome', SP_EA_URL . 'public/assets/css/font-awesome.min.css', array(), SP_EA_VERSION, 'all' );
+		}
 		wp_enqueue_style( SP_PLUGIN_NAME . 'admin', SP_EA_URL . 'admin/css/easy-accordion-free-admin.css', array(), SP_EA_VERSION, 'all' );
 	}
 
@@ -68,10 +73,10 @@ class Easy_Accordion_Free_Admin {
 	 * @return statement
 	 */
 	public function filter_accordion_admin_column() {
-		$admin_columns['cb']             = '<input type="checkbox" />';
-		$admin_columns['title']          = __( 'Accordion Title', 'easy-accordion-free' );
-		$admin_columns['shortcode']      = __( 'Shortcode', 'easy-accordion-free' );
-		$admin_columns['date']           = __( 'Date', 'easy-accordion-free' );
+		$admin_columns['cb']        = '<input type="checkbox" />';
+		$admin_columns['title']     = __( 'Accordion Title', 'easy-accordion-free' );
+		$admin_columns['shortcode'] = __( 'Shortcode', 'easy-accordion-free' );
+		$admin_columns['date']      = __( 'Date', 'easy-accordion-free' );
 
 		return $admin_columns;
 	}

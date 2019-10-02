@@ -3,7 +3,7 @@
 		editor.addButton('sp_mce_button', {
 			text: false,
             icon: false,
-            image: url + '/icon32.png',
+            image: url + '/ea-icon.svg',
             tooltip: 'Easy Accordion',
             onclick: function () {
                 editor.windowManager.open({
