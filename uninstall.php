@@ -14,6 +14,7 @@ if ( true == ( eap_get_option( 'eap_data_remove', false ) ) ) {
 
 	// Remove option.
 	delete_option( 'sp_eap_settings' );
+	delete_option( 'sp_eafree_review_notice_dismiss' );
 	delete_option( '_transient_timeout_sp-eap-framework-transient' );
 	delete_option( '_transient_sp-eap-framework-transient' );
 	delete_option( '_transient_timeout_eapro-metabox-transient' );
@@ -21,6 +22,7 @@ if ( true == ( eap_get_option( 'eap_data_remove', false ) ) ) {
 
 	// Remove options in Multisite.
 	delete_site_option( 'sp_eap_settings' );
+	delete_site_option( 'sp_eafree_review_notice_dismiss' );
 	delete_site_option( '_transient_timeout_spf-eap-framework-transient' );
 	delete_site_option( '_transient_spf-eap-framework-transient' );
 	delete_site_option( '_transient_timeout_eapro-metabox-transient' );

@@ -45,6 +45,9 @@ if ( ! class_exists( 'SP_EAP_Field_image_select' ) ) {
 					echo '<div class="spf--sibling ' . $pro_only . ' spf--image' . $active . '">';
 					echo '<img src="' . $option['image'] . '" alt="img-' . $num++ . '" />';
 					echo '<input ' . $pro_only . ' type="' . $type . '" name="' . $this->field_name( $extra ) . '" value="' . $key . '"' . $this->field_attributes() . $checked . '/>';
+					if ( ! empty( $option['option_name'] ) ) {
+						echo '<p><b>' . $option['option_name'] . '</b></p>';
+					}
 					echo '</div>';
 				}
 

@@ -5,7 +5,7 @@
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.0.3
+ * Version:     2.0.4
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -37,7 +37,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.0.3';
+	public $version = '2.0.4';
 
 	/**
 	 * The name of the plugin.
@@ -173,8 +173,12 @@ class SP_EASY_ACCORDION_FREE {
 	 * @access private
 	 */
 	private function define_common_hooks() {
-		$plugin_cpt = new Easy_Accordion_Free_Post_Type( $this->plugin_name, $this->version );
+		$plugin_cpt           = new Easy_Accordion_Free_Post_Type( $this->plugin_name, $this->version );
+		$plugin_review_notice = new Easy_Accordion_Free_Review( SP_PLUGIN_NAME, SP_EA_VERSION );
 		$this->loader->add_action( 'init', $plugin_cpt, 'easy_accordion_post_type', 10 );
+
+		$this->loader->add_action( 'admin_notices', $plugin_review_notice, 'display_admin_notice' );
+		$this->loader->add_action( 'wp_ajax_sp-eafree-never-show-review-notice', $plugin_review_notice, 'dismiss_review_notice' );
 	}
 	/**
 	 * Included required files.
@@ -192,7 +196,7 @@ class SP_EASY_ACCORDION_FREE {
 		require_once SP_EA_PATH . '/admin/views/eafree-metabox/classes/setup.class.php';
 		require_once SP_EA_PATH . '/admin/views/metabox-config.php';
 		require_once SP_EA_PATH . '/admin/views/option-config.php';
-		// require_once SP_EA_PATH . '/admin/views/meta-box/sp-framework.php';
+		require_once SP_EA_PATH . '/admin/views/notices/review.php';
 		require_once SP_EA_PATH . '/public/views/class-easy-accordion-free-shortcode.php';
 		require_once SP_EA_PATH . '/public/views/deprecated/shortcode-deprecated.php';
 	}

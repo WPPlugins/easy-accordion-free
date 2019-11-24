@@ -72,19 +72,19 @@ class Easy_Accordion_Free_Post_Type {
 		$labels = apply_filters(
 			'sp_easy_accordion_post_type_labels',
 			array(
-				'name'               => esc_html_x( 'All Accordions', 'easy-accordion-free' ),
+				'name'               => esc_html_x( 'Accordion Groups', 'easy-accordion-free' ),
 				'singular_name'      => esc_html_x( 'Accordion', 'easy-accordion-free' ),
 				'add_new'            => esc_html__( 'Add New', 'easy-accordion-free' ),
-				'add_new_item'       => esc_html__( 'Add New Accordion', 'easy-accordion-free' ),
-				'edit_item'          => esc_html__( 'Edit Accordion', 'easy-accordion-free' ),
+				'add_new_item'       => esc_html__( 'Add Accordion Group', 'easy-accordion-free' ),
+				'edit_item'          => esc_html__( 'Edit Accordion Group', 'easy-accordion-free' ),
 				'new_item'           => esc_html__( 'New Accordion', 'easy-accordion-free' ),
 				'view_item'          => esc_html__( 'View Accordion', 'easy-accordion-free' ),
-				'search_items'       => esc_html__( 'Search Accordion', 'easy-accordion-free' ),
+				'search_items'       => esc_html__( 'Search Accordion Group', 'easy-accordion-free' ),
 				'not_found'          => esc_html__( 'No WP Accordion found.', 'easy-accordion-free' ),
 				'not_found_in_trash' => esc_html__( 'No WP Accordion found in trash.', 'easy-accordion-free' ),
 				'parent_item_colon'  => esc_html__( 'Parent Item:', 'easy-accordion-free' ),
 				'menu_name'          => esc_html__( 'Easy Accordion', 'easy-accordion-free' ),
-				'all_items'          => esc_html__( 'All Accordions', 'easy-accordion-free' ),
+				'all_items'          => esc_html__( 'Accordion Groups', 'easy-accordion-free' ),
 			)
 		);
 

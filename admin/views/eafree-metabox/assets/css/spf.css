@@ -397,8 +397,8 @@ WP Carousel Pro Custom CSS.
   float: left;
   width: 225px;
   border-right: 1px solid #cecece;
-    margin-right: -1px;
-    box-sizing: border-box;
+  margin-right: -1px;
+  box-sizing: border-box;
 }
 
 #sp_eap_shortcode_options .spf-nav ul li {
@@ -839,10 +839,6 @@ WP Carousel Pro Custom CSS.
   position: relative;
   padding: 22px 30px;
 }
-
-/* .spf-field+.spf-field:not(.hidden) {
-  border-top: 1px solid #eee;
-} */
 
 .spf-field p:first-child {
   margin-top: 0;
@@ -1671,8 +1667,8 @@ WP Carousel Pro Custom CSS.
   max-width: 100%;
   margin: 0 5px 5px 0;
   vertical-align: bottom;
-  outline-offset: -3px;
-  outline: 3px solid transparent;
+  outline-offset: -2px;
+  outline: 2px solid transparent;
   background-color: #fff;
   user-select: none;
   -webkit-user-select: none;
@@ -1681,7 +1677,10 @@ WP Carousel Pro Custom CSS.
   -webkit-transition: all 0.2s;
   transition: all 0.2s;
 }
-
+.spf-field-image_select .spf--sibling.spf--image  p{
+  text-align: center;
+  margin-top: 5px;
+}
 .spf-field-image_select .disabled.spf--image img {
   opacity: 0.9;
 }
@@ -1703,13 +1702,30 @@ WP Carousel Pro Custom CSS.
   line-height: 15px;
   opacity: 0;
   color: #fff;
-  background-color: #222;
+  background-color: #52b3d9;
   transition: opacity .2s;
+} 
+.spf-field-image_select .spf--active.spf--image:before {
+  opacity: 1;
+  background-color: #52b3d9;
+}
+.spf-field-image_select .spf--sibling:nth-of-type(2).spf--image:after {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  color: #a5a5a5;
+  background-color: #e0e0e0;
+  font-weight: 500;
+  padding: 0 4px;
+  content: 'PRO';
+  text-align: center;
+  font-size: 8px;
 }
 
-.spf-field-image_select .spf--active {
-  outline-color: #52b3d9;
+.spf-field-image_select .spf--active img{
+  outline: 2px solid #52b3d9;
   box-shadow: none;
+  outline-offset: -2px;
 }
 
 .spf-field-image_select img {
@@ -2318,19 +2334,16 @@ WP Carousel Pro Custom CSS.
   opacity: 1;
 }
 
-.spf-field-switcherf .spf--active .spf--off,
-.spf-field-switcher .spf--active .spf--off {
+.spf-field-switcherf .spf--active .spf--off, .spf-field-switcher .spf--active .spf--off {
   opacity: 0;
 }
 
-.spf-field-switcherf .spf--active .spf--ball,
-.spf-field-switcher .spf--active .spf--ball {
+.spf-field-switcherf .spf--active .spf--ball, .spf-field-switcher .spf--active .spf--ball {
   left: 100%;
   margin-left: -28px;
 }
 
-.spf-field-switcherf .spf--label,
-.spf-field-switcher .spf--label {
+.spf-field-switcherf .spf--label, .spf-field-switcher .spf--label {
   float: left;
   margin-top: 4px;
   margin-left: 8px;
@@ -2338,8 +2351,7 @@ WP Carousel Pro Custom CSS.
   color: #999;
 }
 
-.spf-field-switcherf input,
-.spf-field-switcher input {
+.spf-field-switcherf input, .spf-field-switcher input {
   display: none;
 }
 
@@ -5064,12 +5076,14 @@ div#sp_eap_shortcode_options {
     max-width: 100%;
   }
 }
+
 /* preloader */
+
 #sp_eap_shortcode_options .spf-wrapper {
-	min-height: 200px;
-	z-index: 9999;
-	background-image: url('../img/preloader.gif');
-	background-repeat: no-repeat; 
-	background-color: #fff;
+  min-height: 200px;
+  z-index: 10;
+  background-image: url('../img/preloader.gif');
+  background-repeat: no-repeat;
+  background-color: #fff;
   background-position: center;
 }

@@ -43,7 +43,7 @@ SP_EAP::createSection(
 			array(
 				'id'       => 'eap_data_remove',
 				'type'     => 'checkbox',
-				'title'    => __( 'Remove Data when Uninstall', 'easy-accordion-free' ),
+				'title'    => __( 'Clean-up Data on Deletion', 'easy-accordion-free' ),
 				'subtitle' => __( 'Check this box if you would like Easy Accordion to completely remove all of its data when the plugin is deleted.', 'easy-accordion-free' ),
 				'default'  => false,
 			),
@@ -52,11 +52,14 @@ SP_EAP::createSection(
 				'content' => __( 'Enqueue or Dequeue CSS', 'easy-accordion-free' ),
 			),
 			array(
-				'id'       => 'eap_dequeue_fa_css',
-				'type'     => 'switcher',
-				'title'    => __( 'Font Awesome CSS', 'easy-accordion-free' ),
-				'subtitle' => __( 'On/off the switch to enqueue/dequeue font awesome CSS.', 'easy-accordion-free' ),
-				'default'  => true,
+				'id'         => 'eap_dequeue_fa_css',
+				'type'       => 'switcher',
+				'title'      => __( 'Font Awesome CSS', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Switch to enqueue/dequeue font awesome CSS.', 'easy-accordion-free' ),
+				'default'    => true,
+				'text_on'    => __( 'enqueue', 'easy-accordion-free' ),
+				'text_off'   => __( 'dequeue', 'easy-accordion-free' ),
+				'text_width' => '92',
 			),
 		),
 	)

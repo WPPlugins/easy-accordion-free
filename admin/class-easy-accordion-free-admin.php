@@ -74,7 +74,7 @@ class Easy_Accordion_Free_Admin {
 	 */
 	public function filter_accordion_admin_column() {
 		$admin_columns['cb']        = '<input type="checkbox" />';
-		$admin_columns['title']     = __( 'Accordion Title', 'easy-accordion-free' );
+		$admin_columns['title']     = __( 'Accordion Group Title', 'easy-accordion-free' );
 		$admin_columns['shortcode'] = __( 'Shortcode', 'easy-accordion-free' );
 		$admin_columns['date']      = __( 'Date', 'easy-accordion-free' );
 

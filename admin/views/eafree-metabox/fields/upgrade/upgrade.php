@@ -77,7 +77,7 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 			</div>
 		</div>
 		<div class="sp-ea-upgrade-footer text-center">
-			<h1>Join the 4000+ Happy Users</h2>
+			<h1>Join the 7000+ Happy Users</h2>
 			<div class="buy-btn">
 				<a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Get a License Now!</a>
 			</div>

@@ -56,7 +56,7 @@ SP_EAP::createSection(
 			array(
 				'id'                     => 'accordion_content_source',
 				'type'                   => 'group',
-				'title'                  => __( 'Accordion', 'easy-accordion-free' ),
+				'title'                  => __( 'Content', 'easy-accordion-free' ),
 				'button_title'           => __( 'Add New Item', 'easy-accordion-free' ),
 				'class'                  => 'eap_accordion_content_wrapper',
 				'accordion_title_prefix' => __( 'Item :', 'easy-accordion-free' ),
@@ -102,7 +102,6 @@ SP_EAP::createMetabox(
 		'theme'        => 'light',
 	)
 );
-
 //
 // Create a section.
 //
@@ -119,11 +118,13 @@ SP_EAP::createSection(
 				'subtitle' => __( 'Choose an accordion layout.', 'easy-accordion-free' ),
 				'options'  => array(
 					'vertical'   => array(
-						'image' => SP_EA_URL . 'admin/img/vertical.png',
+						'image'       => SP_EA_URL . 'admin/img/vertical.png',
+						'option_name' => __( 'Vertical', 'easy-accordion-free' ),
 					),
 					'horizontal' => array(
-						'pro_only' => true,
-						'image'    => SP_EA_URL . 'admin/img/horizontal.jpg',
+						'pro_only'    => true,
+						'image'       => SP_EA_URL . 'admin/img/horizontal.png',
+						'option_name' => __( 'Horizontal', 'easy-accordion-free' ),
 					),
 				),
 				'radio'    => true,
@@ -237,7 +238,7 @@ SP_EAP::createSection(
 			array(
 				'id'              => 'section_title_margin_bottom',
 				'type'            => 'spacing',
-				'title'           => __( 'Accordion  Section Title Margin Bottom', 'easy-accordion-free' ),
+				'title'           => __( 'Margin Bottom from Section Title', 'easy-accordion-free' ),
 				'subtitle'        => __( 'Set a margin bottom for the accordion section title. Defualt value is 30px.', 'easy-accordion-free' ),
 				'all'             => true,
 				'all_text'        => '<i class="fa fa-long-arrow-down"></i>',
@@ -256,13 +257,13 @@ SP_EAP::createSection(
 			),
 			array(
 				'type'    => 'subheading',
-				'content' => __( 'Accordion Expand & Collapse Icons', 'easy-accordion-free' ),
+				'content' => __( 'Accordion Expand & Collapse Icon', 'easy-accordion-free' ),
 			),
 			array(
 				'id'       => 'eap_expand_close_icon',
 				'type'     => 'switcher',
-				'title'    => __( 'Expand & Collapse Icons', 'easy-accordion-free' ),
-				'subtitle' => __( 'Show/hide expand and collapse Icons.', 'easy-accordion-free' ),
+				'title'    => __( 'Expand & Collapse Icon', 'easy-accordion-free' ),
+				'subtitle' => __( 'Show/hide expand and collapse icon.', 'easy-accordion-free' ),
 				'default'  => true,
 			),
 			array(
@@ -404,8 +405,8 @@ SP_EAP::createSection(
 			array(
 				'id'       => 'eap_border_css',
 				'type'     => 'border',
-				'title'    => __( 'Item Border', 'easy-accordion-free' ),
-				'subtitle' => __( 'Set item border. Defualt value is 1px.', 'easy-accordion-free' ),
+				'title'    => __( 'Accordion Border', 'easy-accordion-free' ),
+				'subtitle' => __( 'Set accordion item border. Defualt value is 1px.', 'easy-accordion-free' ),
 				'all'      => true,
 				'default'  => array(
 					'all'   => 1,
@@ -449,7 +450,7 @@ SP_EAP::createSection(
 				'id'       => 'eap_animation_time',
 				'type'     => 'spinner',
 				'title'    => __( 'Transition Time', 'easy-accordion-free' ),
-				'subtitle' => __( 'Set accordion expand and collapse transition time. Defualt value is 500ms.', 'easy-accordion-free' ),
+				'subtitle' => __( 'Set accordion expand and collapse transition time. Defualt value is 500 milliseconds.', 'easy-accordion-free' ),
 				'unit'     => 'ms',
 				'min'      => 0,
 				'max'      => 99999,
@@ -471,7 +472,7 @@ SP_EAP::createSection(
 		'fields'          => array(
 			array(
 				'type'    => 'notice',
-				'content' => __( 'These Typography (840+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Pro Version</a> only.', 'easy-accordion-free' ),
+				'content' => __( 'These Typography (940+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Pro Version</a> only except color fields.', 'easy-accordion-free' ),
 			),
 			array(
 				'id'         => 'section_title_font_load',
@@ -515,7 +516,7 @@ SP_EAP::createSection(
 			array(
 				'id'       => 'eap_title_font_load',
 				'type'     => 'switcherf',
-				'title'    => __( 'Load Item Title Font', 'easy-accordion-free' ),
+				'title'    => __( 'Load Accordion Item Title Font', 'easy-accordion-free' ),
 				'subtitle' => __( 'On/Off google font for the accordion item title.', 'easy-accordion-free' ),
 				'default'  => false,
 			),
@@ -523,7 +524,7 @@ SP_EAP::createSection(
 				'id'           => 'eap_title_typography',
 				'type'         => 'typography',
 				'title'        => __( 'Item Title Font', 'easy-accordion-free' ),
-				'subtitle'     => __( 'Set item title font properties.', 'easy-accordion-free' ),
+				'subtitle'     => __( 'Set accordion item title font properties.', 'easy-accordion-free' ),
 				'default'      => array(
 					'font-family'    => 'Open Sans',
 					'font-style'     => '600',
@@ -544,7 +545,7 @@ SP_EAP::createSection(
 			array(
 				'id'       => 'eap_desc_font_load',
 				'type'     => 'switcherf',
-				'title'    => __( 'Load Item Description Font', 'easy-accordion-free' ),
+				'title'    => __( 'Load Accordion Item Description Font', 'easy-accordion-free' ),
 				'subtitle' => __( 'On/Off google font for the accordion item description.', 'easy-accordion-free' ),
 				'default'  => false,
 			),
@@ -552,7 +553,7 @@ SP_EAP::createSection(
 				'id'           => 'eap_content_typography',
 				'type'         => 'typography',
 				'title'        => __( 'Description Font', 'easy-accordion-free' ),
-				'subtitle'     => __( 'Set description font properties.', 'easy-accordion-free' ),
+				'subtitle'     => __( 'Set accordion item description font properties.', 'easy-accordion-free' ),
 				'default'      => array(
 					'color'          => '#444',
 					'font-family'    => 'Open Sans',

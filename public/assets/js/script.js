@@ -9,34 +9,34 @@ jQuery(function ($) {
         if (ea_mode === 'vertical') {
             if (ea_active === 'ea-click') {
                 $("#" + accordion_id).each(function () {
-                    $("#" + accordion_id + " > .card > .ea-header").on("click", function () {
-                        $("#" + accordion_id + " > .card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
-                            $(this).parent(".card").removeClass("ea-expand");
+                    $("#" + accordion_id + " > .ea-card > .ea-header").on("click", function () {
+                        $("#" + accordion_id + " > .ea-card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
+                            $(this).parent(".ea-card").removeClass("ea-expand");
                             $(this).siblings(".ea-header").find(".ea-expand-icon").addClass('fa-plus').removeClass('fa-minus');
                             e.stopPropagation();
                         })
-                        $("#" + accordion_id + " > .card > .sp-collapse").on("show.bs.spcollapse", function (e) {
-                            $(this).parent(".card").addClass("ea-expand");
+                        $("#" + accordion_id + " > .ea-card > .sp-collapse").on("show.bs.spcollapse", function (e) {
+                            $(this).parent(".ea-card").addClass("ea-expand");
                             $(this).siblings(".ea-header").find(".ea-expand-icon").addClass('fa-minus').removeClass('fa-plus');
                             e.stopPropagation();
                         })
                     });
                 });
-                $("#" + accordion_id + " > .card .ea-header a ").click(function (event) {
+                $("#" + accordion_id + " > .ea-card .ea-header a ").click(function (event) {
                     event.preventDefault();
                 });
             }
             if (ea_active === 'ea-hover') {
-                $("#" + accordion_id + " > .card").mouseover(function () {
+                $("#" + accordion_id + " > .ea-card").mouseover(function () {
                     $(this).children(".sp-collapse").spcollapse("show");
                 });
-                $("#" + accordion_id + " > .card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
-                    $(this).parent(".card").removeClass("ea-expand");
+                $("#" + accordion_id + " > .ea-card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
+                    $(this).parent(".ea-card").removeClass("ea-expand");
                     $(this).siblings(".ea-header").find(".ea-expand-icon").addClass('fa-plus').removeClass('fa-minus');
                     e.stopPropagation();
                 })
-                $("#" + accordion_id + " > .card > .sp-collapse").on("show.bs.spcollapse", function (e) {
-                    $(this).parent(".card").addClass("ea-expand");
+                $("#" + accordion_id + " > .ea-card > .sp-collapse").on("show.bs.spcollapse", function (e) {
+                    $(this).parent(".ea-card").addClass("ea-expand");
                     $(this).siblings(".ea-header").find(".ea-expand-icon").addClass('fa-minus').removeClass('fa-plus');
                     e.stopPropagation();
                 })
@@ -46,7 +46,7 @@ jQuery(function ($) {
             var preloader_id = $('.accordion-preloader').attr('id');
             jQuery(window).load(function () {
                 jQuery('#' + preloader_id).animate({ opacity: 0, }, 500).remove();
-                jQuery('#' + accordion_id).find('.card').animate({ opacity: 1 }, 500);
+                jQuery('#' + accordion_id).find('.ea-card').animate({ opacity: 1 }, 500);
             });
         }
     });

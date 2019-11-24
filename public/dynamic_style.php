@@ -5,7 +5,7 @@ $eap_desc_font_load  = isset( $shortcode_data['eap_desc_font_load'] ) ? $shortco
 $ea_dynamic_css      = '';
 $ea_dynamic_css     .= '<style type="text/css"> #sp-ea-' . $post_id . ' .spcollapsing { height: 0; overflow: hidden; transition-property: height;transition-duration: ' . $eap_animation_time . 'ms;} .sp-easy-accordion iframe {width: 100%;}';
 if ( true == $eap_preloader ) {
-	$ea_dynamic_css .= '#sp-ea-' . $post_id . '{ position: relative; }#sp-ea-' . $post_id . ' .card{ opacity: 0;}#eap-preloader-' . $post_id . '{ position: absolute; left: 0; top: 0; height: 100%;width: 100%; text-align: center;display: flex; align-items: center;justify-content: center;}';
+	$ea_dynamic_css .= '#sp-ea-' . $post_id . '{ position: relative; }#sp-ea-' . $post_id . ' .ea-card{ opacity: 0;}#eap-preloader-' . $post_id . '{ position: absolute; left: 0; top: 0; height: 100%;width: 100%; text-align: center;display: flex; align-items: center;justify-content: center;}';
 }
 if ( true == $acc_section_title ) {
 	$ea_dynamic_css .= '.eap_section_title_' . $post_id . ' { color: ' . $section_title_typho_color . ' !important; margin-bottom:  ' . $acc_section_title_margin_bottom . 'px !important; }';
