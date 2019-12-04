@@ -1084,7 +1084,7 @@ WP Carousel Pro Custom CSS.
 
 .spf-field-border .spf--input select, .spf-field-spacing .spf--input select, .spf-field-column .spf--input select, .spf-field-dimensions .spf--input select, .spf-field-dimensions_advanced .spf--input select {
   margin: 0;
-  line-height: 26px;
+  line-height: 22px;
 }
 
 .spf-field-border .spf--input input, .spf-field-spacing .spf--input input, .spf-field-column .spf--input input, .spf-field-dimensions .spf--input input, .spf-field-dimensions_advanced .spf--input input {
@@ -1095,6 +1095,16 @@ WP Carousel Pro Custom CSS.
   width: 65px;
   max-width: 100%;
   text-align: center;
+}
+.spf-field-border .spf--input input{
+  border-radius: 0;
+}
+.spf-field-spacing .spf--input input{
+  border-radius: 4px 0 0 4px;
+}
+.spf-field-spacing.section-title-margin .spf--input input,
+.spf-field-spacing.accordion-fillspace-height .spf--input input{
+  border-radius: 0;
 }
 
 .spf-field-border .spf--label, .spf-field-spacing .spf--label, .spf-field-column .spf--label, .spf-field-dimensions .spf--label, .spf-field-dimensions_advanced .spf--label {
@@ -1113,13 +1123,17 @@ WP Carousel Pro Custom CSS.
 .spf-field-border .spf--label-icon, .spf-field-spacing .spf--label-icon, .spf-field-column .spf--label-icon, .spf-field-dimensions .spf--label-icon, .spf-field-dimensions_advanced .spf--label-icon {
   min-width: 20px;
   border-right: 0;
-  border-radius: 2px 0 0 2px;
+  border-radius: 4px 0 0 4px;
+  min-height: 28px;
+  line-height: 26px;
 }
 
 .spf-field-border .spf--label-unit, .spf-field-spacing .spf--label-unit, .spf-field-column .spf--label-unit, .spf-field-dimensions .spf--label-unit, .spf-field-dimensions_advanced .spf--label-unit {
   color: #999;
   border-left: 0;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 4px 4px 0;
+  line-height: 26px;
+  min-height: 28px;
 }
 
 /**
@@ -2237,7 +2251,7 @@ WP Carousel Pro Custom CSS.
 .spf-field-spinner .ui-spinner-down {
   float: left;
   border-right: 0;
-  border-radius: 2px 0 0 2px;
+  border-radius: 4px 0 0 4px;
 }
 
 .spf-field-spinner .ui-spinner-down:before {
@@ -2247,7 +2261,7 @@ WP Carousel Pro Custom CSS.
 .spf-field-spinner .ui-spinner-up {
   float: right;
   border-left: 0;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .spf-field-spinner .ui-spinner-up:before {
@@ -2262,6 +2276,7 @@ WP Carousel Pro Custom CSS.
   height: 30px;
   line-height: 30px;
   border: 1px solid #ddd;
+  border-radius: 0;
 }
 
 .spf-field-spinner input:focus {
@@ -2474,7 +2489,7 @@ WP Carousel Pro Custom CSS.
 .spf-field-typography .spf--input {
   margin: 0;
   width: 100%;
-  padding: 5px 5px;
+  border-radius: 4px 0 0 4px;
 }
 
 .spf-field-typography .spf--unit {

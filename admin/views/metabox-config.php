@@ -194,6 +194,7 @@ SP_EAP::createSection(
 				'type'            => 'spacing',
 				'title'           => __( 'Maximum Height', 'easy-accordion-free' ),
 				'subtitle'        => __( 'Set fixed accordion content panel height. Defualt height 200px.', 'easy-accordion-free' ),
+				'class'           => 'accordion-fillspace-height',
 				'all'             => true,
 				'all_text'        => __( 'Height', 'easy-accordion-free' ),
 				'all_placeholder' => __( 'Height', 'easy-accordion-free' ),
@@ -242,6 +243,7 @@ SP_EAP::createSection(
 				'subtitle'        => __( 'Set a margin bottom for the accordion section title. Defualt value is 30px.', 'easy-accordion-free' ),
 				'all'             => true,
 				'all_text'        => '<i class="fa fa-long-arrow-down"></i>',
+				'class'           => 'section-title-margin',
 				'all_placeholder' => 'margin',
 				'default'         => array(
 					'all' => '30',
