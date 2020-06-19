@@ -51,8 +51,9 @@ if ( ! class_exists( 'SP_EAP_Field_theme_select' ) ) {
 					}
 
 					foreach ( $options as $option_key => $option ) {
-						$pro_only = true == $option['pro_only'] ? ' disabled' : '';
-							$selected = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
+						$pro_only_value = isset( $option['pro_only'] ) ? $option['pro_only'] : '';
+						$pro_only       = true == $pro_only_value ? ' disabled' : '';
+							$selected   = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
 							echo '<option' . $pro_only . ' value="' . $option_key . '" ' . $selected . '>' . $option['text'] . '</option>';
 					}
 
@@ -66,7 +67,6 @@ if ( ! class_exists( 'SP_EAP_Field_theme_select' ) ) {
 			}
 			echo '<img src="" class="theme_preview" alt="">';
 			echo $this->field_after();
-			//echo '<img src="" class="theme_preview" alt="">';
 		}
 	}
 }

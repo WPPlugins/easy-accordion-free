@@ -5,7 +5,7 @@
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.0.5
+ * Version:     2.0.6
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -37,7 +37,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.0.5';
+	public $version = '2.0.6';
 
 	/**
 	 * The name of the plugin.
@@ -186,6 +186,7 @@ class SP_EASY_ACCORDION_FREE {
 	 * @return void
 	 */
 	public function includes() {
+		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-updates.php';
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-loader.php';
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-post-types.php';
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-i18n.php';

@@ -353,19 +353,17 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 				wp_enqueue_style( 'wp-color-picker' );
 				wp_enqueue_script( 'wp-color-picker' );
 
-				// cdn styles.
-				// wp_enqueue_style( 'spf-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css', array(), '4.7.0', 'all' );
 				// framework core styles.
-				wp_enqueue_style( 'spf', self::include_plugin_url( 'assets/css/spf' . $min . '.css' ), array(), '1.0.0', 'all' );
+				wp_enqueue_style( 'spf', SP_EA_URL . 'admin/views/eafree-metabox/assets/css/spf' . $min . '.css', array(), SP_EA_VERSION, 'all' );
 
 				// rtl styles.
 				if ( is_rtl() ) {
-					wp_enqueue_style( 'spf-rtl', self::include_plugin_url( 'assets/css/spf-rtl' . $min . '.css' ), array(), '1.0.0', 'all' );
+					wp_enqueue_style( 'spf-rtl', SP_EA_URL . 'admin/views/eafree-metabox/assets/css/spf-rtl' . $min . '.css', array(), SP_EA_VERSION, 'all' );
 				}
 
 				// framework core scripts.
-				wp_enqueue_script( 'spf-plugins', self::include_plugin_url( 'assets/js/spf-plugins' . $min . '.js' ), array(), '1.0.0', true );
-				wp_enqueue_script( 'spf', self::include_plugin_url( 'assets/js/spf' . $min . '.js' ), array( 'spf-plugins' ), '1.0.0', true );
+				wp_enqueue_script( 'spf-plugins', SP_EA_URL . 'admin/views/eafree-metabox/assets/js/spf-plugins' . $min . '.js', array(), SP_EA_VERSION, true );
+				wp_enqueue_script( 'spf', SP_EA_URL . 'admin/views/eafree-metabox/assets/js/spf' . $min . '.js', array( 'spf-plugins' ), SP_EA_VERSION, true );
 
 				wp_localize_script(
 					'spf',
