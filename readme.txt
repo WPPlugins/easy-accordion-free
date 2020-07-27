@@ -261,7 +261,10 @@ Thank you!
 
 == Changelog ==
 
-= 2.0.7 - Jun 06, 2020 =
+= 2.0.8 - Jun 20, 2020 =
+* Fix: New version update failed issue.
+
+= 2.0.7 - Jun 18, 2020 =
 * New: Add Media button on accordion content field.
 * New: Shortcode support for accordion content field.
 * New: FAQ page schema option.
