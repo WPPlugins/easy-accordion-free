@@ -261,6 +261,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.9 - Jul 27, 2020 =
+* Fix: Fusion builder modal conflict issue.
+
 = 2.0.8 - Jun 20, 2020 =
 * Fix: New version update failed issue.
 
