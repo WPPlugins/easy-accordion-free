@@ -84,6 +84,9 @@
   margin-top: 20px;
   margin-right: 20px;
 }
+#sp_eap_display_shortcode .postbox-header,
+#sp_eap_shortcode_options .postbox-header,
+#sp_eap_upload_options .postbox-header,
 #sp_eap_display_shortcode .handlediv, #sp_eap_display_shortcode .hndle, #sp_eap_shortcode_options .handlediv, #sp_eap_shortcode_options .hndle, #sp_eap_upload_options .handlediv, #sp_eap_upload_options .hndle {
   display: none;
 }
