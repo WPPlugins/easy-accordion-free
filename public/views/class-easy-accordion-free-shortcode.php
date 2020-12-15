@@ -101,7 +101,7 @@ class Easy_Accordion_Free_Shortcode {
 				return;
 		}
 		$accordion_type  = isset( $upload_data['eap_accordion_type'] ) ? $upload_data['eap_accordion_type'] : '';
-		$content_sources = $upload_data['accordion_content_source'];
+		$content_sources = isset( $upload_data['accordion_content_source'] ) ? $upload_data['accordion_content_source'] : '';
 
 		// Shortcode Option.
 		$shortcode_data        = get_post_meta( $post_id, 'sp_eap_shortcode_options', true );
@@ -110,7 +110,7 @@ class Easy_Accordion_Free_Shortcode {
 		global $accordion_wraper_class;
 		$accordion_wraper_class = $accordion_theme_class . ' sp-easy-accordion';
 		$accordion_item_class   = 'sp-ea-single';
-		$eap_schema_markup                  = isset( $shortcode_data['eap_schema_markup'] ) ? $shortcode_data['eap_schema_markup'] : false;
+		$eap_schema_markup      = isset( $shortcode_data['eap_schema_markup'] ) ? $shortcode_data['eap_schema_markup'] : false;
 		// Accordion settings.
 		$eap_preloader                   = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;
 		$eap_active_event                = isset( $shortcode_data['eap_accordion_event'] ) ? $shortcode_data['eap_accordion_event'] : '';
@@ -149,12 +149,10 @@ class Easy_Accordion_Free_Shortcode {
 		$eap_content_typo       = isset( $shortcode_data['eap_content_typography'] ) ? $shortcode_data['eap_content_typography'] : '';
 		$eap_content_typo_color = isset( $eap_content_typo['color'] ) ? $eap_content_typo['color'] : '#444';
 		$eap_description_bg     = isset( $shortcode_data['eap_description_bg_color'] ) ? $shortcode_data['eap_description_bg_color'] : '';
-		wp_enqueue_style( 'sp-ea-style' );
+
 		wp_enqueue_script( 'sp-ea-accordion-js' );
 		wp_enqueue_script( 'sp-ea-accordion-config' );
-		include SP_EA_PATH . '/public/dynamic_style.php';
 		ob_start();
-		echo $ea_dynamic_css;
 		include SP_EA_PATH . '/public/views/templates/default-accordion.php';
 		$html = ob_get_contents();
 		ob_end_clean();
