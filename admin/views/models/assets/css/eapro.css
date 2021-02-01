@@ -1268,10 +1268,10 @@
 }
 .eapro-field-image_select .eapro--active:before {
   opacity: 1;
-} 
+}
 .eapro-field-image_select .eap-image-name {
   margin-top: 7px;
-} 
+}
 .eapro-field-image_select img {
   vertical-align: top;
 }
@@ -1664,7 +1664,7 @@
 .eapro-field-spinner .ui-spinner {
   display: flex;
 }
-.eapro-field-spinner .ui-button-text-only {
+.eapro-field-spinner .ui-button-text-only, .eapro-field-spinner .ui-button-icon-only {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3621,7 +3621,7 @@
 	min-height: 200px;
 	z-index: 19;
 	background-image: url('../images/preloader.gif');
-	background-repeat: no-repeat; 
+	background-repeat: no-repeat;
 	background-color: #fff;
   background-position: center;
 }

@@ -44,7 +44,7 @@
         }
         if ( preloader == 1 ) {
             var preloader_id = $('.accordion-preloader').attr('id');
-            $(window).load(function () {
+            $(document).ready(function() {
                 $('#' + preloader_id).animate({ opacity: 0, }, 500).remove();
                 $('#' + accordion_id).find('.ea-card').animate({ opacity: 1 }, 500);
             });

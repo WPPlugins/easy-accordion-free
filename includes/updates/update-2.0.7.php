@@ -1,5 +1,10 @@
 <?php
 /**
+ * Update version.
+ */
+update_option( 'easy_accordion_free_version', '2.0.7' );
+update_option( 'easy_accordion_free_db_version', '2.0.7' );
+/**
  * Shortcode query for id.
  */
 $args          = new WP_Query(
