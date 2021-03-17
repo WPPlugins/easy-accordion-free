@@ -549,7 +549,7 @@ msgstr ""
 #: admin/views/metabox-config.php:137
 msgid ""
 "Select an accordion theme style. 16+ Premium Themes available in <a href="
-"\"https://shapedplugin.com/demo/easy-accordion-pro/\" target=\"_blank\">pro "
+"\"https://demo.shapedplugin.com/easy-accordion/\" target=\"_blank\">pro "
 "version!</a> "
 msgstr ""
 

@@ -89,7 +89,7 @@ class Easy_Accordion_Free_Help {
 						<i class="sp-eap-font-icon fa fa-life-ring"></i>
 						<h3>' . esc_html__( 'Need any Assistance?', 'easy-accordion-free' ) . '</h3>
 						<p>' . esc_html__( 'Our Expert Support Team is always ready to help you out promptly.', 'easy-accordion-free' ) . '</p>
-						<a href="https://shapedplugin.com/support-forum/ask-question/" target="_blank" class="button button-primary">' . esc_html__( 'Contact Support', 'easy-accordion-free' ) . '</a>
+						<a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">' . esc_html__( 'Contact Support', 'easy-accordion-free' ) . '</a>
 					</div>
 				</div>
 				<div class="col">
@@ -129,7 +129,7 @@ class Easy_Accordion_Free_Help {
 				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_easy_accordion' ), __( 'Add Accordion', 'easy-accordion-free' ) );
 			array_unshift( $links, $new_links );
 
-			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/easy-accordion-pro' );
+			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1' );
 		}
 
 		return $links;

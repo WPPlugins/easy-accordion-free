@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin name: Easy Accordion
- * Plugin URI:  https://shapedplugin.com/plugin/easy-accordion-pro/
+ * Plugin URI:  https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.0.12
+ * Version:     2.0.13
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -18,14 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The code that runs during plugin activation.
- * This action is documented in includes/class-easy-accordion-free-activator.php
+ * Pro version check.
+ *
+ * @return boolean
  */
-function activate_easy_accordion() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-easy-accordion-free-activator.php';
-	Easy_Accordion_Free_Activator::activate();
+function is_easy_accordion_pro() {
+	include_once ABSPATH . 'wp-admin/includes/plugin.php';
+	if ( ! ( is_plugin_active( 'easy-accordion-pro/easy-accordion-pro.php' ) || is_plugin_active_for_network( 'easy-accordion-pro/easy-accordion-pro.php' ) ) ) {
+		return true;
+	}
 }
-register_activation_hook( __FILE__, 'activate_easy_accordion' );
 
 /**
  * The main class.
@@ -40,6 +42,7 @@ class SP_EASY_ACCORDION_FREE {
 	 * @var      Easy_Accordion_Free_Loader    $loader    Maintains and registers all hooks for the plugin.
 	 */
 	public $loader;
+
 	/**
 	 * Currently plugin version.
 	 *
@@ -47,7 +50,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.0.12';
+	public $version = '2.0.13';
 
 	/**
 	 * The name of the plugin.
@@ -66,12 +69,14 @@ class SP_EASY_ACCORDION_FREE {
 	 * @var string
 	 */
 	public $domain = 'easy-accordion-free';
+
 	/**
 	 * Plugin file.
 	 *
 	 * @var string
 	 */
 	private $file = __FILE__;
+
 	/**
 	 * Holds class object
 	 *
@@ -79,6 +84,7 @@ class SP_EASY_ACCORDION_FREE {
 	 * @since 2.0.0
 	 */
 	private static $instance;
+
 	/**
 	 * Initialize the SP_EASY_ACCORDION_FREE() class
 	 *
@@ -92,6 +98,7 @@ class SP_EASY_ACCORDION_FREE {
 		}
 		return self::$instance;
 	}
+
 	/**
 	 * Define the core functionality of the plugin.
 	 *
@@ -109,6 +116,7 @@ class SP_EASY_ACCORDION_FREE {
 		$this->define_admin_hooks();
 		$this->define_common_hooks();
 	}
+
 	/**
 	 * Define constant if not already set
 	 *
@@ -136,6 +144,7 @@ class SP_EASY_ACCORDION_FREE {
 		$this->define( 'SP_EA_BASENAME', plugin_basename( __FILE__ ) );
 		$this->define( 'SP_EA_INCLUDES', SP_EA_PATH . '/includes' );
 	}
+
 	/**
 	 * Register all of the hooks related to the admin area functionality
 	 * of the plugin.
@@ -160,15 +169,16 @@ class SP_EASY_ACCORDION_FREE {
 		$this->loader->add_action( 'admin_menu', $help_page, 'help_admin_menu', 40 );
 		$this->loader->add_filter( 'plugin_action_links', $help_page, 'add_plugin_action_links', 10, 2 );
 	}
-		/**
-		 * Define the locale for this plugin for internationalization.
-		 *
-		 * Uses the Easy_Accordion_Free_I18n class in order to set the domain and to register the hook
-		 * with WordPress.
-		 *
-		 * @since    2.0.0
-		 * @access   private
-		 */
+
+	/**
+	 * Define the locale for this plugin for internationalization.
+	 *
+	 * Uses the Easy_Accordion_Free_I18n class in order to set the domain and to register the hook
+	 * with WordPress.
+	 *
+	 * @since    2.0.0
+	 * @access   private
+	 */
 	private function set_locale() {
 
 		$plugin_i18n = new Easy_Accordion_Free_I18n();
@@ -176,6 +186,7 @@ class SP_EASY_ACCORDION_FREE {
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 
 	}
+
 	/**
 	 * Register common hooks.
 	 *
@@ -190,6 +201,7 @@ class SP_EASY_ACCORDION_FREE {
 		$this->loader->add_action( 'admin_notices', $plugin_review_notice, 'display_admin_notice' );
 		$this->loader->add_action( 'wp_ajax_sp-eafree-never-show-review-notice', $plugin_review_notice, 'dismiss_review_notice' );
 	}
+
 	/**
 	 * Included required files.
 	 *
@@ -211,6 +223,7 @@ class SP_EASY_ACCORDION_FREE {
 		require_once SP_EA_PATH . '/public/views/class-easy-accordion-free-shortcode.php';
 		require_once SP_EA_PATH . '/public/views/deprecated/shortcode-deprecated.php';
 	}
+
 	/**
 	 * Load the required dependencies for this plugin.
 	 *
@@ -231,6 +244,7 @@ class SP_EASY_ACCORDION_FREE {
 		$this->loader = new Easy_Accordion_Free_Loader();
 
 	}
+
 	/**
 	 * Run the loader to execute all of the hooks with WordPress.
 	 *
@@ -252,4 +266,7 @@ function sp_easy_accordion() {
 	$plugin = SP_EASY_ACCORDION_FREE::init();
 	$plugin->loader->run();
 }
-sp_easy_accordion();
+
+if ( is_easy_accordion_pro() ) {
+	sp_easy_accordion();
+}

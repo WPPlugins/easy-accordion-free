@@ -125,7 +125,7 @@ class Easy_Accordion_Free_Admin {
 	 */
 	public function after_easy_accodion_row_meta( $plugin_meta, $file ) {
 		if ( $file == SP_EA_BASENAME ) {
-			$plugin_meta[] = '<a href="https://shapedplugin.com/demo/easy-accordion-pro/" target="_blank">' . __( 'Live Demo', 'easy-accordion-free' ) . '</a>';
+			$plugin_meta[] = '<a href="https://demo.shapedplugin.com/easy-accordion/" target="_blank">' . __( 'Live Demo', 'easy-accordion-free' ) . '</a>';
 		}
 		return $plugin_meta;
 	}

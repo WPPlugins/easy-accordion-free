@@ -129,7 +129,7 @@ SP_EAP::createSection(
 				'type'       => 'theme_select',
 				'title'      => __( 'Choose a Theme', 'easy-accordion-free' ),
 				'class'      => 'sp_eap_accordion_theme',
-				'subtitle'   => __( 'Select an accordion theme style. 16+ Premium Themes available in <a href="https://shapedplugin.com/demo/easy-accordion-pro/" target="_blank">pro version!</a> ', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Select an accordion theme style. 16+ Premium Themes available in <a href="https://demo.shapedplugin.com/easy-accordion/" target="_blank">pro version!</a> ', 'easy-accordion-free' ),
 				'options'    => array(
 					'sp-ea-one' => array(
 						'text' => __( 'Theme One', 'easy-accordion-free' ),
@@ -472,7 +472,7 @@ SP_EAP::createSection(
 		'fields'          => array(
 			array(
 				'type'    => 'notice',
-				'content' => __( 'These Typography (940+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Pro Version</a> only except color fields.', 'easy-accordion-free' ),
+				'content' => __( 'These Typography (940+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Pro Version</a> only except color fields.', 'easy-accordion-free' ),
 			),
 			array(
 				'id'         => 'section_title_font_load',

@@ -19,14 +19,14 @@ We believe that you shouldn’t be a programmer or hire a developer to create a 
 [youtube https://www.youtube.com/watch?v=rZrx-4cisAY]
 
 
-[__Live Demo__](https://shapedplugin.com/demo/easy-accordion-pro/) | [__Docs__](https://shapedplugin.com/docs/docs/easy-accordion/) | [__Support__](https://shapedplugin.com/support-forum/ask-question/) | [__Premium features &raquo;__](https://shapedplugin.com/demo/easy-accordion-pro/#feature)
+[__Live Demo__](https://demo.shapedplugin.com/easy-accordion/) | [__Docs__](https://shapedplugin.com/docs/docs/easy-accordion/) | [__Support__](https://shapedplugin.com/support-forum/) | [__Premium features &raquo;__](https://demo.shapedplugin.com/easy-accordion/#feature)
 
 
 = Easy Accordion 2.0 =
 
 **Easy Accordion 2.0** has completely been rebuilt and this provides you now many improvements and new amazing features. In this version, you get a totally usable accordion plugin with One Theme (Default Theme) which is the product of many hours development. 
 
-If you want [__16+ Extra Beautiful Premium Themes__](https://shapedplugin.com/demo/easy-accordion-pro/) with their own customizable settings and lot of stunning features with excellent support, please purchase the [__PRO version__](https://shapedplugin.com/plugin/easy-accordion-pro/). 
+If you want [__16+ Extra Beautiful Premium Themes__](https://demo.shapedplugin.com/easy-accordion/) with their own customizable settings and lot of stunning features with excellent support, please purchase the [__PRO version__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1). 
 
 
 = Key Features = 
@@ -74,7 +74,7 @@ If you want [__16+ Extra Beautiful Premium Themes__](https://shapedplugin.com/de
 
 = Easy Accordion Pro =
 
-[__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/) is a highly flexible and customizable accordion plugin designed for everyone including designers & developers. The premium plugin vastly improves your styling & user experience and lets you create beautiful and touch-friendly accordion quickly in the easiest way.
+[__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1) is a highly flexible and customizable accordion plugin designed for everyone including designers & developers. The premium plugin vastly improves your styling & user experience and lets you create beautiful and touch-friendly accordion quickly in the easiest way.
 
 It comes with intuitive admin panel, horizontal and vertical layout and color picker for unlimited color & styling option with **16+ Modern Pre-designed Accordion Themes.** You can put the content of any type inside accordion expandable section including Shortcodes, Images, YouTube, Audio or any custom HTML code.
 
@@ -204,11 +204,11 @@ For including on the template, copy and paste the PHP code into your template fi
 
 
 = Q. I’d like access to more features. How can I get them? =
-**A.** You can get access to more features when you purchase a license of the plugin. Purchasing a license of [__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/) gets you to access the full version of Easy Accordion, including 16+ Premium Themes, Automatic Lifetime Updates, and Dedicated Support.
+**A.** You can get access to more features when you purchase a license of the plugin. Purchasing a license of [__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1) gets you to access the full version of Easy Accordion, including 16+ Premium Themes, Automatic Lifetime Updates, and Dedicated Support.
 
 
 = Q. What if I update to Premium version? =
-**A.** Your existing accordion content will work with [__Premium Version__](https://shapedplugin.com/plugin/easy-accordion-pro/). So you won’t lose your developed contents.
+**A.** Your existing accordion content will work with [__Premium Version__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1). So you won’t lose your developed contents.
 
 
 = Q. Is Easy Accordion is totally responsive? =
@@ -239,7 +239,7 @@ Note: Support will be delayed If you post on Sunday (Sunday is our official holi
 
 
 = Q. Where can I report bugs? =
-**A.** If you find a bug, please report it in our active [__support forum.__](https://shapedplugin.com/support-forum/ask-question/) You will be replied once the issue is resolved.
+**A.** If you find a bug, please report it in our active [__support forum.__](https://shapedplugin.com/support-forum/) You will be replied once the issue is resolved.
 
 
 = Q. Do you want to encourage the developer team for future improvement? =
@@ -260,6 +260,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.0.13 - Feb 01, 2021 =
+* Improved: Pro version compatibility.
+* Improved: Demo, Doc, Support links.
 
 = 2.0.12 - Dec 15, 2020 =
 * Fix: Preloader issue.

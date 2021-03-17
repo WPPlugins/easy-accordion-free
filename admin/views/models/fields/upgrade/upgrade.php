@@ -25,10 +25,10 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 					<p>Upgrade to Pro Version of  Easy Accordion to benefit from all features!</p>
 					<div class="sp-ea-button">
 						<div>
-							<a href="https://shapedplugin.com/plugin/easy-accordion-pro/" class="btn btn-one" target="_blank" title="">Upgrade to Pro!</a>
+							<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" class="btn btn-one" target="_blank" title="">Upgrade to Pro!</a>
 						</div>
 						<div>
-							<a href="https://shapedplugin.com/demo/easy-accordion-pro/" class="btn btn-two" target="_blank" title="">All Features & Demo</a>
+							<a href="https://demo.shapedplugin.com/easy-accordion/" class="btn btn-two" target="_blank" title="">All Features & Demo</a>
 						</div>
 					</div>
 					<img src="' . SP_EA_URL . 'admin/img/aa-img.jpg" alt="">
@@ -79,7 +79,7 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 		<div class="sp-ea-upgrade-footer text-center">
 			<h1>Join the 12000+ Happy Users</h2>
 			<div class="buy-btn">
-				<a href="https://shapedplugin.com/plugin/easy-accordion-pro/" target="_blank">Get a License Now!</a>
+				<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Get a License Now!</a>
 			</div>
 		</div>
 	</div>' : '';
