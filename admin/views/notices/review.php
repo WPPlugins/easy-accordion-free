@@ -47,7 +47,7 @@ class Easy_Accordion_Free_Review {
 		?>
 		<div id="sp-eafree-review-notice" class="sp-eafree-review-notice">
 			<div class="sp-eafree-plugin-icon">
-				<img src="<?php echo SP_EA_URL . 'admin/img/logo.png'; ?>" alt="Easy Accordion">
+				<img src="<?php echo SP_EA_URL . 'admin/css/images/eap-256.svg'; ?>" alt="Easy Accordion">
 			</div>
 			<div class="sp-eafree-notice-text">
 				<h3>Enjoying <strong>Easy Accordion</strong>?</h3>

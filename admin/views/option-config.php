@@ -23,7 +23,7 @@ SP_EAP::createOptions(
 		'show_all_options' => false,
 		'show_search'      => false,
 		'show_footer'      => false,
-		'framework_title'  => __( 'Easy Accordion', 'easy-accordion-free' ),
+		'framework_title'  => __( 'Settings', 'easy-accordion-pro' ),
 		'framework_class'  => 'sp-eap-options',
 		'theme'            => 'light',
 	)
@@ -39,11 +39,11 @@ SP_EAP::createSection(
 		'icon'   => 'fa fa-cogs',
 		'fields' => array(
 			array(
-				'id'       => 'eap_data_remove',
-				'type'     => 'checkbox',
-				'title'    => __( 'Clean-up Data on Deletion', 'easy-accordion-free' ),
-				'subtitle' => __( 'Check this box if you would like Easy Accordion to completely remove all of its data when the plugin is deleted.', 'easy-accordion-free' ),
-				'default'  => false,
+				'id'      => 'eap_data_remove',
+				'type'    => 'checkbox',
+				'title'   => __( 'Clean-up Data on Deletion', 'easy-accordion-free' ),
+				'help'    => __( 'Check this box if you would like Easy Accordion to completely remove all of its data when the plugin is deleted.', 'easy-accordion-free' ),
+				'default' => false,
 			),
 			array(
 				'type'    => 'subheading',
@@ -53,7 +53,6 @@ SP_EAP::createSection(
 				'id'         => 'eap_dequeue_fa_css',
 				'type'       => 'switcher',
 				'title'      => __( 'Font Awesome CSS', 'easy-accordion-free' ),
-				'subtitle'   => __( 'Switch to enqueue/dequeue font awesome CSS.', 'easy-accordion-free' ),
 				'default'    => true,
 				'text_on'    => __( 'enqueue', 'easy-accordion-free' ),
 				'text_off'   => __( 'dequeue', 'easy-accordion-free' ),
@@ -77,7 +76,7 @@ SP_EAP::createSection(
 				'id'       => 'ea_custom_css',
 				'type'     => 'code_editor',
 				'title'    => __( 'Custom CSS', 'easy-accordion-free' ),
-				'subtitle' => __( 'Type your custom CSS.', 'easy-accordion-free' ),
+				//'subtitle' => __( 'Type your custom CSS.', 'easy-accordion-free' ),
 				'settings' => array(
 					'mode'  => 'css',
 					'theme' => 'monokai',
@@ -86,5 +85,3 @@ SP_EAP::createSection(
 		),
 	)
 );
-
-

@@ -93,7 +93,7 @@
 #eapro-section-sp_eap_upload_options_1 .eap-admin-header {
   background-image: -moz-linear-gradient( -45deg, rgb(255, 95, 109) 0%, rgb(255, 195, 113) 100%);
   background-image: -webkit-linear-gradient( -45deg, rgb(255, 95, 109) 0%, rgb(255, 195, 113) 100%);
-  padding: 18px 26px;
+  padding: 16px 26px;
   overflow: hidden;
 }
 
@@ -127,15 +127,24 @@
 .eapro-header-inner h1 {
   float: left;
   font-size: 1.5em;
-  line-height: 26px;
+  line-height: 38px;
   font-weight: 600;
   margin: 0;
+}
+.eapro-header-inner h1 img {
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 8px;
+  margin-top: -3px;
 }
 .eapro-header-inner h1 small {
   font-size: 11px;
   font-weight: 500;
 }
-
+.eapro-field.eapro-field-heading.eap-admin-header img {
+  height: 28px;
+  margin-bottom: -11px;
+}
 /**
  * 01. 02. Sticky
  */
@@ -151,7 +160,7 @@
 /**
  * 01. 03. Header Buttons
  */
-.eapro-buttons {
+/* .eapro-buttons {
   float: right;
   -moz-transition: opacity 0.2s;
   -o-transition: opacity 0.2s;
@@ -197,7 +206,82 @@
 
 .eapro-header-right {
   float: right;
+} */
+
+.eapro-header-left {
+  float: left;
 }
+
+.eapro-header-right {
+  float: right;
+}
+
+.eapro-buttons .button {
+  margin: 0 4px;
+  padding: 0px 16px;
+  border-radius: 0;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.eapro-buttons .button.eapro-save-ajax {
+  background-color: #02cc7b;
+  border-color: transparent;
+  color: #fff !important;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  text-shadow: none;
+  border-radius: 4px;
+  height: 38px;
+  width: 75px;
+  -webkit-transition: background-color 0.2s;
+  transition: background-color 0.2s;
+}
+
+.eapro-buttons .button.eapro-save-ajax:hover {
+  background-color: #02bb71;
+}
+
+.eapro-buttons .button.eapro-save-ajax:focus {
+  color: #fff;
+}
+
+.eapro-buttons .button.eapro-save-ajax[disabled] {
+  background-color: #02bb71 !important;
+  border: none;
+}
+
+.eapro-buttons .button.eapro-reset-all,
+.eapro-buttons .button.eapro-reset-section {
+  background-color: #cd3c3c !important;
+  border-color: transparent !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-radius: 4px;
+  height: 38px;
+  -webkit-transition: background-color 0.2s;
+  transition: background-color 0.2s;
+  color: #ffffff;
+}
+
+.eapro-buttons .button.eapro-reset-all:hover,
+.eapro-buttons .button.eapro-reset-section:hover {
+  background-color: #b82f2f !important;
+}
+
+.eapro-buttons .button.eapro-reset-section {
+  background-color: #77777c !important;
+}
+
+.eapro-buttons .button.eapro-reset-section:hover {
+  background-color: #616166 !important;
+  color: #fff;
+}
+
 
 /**
  * 01. 04. Navigation
@@ -1016,6 +1100,12 @@
   width: auto;
   margin-top: 0;
   margin-left: 10px;
+  float: left;
+}
+.eapro-field.eapro-field-checkbox .eapro-help {
+  float: none;
+  margin-top: -24px;
+  margin-left: 18px;
 }
 
 /**
@@ -1199,9 +1289,17 @@
   background: #e8e8d9;
   outline: 0;
 }
-#eapro-section-sp_eap_upload_options_1 .eapro-field-group .eap-accordion-content-title {
+#eapro-section-sp_eap_upload_options_1 .eapro-field-group .eapro-field-text.accordion_content_title {
   width: 60%;
   float: left;
+}
+/* #eapro-section-sp_eap_upload_options_1 .eapro-field-group .eap-accordion-content-title {
+  width: 60%;
+  float: left;
+} */
+#eapro-section-sp_eap_upload_options_1 .eapro-field-group .eapro-field-text input {
+  width: 100%;
+  min-height: 36px;
 }
 #eapro-section-sp_eap_upload_options_1 .eapro-field-group .eapro-field-text input {
   width: 100%;
@@ -1235,7 +1333,7 @@
   max-width: 100%;
   margin: 0 5px 5px 0;
   vertical-align: bottom;
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   background-color: #fff;
   user-select: none;
   -webkit-user-select: none;
@@ -1263,14 +1361,11 @@
 }
 .eapro-field-image_select .eapro--active img {
   opacity: 1;
-  outline: 2px solid #52b3d9;
+  outline: 3px solid #52b3d9;
   outline-offset: -2px;
 }
 .eapro-field-image_select .eapro--active:before {
   opacity: 1;
-}
-.eapro-field-image_select .eap-image-name {
-  margin-top: 7px;
 }
 .eapro-field-image_select img {
   vertical-align: top;
@@ -1296,7 +1391,10 @@
   text-align: center;
   font-size: 8px;
 }
-
+.eapro-field-image_select .eap-image-name {
+  margin-top: 7px;
+  font-weight: 500;
+}
 /**
  * 03. 17. Field: link_color
  */
@@ -1660,6 +1758,7 @@
  */
 .eapro-field-spinner .eapro--spin {
   display: flex;
+  float: left;
 }
 .eapro-field-spinner .ui-spinner {
   display: flex;
@@ -1819,6 +1918,7 @@
   width: 50%;
   max-width: 100%;
   margin: 0;
+  float: left;
 }
 
 /**
@@ -2051,15 +2151,17 @@
  * 03. 37. Field: notice
  */
 .eapro-field-notice {
-  background-color: #f7f7f7;
+  background-color: transparent;
 }
+
 
 .eapro-notice {
   padding: 12px;
+  padding-left: 0;
   background-color: #fff;
-  border-left-style: solid;
-  border-left-width: 4px;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  border-left: none;
+  box-shadow: none;
+  font-style: italic;
 }
 
 .eapro-notice-success {
@@ -2115,14 +2217,20 @@
 /**
  * 03. 39. others
  */
-.eapro-help {
+ .eapro-help {
   cursor: help;
-  position: absolute;
-  top: 0;
-  right: 0;
+  /* position: absolute; */
+  top: 50%;
+  /* transform: translateY(-50%); */
   padding: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: #aaa;
+  /* right: 50%; */
+  /* left: auto; */
+  margin-left: 13px;
+  display: block;
+  /* bottom: auto; */
+  float: left;
 }
 .eapro-help .eapro-help-text {
   display: none;
@@ -2533,6 +2641,7 @@
 /**
  * 08. Helper
  */
+
 .eapro-text-subtitle {
   font-weight: 400;
   font-style: italic;
@@ -2547,6 +2656,7 @@
   margin-top: 10px;
   font-weight: 400;
   color: #999;
+  font-style: italic;
 }
 
 .eapro-text-success {
@@ -2651,7 +2761,8 @@
   opacity: 0.5;
 }
 
-.eapro-form-result {
+
+/* .eapro-form-result {
   display: none;
   float: left;
   padding: 0 8px;
@@ -2660,21 +2771,32 @@
   line-height: 28px;
   user-select: none;
   border-radius: 2px;
+} */
+.eapro-form-result {
+  display: none;
+  padding: 12px;
+  margin: 0 0 15px 0;
+  background-color: #fff;
+  border-left: 4px solid #46b450;
+  -moz-box-shadow: 0 1px 1px rgba(0,0,0,.1);
+  -webkit-box-shadow: 0 1px 1px rgb(0 0 0 / 10%);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 10%);
+  float: none;
 }
 
 .eapro-form-show {
   display: block;
 }
 
-.eapro-form-success {
+/* .eapro-form-success {
   color: #fff;
   background-color: #46b450;
-}
+} */
 
-.eapro-form-warning {
+/* .eapro-form-warning {
   color: #8a6d3b;
   background-color: #faebcc;
-}
+} */
 
 .eapro-label-error {
   position: relative;
@@ -3523,18 +3645,30 @@
 /*
  * Shortcode footer.
  */
-.eapro-field-shortcode.eap-admin-footer .eap-shortcode-selectable {
-  background-color: rgba(253, 148, 111, 0.15);
-  padding: 10px 15px;
+ .eapro-field-shortcode.eap-admin-footer .eap-shortcode-selectable {
+  background-color: rgba(253, 148, 111, 0.1);
+  padding: 10px 15px 10px 25px;
   display: inline-block;
   -webkit-touch-callout: all;
   -webkit-user-select: all;
   -khtml-user-select: all;
   -moz-user-select: all;
   -ms-user-select: all;
+  border-radius: 3px;
   user-select: all;
+  cursor: pointer;
+  border: 1px solid rgba(253, 148, 111, 0.2);
+  position: relative;
 }
+.eapro-field-shortcode.eap-admin-footer .eap-shortcode-selectable::after {
+  content: url(../images/copy.svg);
+  width: 16px;
+  left: 5px;
+  top: 50%;
+  position: absolute;
+  margin-top: -8px;
 
+}
 #eapro-section-sp_eap_display_shortcode_1 .eapro-field {
   display: flex;
   padding: 0;
@@ -3569,6 +3703,34 @@
     width: 100%;
   }
 }
+.sp_eap-copy-btn {
+  width: 16px;
+  margin-left: 13px;
+  position: absolute;
+  top: 50%;
+  margin-top: -8px;
+}
+
+.sp_eap-after-copy-text {
+  bottom: 0;
+  opacity:  0;
+  z-index: 9999999;
+  position: fixed;
+  width: 230px;
+  left: 180px;
+  text-align: center;
+  padding: 15px 15px;
+  line-height: 15px;
+  color: #fff;
+  border-radius: 3px;
+  background: #32373C;
+  border: 1px solid #32373C;
+}
+.sp_eap-after-copy-text .fa-check-circle {
+  font-size: 14px;
+  margin-right: 2px;
+  color: #5db62e
+}
 
 /* Shortcode options */
 #sp_eap_shortcode_options {
@@ -3585,8 +3747,8 @@
   margin-bottom: -1px;
 }
 #sp_eap_shortcode_options .eapro-nav ul li a {
-  background-color: #fd946f;
-  border-top: 1px solid #fd946f;
+  background-color: #fd7d4e;
+  border-top: 1px solid #fd7d4e;
   border-bottom: 1px solid #ddd;
   border-right: 1px solid #e2e2e1;
   color: #fff;
@@ -3598,14 +3760,14 @@
 }
 #sp_eap_shortcode_options .eapro-nav ul li .eapro-section-active {
   border-bottom: 1px solid transparent;
-  border-top: 1px solid #fd946f;
+  border-top: 1px solid #fd7d4e;
   background-color: #fff;
   color: #000;
-  box-shadow: 0 3px 0 0 #fd946f inset;
+  box-shadow: 0 3px 0 0 #fd7d4e inset;
   border-right: 1px solid transparent;
 }
 #sp_eap_shortcode_options .eapro-nav ul li .eapro-section-active .fa {
-  color: #fd946f;
+  color: #fd7d4e;
 }
 #sp_eap_shortcode_options .eapro-nav-background {
   display: none;
@@ -3629,18 +3791,18 @@
 /* upgrade css */
 #sp_eap_shortcode_options .eapro-nav ul li:last-of-type .eapro-section-active {
   background: #fff;
-  color: #25ce65;
-  box-shadow: 0 3px 0 0 #25ce65 inset;
+  color: #000;
+  box-shadow: 0 3px 0 0 #fd7d4e inset;
 }
 
 #sp_eap_shortcode_options .eapro-nav ul li:last-of-type a.eapro-section-active .fa {
-  color: #25ce65;
+  color: #fd7d4e;
 }
 
 #sp_eap_shortcode_options .eapro-nav ul li:last-of-type a {
-  background: #25ce65;
+  background: #fd7d4e;
   color: #fff;
-  border-top: 1px solid #25ce65;
+  border-top: 1px solid #fd7d4e;
 }
 .eapro-field.eapro-field-upgrade {
   padding: 0;
@@ -3837,4 +3999,58 @@
   .sp-ea-upgrade-body .upgrade-feature {
     max-width: 100%;
   }
+}
+.eapro-field-image_select.eap_accordion_layout img {
+  width: 100px;
+}
+.eapro-field-button_set .eapro--sibling.disabled.eapro--button:after {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background-color: #d4d4d4;
+  font-weight: 500;
+  padding: 0 4px;
+  content: 'PRO';
+  text-align: center;
+  font-size: 8px;
+}
+.only-for-pro-switcher .eapro--switcher{
+  background-color: #cbcfd0;
+  pointer-events: none;
+}
+.only-for-pro-switcher .eapro--switcher .eapro--ball::after {
+  content: "PRO";
+  position: relative;
+  text-align: center;
+  width: 24px;
+  float: right;
+  font-weight: 600;
+  font-size: 8px;
+  color: #a5a5a5;
+  opacity: 1;
+  line-height: 18px;
+}
+.only-for-pro .eapro-fieldset{
+  pointer-events: none;
+  opacity: 0.7;
+}
+.eapro-field.eapro-field-select.only-for-pro .eapro-fieldset::after,
+.only-for-pro .eapro-fieldset .eapro--inputs::after {
+  content: "PRO";
+  background-color: #d4d4d4;
+  padding: 2px 4px;
+  font-size: 8px;
+  border-radius: 2px;
+  height: 11px;
+  margin-top: 8px;
+}
+.eapro-field.eapro-field-select.only-for-pro .eapro-fieldset select{
+ margin-right: 5px;
+}
+/* Pro only icon */
+.eapro-field.eapro-field-icon.pro_only_field {
+  float: left;
+  margin-top: 27px;
+  pointer-events: none;
+  opacity: 0.5;
 }

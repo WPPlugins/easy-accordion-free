@@ -93,12 +93,11 @@ class Easy_Accordion_Free_Admin {
 		$accordion_type = isset( $upload_data['eap_accordion_type'] ) ? $upload_data['eap_accordion_type'] : '';
 		switch ( $column ) {
 			case 'shortcode':
-				$column_field = '<input style="width: 270px; padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[sp_easyaccordion id=&quot;' . $post_id . '&quot;]"/>';
+				$column_field = '<div class="sp_eap-after-copy-text"><i class="fa fa-check-circle"></i>  Shortcode  Copied to Clipboard! </div><input style="width: 270px; padding: 6px; cursor:pointer;"  type="text" onClick="this.select();" readonly="readonly" value="[sp_easyaccordion id=&quot;' . $post_id . '&quot;]"/>';
 				echo $column_field;
 				break;
 			case 'accordion_type':
 				echo ucwords( str_replace( '-', ' ', $accordion_type ) );
-
 		} // end switch.
 	}
 

@@ -2800,6 +2800,60 @@
 
   });
 
+  $('.post-type-sp_easy_accordion .column-shortcode input').click(function (e) {
+    e.preventDefault();
+    /* Get the text field */
+    var copyText = $(this);
+    /* Select the text field */
+    copyText.select();
+    document.execCommand("copy");
+    jQuery(".sp_eap-after-copy-text").animate({
+      opacity: 1,
+      bottom: 25
+    }, 300);
+    setTimeout(function () {
+      jQuery(".sp_eap-after-copy-text").animate({
+        opacity: 0,
+      }, 200);
+      jQuery(".sp_eap-after-copy-text").animate({
+        bottom: 0
+      }, 0);
+    }, 2000);
+  });
+  $('.eap-shortcode-selectable').click(function (e) {
+    e.preventDefault();
+    sp_eap_copyToClipboard($(this));
+    sp_eap_SelectText($(this));
+    $(this).focus().select();
+    jQuery(".sp_eap-after-copy-text").animate({
+      opacity: 1,
+      bottom: 25
+    }, 300);
+    setTimeout(function () {
+      jQuery(".sp_eap-after-copy-text").animate({
+        opacity: 0,
+      }, 200);
+      jQuery(".sp_eap-after-copy-text").animate({
+        bottom: 0
+      }, 0);
+    }, 2000);
+  });
+
+  function sp_eap_copyToClipboard(element) {
+    var $temp = $("<input>");
+    $("body").append($temp);
+    $temp.val($(element).text()).select();
+    document.execCommand("copy");
+    $temp.remove();
+  }
+  function sp_eap_SelectText(element) {
+    var r = document.createRange();
+    var w = element.get(0);
+    r.selectNodeContents(w);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }
   // Theme preview
   $('.sp_eap_accordion_theme').change(function () {
     var str = "";

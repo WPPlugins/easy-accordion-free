@@ -17,7 +17,14 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 		public function render() {
 
 			// Get the Post ID.
-			$post_id = get_the_ID();
+			$post_id      = get_the_ID();
+			$premium_page = new Easy_Accordion_Premium( SP_PLUGIN_NAME, SP_EA_VERSION );
+			$plugin_data  = $premium_page->happy_users();
+			$plugin_names = array_values( $plugin_data['plugins'] );
+			$install      = 0;
+			foreach ( $plugin_names as &$plugin_name ) {
+				$install += $plugin_name['installs'];
+			}
 
 			echo ( ! empty( $post_id ) ) ? '<div class="sp-ea-upgrade-area">
 			<div class="sp-ea-upgrade-header text-center">
@@ -77,7 +84,7 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 			</div>
 		</div>
 		<div class="sp-ea-upgrade-footer text-center">
-			<h1>Join the 12000+ Happy Users</h2>
+			<h1>Join ' . esc_attr( $install + '15000' ) . '+ Happy Users in 160+ Countries</h2>
 			<div class="buy-btn">
 				<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Get a License Now!</a>
 			</div>

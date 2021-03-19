@@ -1,9 +1,9 @@
 ﻿=== Easy Accordion - Best Accordion FAQ Plugin for WordPress ===
-Contributors: shapedplugin
-Donate link: http://shapedplugin.com/donate
+Contributors: shapedplugin, khalilu, rubel_miah, shamimmiashuhagh
+Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
-Tested up to: 5.6
+Tested up to: 5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ We believe that you shouldn’t be a programmer or hire a developer to create a 
 [youtube https://www.youtube.com/watch?v=rZrx-4cisAY]
 
 
-[__Live Demo__](https://demo.shapedplugin.com/easy-accordion/) | [__Docs__](https://shapedplugin.com/docs/docs/easy-accordion/) | [__Support__](https://shapedplugin.com/support-forum/) | [__Premium features &raquo;__](https://demo.shapedplugin.com/easy-accordion/#feature)
+[__Live Demo__](https://demo.shapedplugin.com/easy-accordion/) | [__Docs__](https://docs.shapedplugin.com/docs/easy-accordion-pro/introduction/) | [__Support__](https://shapedplugin.com/support/?user=lite) | [__Premium features &raquo;__](https://demo.shapedplugin.com/easy-accordion/#feature)
 
 
 = Easy Accordion 2.0 =
@@ -69,7 +69,7 @@ If you want [__16+ Extra Beautiful Premium Themes__](https://demo.shapedplugin.c
 
 = For Faster Support, Features Request, and Bug Reporting =
   
->Ask us at [__Support Forum.__](https://shapedplugin.com/support-forum)
+>Ask us at [__Support__](https://shapedplugin.com/support/?user=lite)
 
 
 = Easy Accordion Pro =
@@ -113,15 +113,13 @@ The Easy Accordion Pro plugin brings the best of both worlds, offering a modern,
 
 = Premium Support = 
 
-The premium version of the plugin entitles you to get fast, friendly, and priority support with replies posted within 24 hours (without holidays). Please submit a support ticket here. This will create a [__support ticket__](https://shapedplugin.com/ask-question/) in our support portal.
+The premium version of the plugin entitles you to get fast, friendly, and priority support with replies posted within 24 hours (without holidays). Please submit a support ticket here. This will create a [__support ticket__](https://shapedplugin.com/support/?user=lite) in our support portal.
 
-For documentation and tutorials go to our [__Documentation.__](https://shapedplugin.com/docs/docs/easy-accordion-pro/)
+For documentation and tutorials go to our [__Documentation.__](https://docs.shapedplugin.com/docs/easy-accordion-pro/introduction/)
 
 
 = Author =
 Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
-
-
 
 
 == Installation ==
@@ -233,13 +231,13 @@ Test the plugin with a WordPress default theme, to be sure that the error is not
 
 Deactivate all plugins you are using and check if the problem is still occurring.
 
-If none of the previously listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and plugin versions you are using and any other information that might help us solve your problem as quickly as possible. Please create a support thread here: [__support forum.__](https://shapedplugin.com/support-forum/)
+If none of the previously listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and plugin versions you are using and any other information that might help us solve your problem as quickly as possible. Please create a support thread here: [__support.__](https://shapedplugin.com/support/?user=lite)
 
 Note: Support will be delayed If you post on Sunday (Sunday is our official holiday).
 
 
 = Q. Where can I report bugs? =
-**A.** If you find a bug, please report it in our active [__support forum.__](https://shapedplugin.com/support-forum/) You will be replied once the issue is resolved.
+**A.** If you find a bug, please report it in our active [__support.__](https://shapedplugin.com/support/?user=lite) You will be replied once the issue is resolved.
 
 
 = Q. Do you want to encourage the developer team for future improvement? =
@@ -260,6 +258,13 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.0.14 - Mar 17, 2021 =
+* New: Shortcode onClick copy option.
+* Improved: Dashboard Generator Settings panel.
+* Improved: Settings page.
+* Improved: Help page.
+* Tested: WordPress 5.7 compatibility.
 
 = 2.0.13 - Feb 01, 2021 =
 * Improved: Pro version compatibility.

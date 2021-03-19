@@ -50,7 +50,7 @@ if ( ! class_exists( 'SP_EAP_Field_image_select' ) ) {
 					}
 					echo '<input ' . $pro_only . ' type="' . $type . '" name="' . $this->field_name( $extra ) . '" value="' . $key . '"' . $this->field_attributes() . $checked . '/>';
 					if ( ! empty( $option['option_name'] ) ) {
-						echo '<p class="eap-image-name"><b>' . $option['option_name'] . '</b></p>';
+						echo '<p class="eap-image-name">' . $option['option_name'] . '</p>';
 					}
 
 					echo '</div>';

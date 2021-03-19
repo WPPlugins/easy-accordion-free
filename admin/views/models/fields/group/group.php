@@ -43,9 +43,9 @@ if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
 				echo '<div class="eapro-cloneable-item eapro-cloneable-hidden">';
 
 				echo '<div class="eapro-cloneable-helper">';
-				echo '<i class="eapro-cloneable-sort fa fa-arrows-alt"></i>';
-				echo '<i class="eapro-cloneable-clone fa fa-clone"></i>';
-				echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '"></i>';
+				echo '<i class="eapro-cloneable-sort fa fa-arrows-alt" title="Sorter"></i>';
+				echo '<i class="eapro-cloneable-clone fa fa-clone" title="Clone"></i>';
+				echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" title="Remove" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '"></i>';
 				echo '</div>';
 
 				echo '<h4 class="eapro-cloneable-title">';
@@ -84,9 +84,9 @@ if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
 						echo '<div class="eapro-cloneable-item">';
 
 						  echo '<div class="eapro-cloneable-helper">';
-						  echo '<i class="eapro-cloneable-sort fa fa-arrows-alt"></i>';
-						  echo '<i class="eapro-cloneable-clone fa fa-clone"></i>';
-						  echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '"></i>';
+						  echo '<i class="eapro-cloneable-sort fa fa-arrows-alt" title="Sorter"></i>';
+						  echo '<i class="eapro-cloneable-clone fa fa-clone"  title="Clone"></i>';
+						  echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '" title="Remove"></i>';
 						  echo '</div>';
 
 						  echo '<h4 class="eapro-cloneable-title">';

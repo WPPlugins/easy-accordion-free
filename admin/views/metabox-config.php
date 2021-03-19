@@ -28,9 +28,9 @@ SP_EAP::createSection(
 		'fields' => array(
 			array(
 				'type'  => 'heading',
-				'image' => plugin_dir_url( __DIR__ ) . 'img/eap-logo.png',
+				'image' => plugin_dir_url( __DIR__ ) . 'img/ea-logo.svg',
 				'after' => '<i class="fa fa-life-ring"></i> Support',
-				'link'  => 'https://shapedplugin.com/support-forum/',
+				'link'  => 'https://shapedplugin.com/support/?user=lite',
 				'class' => 'eap-admin-header',
 			),
 			array(
@@ -39,10 +39,10 @@ SP_EAP::createSection(
 				'title'   => __( 'Accordion Type', 'easy-accordion-free' ),
 				'options' => array(
 					'content-accordion' => array(
-						'text' => __( 'Content', 'wp-carousel-pro' ),
+						'text' => __( 'Content', 'easy-accordion-free' ),
 					),
 					'post-accordion'    => array(
-						'text'     => __( 'Post (Pro)', 'easy-accordion-free' ),
+						'text'     => __( 'Post', 'easy-accordion-free' ),
 						'pro_only' => true,
 					),
 				),
@@ -61,9 +61,18 @@ SP_EAP::createSection(
 				'fields'                 => array(
 					array(
 						'id'         => 'accordion_content_title',
+						'class'      => 'accordion_content_title',
 						'type'       => 'text',
 						'wrap_class' => 'eap_accordion_content_source',
 						'title'      => __( 'Title', 'easy-accordion-free' ),
+					),
+					array(
+						'id'           => 'accordion_content_icon',
+						'type'         => 'icon',
+						'class'        => 'pro_only_field',
+						'wrap_class'   => 'eap_accordion_content_source',
+						'button_title' => __( 'Custom Icon (Pro)', 'easy-accordion-free' ),
+						// 'dependency'   => array( 'accordion_custom_icon', '==', '' ),
 					),
 					array(
 						'id'         => 'accordion_content_description',
@@ -108,17 +117,18 @@ SP_EAP::createSection(
 		'fields' => array(
 			array(
 				'id'       => 'eap_accordion_layout',
+				'class'    => 'eap_accordion_layout',
 				'type'     => 'image_select',
 				'title'    => __( 'Accordion Layout', 'easy-accordion-free' ),
 				'subtitle' => __( 'Choose an accordion layout.', 'easy-accordion-free' ),
 				'options'  => array(
 					'vertical'   => array(
-						'image'       => SP_EA_URL . 'admin/img/vertical.png',
+						'image'       => SP_EA_URL . 'admin/img/vertical.svg',
 						'option_name' => __( 'Vertical', 'easy-accordion-free' ),
 					),
 					'horizontal' => array(
 						'pro_only'    => true,
-						'image'       => SP_EA_URL . 'admin/img/horizontal.png',
+						'image'       => SP_EA_URL . 'admin/img/horizontal.svg',
 						'option_name' => __( 'Horizontal', 'easy-accordion-free' ),
 					),
 				),
@@ -129,7 +139,8 @@ SP_EAP::createSection(
 				'type'       => 'theme_select',
 				'title'      => __( 'Choose a Theme', 'easy-accordion-free' ),
 				'class'      => 'sp_eap_accordion_theme',
-				'subtitle'   => __( 'Select an accordion theme style. 16+ Premium Themes available in <a href="https://demo.shapedplugin.com/easy-accordion/" target="_blank">pro version!</a> ', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b> </a>', 'easy-accordion-free' ),
+				'desc'       => __( 'Check out <a href="https://demo.shapedplugin.com/easy-accordion/"  target="_blank"><b>16+ Premium Pre-designed</b></a> Accordion Themes!', 'easy-accordion-free' ),
 				'options'    => array(
 					'sp-ea-one' => array(
 						'text' => __( 'Theme One', 'easy-accordion-free' ),
@@ -153,6 +164,10 @@ SP_EAP::createSection(
 					),
 					'ea-hover' => array(
 						'text' => __( 'Mouse Over', 'easy-accordion-free' ),
+					),
+					'ea-auto'  => array(
+						'text'     => __( 'AutoPlay', 'easy-accordion-free' ),
+						'pro_only' => true,
 					),
 				),
 				'default'  => 'ea-click',
@@ -350,7 +365,7 @@ SP_EAP::createSection(
 				'id'              => 'eap_icon_size',
 				'type'            => 'spacing',
 				'title'           => __( 'Expand & Collapse Icon Size', 'easy-accordion-free' ),
-				'subtitle'        => __( 'Set accordion collapse and expand icon size. Defualt value is 16px.', 'easy-accordion-free' ),
+				'subtitle'        => __( 'Set accordion collapse and expand icon size. Default value is 16px.', 'easy-accordion-free' ),
 				'all'             => true,
 				'all_icon'        => false,
 				'all_placeholder' => 'speed',
@@ -426,11 +441,52 @@ SP_EAP::createSection(
 			// 'default'  => '#444',
 			// ),
 			array(
+				'id'       => 'eap_title_icon',
+				'type'     => 'switcher',
+				'class'    => 'only-for-pro-switcher',
+				'title'    => __( 'Title Icon', 'easy-accordion-free' ),
+				'subtitle' => __( 'Show/hide title icon. e.g. FontAwesome icon before the accordion title.', 'easy-accordion-free' ),
+				'default'  => false,
+			),
+			array(
+				'id'              => 'eap_title_icon_size',
+				'type'            => 'spacing',
+				'class'           => 'only-for-pro',
+				'title'           => __( 'Title Icon Size ', 'easy-accordion-free' ),
+				'subtitle'        => __( 'Set title icon size.', 'easy-accordion-free' ),
+				'dependency'      => array( 'eap_title_icon', '==', 'true' ),
+				'all'             => true,
+				'all_icon'        => false,
+				'all_placeholder' => '',
+				'default'         => array(
+					'all'   => 20,
+					'units' => 'px',
+				),
+				'units'           => array(
+					'px',
+				),
+			),
+			array(
 				'id'       => 'eap_header_bg_color',
 				'type'     => 'color',
 				'title'    => __( 'Title Background Color', 'easy-accordion-free' ),
 				'subtitle' => __( 'Set accordion title background color.', 'easy-accordion-free' ),
 				'default'  => '#eee',
+			),
+			array(
+				'id'       => 'eap_title_padding',
+				'type'     => 'spacing',
+				'class'    => 'only-for-pro',
+				'title'    => __( 'Title Padding', 'easy-accordion-free' ),
+				'subtitle' => __( 'Set accordion title custom padding.', 'easy-accordion-free' ),
+				'units'    => array( 'px' ),
+				'default'  => array(
+					'left'   => '15',
+					'top'    => '15',
+					'bottom' => '15',
+					'right'  => '15',
+
+				),
 			),
 			// array(
 			// 'id'       => 'eap_description_color',
@@ -445,6 +501,47 @@ SP_EAP::createSection(
 				'title'    => __( 'Description Background Color', 'easy-accordion-free' ),
 				'subtitle' => __( 'Set accordion description background color.', 'easy-accordion-free' ),
 				'default'  => '#fff',
+			),
+			array(
+				'id'       => 'eap_description_padding',
+				'type'     => 'spacing',
+				'class'    => 'only-for-pro',
+				'title'    => __( 'Description Padding', 'easy-accordion-free' ),
+				'subtitle' => __( 'Set accordion description custom padding.', 'easy-accordion-free' ),
+				'units'    => array( 'px' ),
+				'default'  => array(
+					'left'   => '15',
+					'top'    => '15',
+					'bottom' => '15',
+					'right'  => '15',
+				),
+			),
+			array(
+				'type'    => 'notice',
+				'class'   => 'only_pro_notice',
+				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description</b>, <a href="//shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
+			),
+			array(
+				'type'    => 'subheading',
+				'content' => __( 'Accordion Animation', 'easy-accordion-free' ),
+			),
+			array(
+				'id'       => 'eap_animation',
+				'type'     => 'switcher',
+				'class'    => 'only-for-pro-switcher',
+				'title'    => __( 'Animation', 'easy-accordion-free' ),
+				'subtitle' => __( 'On/Off accordion animation.', 'easy-accordion-free' ),
+				'default'  => false,
+			),
+			array(
+				'id'       => 'eap_animation_style',
+				'type'     => 'select',
+				'class'    => 'only-for-pro',
+				'title'    => __( 'Animation Style', 'easy-accordion-free' ),
+				'subtitle' => __( 'Select an animation style for the description content.', 'easy-accordion-free' ),
+				'options'  => array(
+					'fadeIn' => __( 'fadeIn', 'easy-accordion-free' ),
+				),
 			),
 			array(
 				'id'       => 'eap_animation_time',
@@ -472,7 +569,7 @@ SP_EAP::createSection(
 		'fields'          => array(
 			array(
 				'type'    => 'notice',
-				'content' => __( 'These Typography (940+ Google Fonts) options are available in the <a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Pro Version</a> only except color fields.', 'easy-accordion-free' ),
+				'content' => __( 'To unlock These Typography (940+ Google Fonts) options,<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite version.', 'easy-accordion-free' ),
 			),
 			array(
 				'id'         => 'section_title_font_load',
@@ -538,7 +635,7 @@ SP_EAP::createSection(
 					'text-transform' => 'none',
 					'type'           => 'google',
 				),
-				'preview_text' => 'Accordion Title',
+				'preview_text' => 'Accordion Item Title',
 				'preview'      => 'always',
 				'color'        => true,
 			),
@@ -566,7 +663,7 @@ SP_EAP::createSection(
 					'type'           => 'google',
 				),
 				'preview'      => 'always',
-				'preview_text' => 'The Accordion Description',
+				'preview_text' => 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vel voluptatum, earum quibusdam quaerat cum quidem Culpa nam placeat iste laudantium illum, in aperiam deserunt ullam cumque libero. Vero, aut pariatur amet consectetur adipisicing elit. Facilis, tempora, quasi repellat reiciendis praesentium accusantium perspiciatis vero vitae numquam blanditiis nisi accusamus saepe eius.',
 			),
 		), // End of fields array.
 	)
