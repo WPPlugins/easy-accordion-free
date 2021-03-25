@@ -48,7 +48,7 @@ foreach ( $content_sources as $key => $content_source ) {
 	if ( ! empty( $content_description ) ) {
 		$content_description_markup = sprintf(
 			'<div class="ea-body"> %1$s </div>',
-			 $content_description 
+			wpautop( $content_description )
 		);
 	} elseif ( empty( $content_description ) ) {
 		$content_description_markup = sprintf(
