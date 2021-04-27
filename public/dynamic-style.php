@@ -18,12 +18,12 @@ $section_title_typho_color       = isset( $section_title_typho['color'] ) ? $sec
 $acc_section_title_margin_bottom = isset( $shortcode_data['section_title_margin_bottom']['all'] ) ? $shortcode_data['section_title_margin_bottom']['all'] : $shortcode_data['section_title_margin_bottom'];
 
 $eap_description_bg             = isset( $shortcode_data['eap_description_bg_color'] ) ? $shortcode_data['eap_description_bg_color'] : '';
-$eap_content_typo_color = isset( $eap_content_typo['color'] ) ? $eap_content_typo['color'] : '#444';
+$eap_content_typo_color         = isset( $eap_content_typo['color'] ) ? $eap_content_typo['color'] : '#444';
 $eap_accordion_fillspace        = isset( $shortcode_data['eap_accordion_fillspace'] ) ? $shortcode_data['eap_accordion_fillspace'] : '';
 $eap_accordion_fillspace_height = isset( $shortcode_data['eap_accordion_fillspace_height']['all'] ) ? $shortcode_data['eap_accordion_fillspace_height']['all'] : $shortcode_data['eap_accordion_fillspace_height'];
 $eap_ex_icon_position           = isset( $shortcode_data['eap_icon_position'] ) ? $shortcode_data['eap_icon_position'] : '';
 $eap_icon_color                 = isset( $shortcode_data['eap_icon_color_set'] ) ? $shortcode_data['eap_icon_color_set'] : '';
-$eap_icon_size            = isset( $shortcode_data['eap_icon_size']['all'] ) ? $shortcode_data['eap_icon_size']['all'] : $shortcode_data['eap_icon_size'];
+$eap_icon_size                  = isset( $shortcode_data['eap_icon_size']['all'] ) ? $shortcode_data['eap_icon_size']['all'] : $shortcode_data['eap_icon_size'];
 $eap_header_bg                  = isset( $shortcode_data['eap_header_bg_color'] ) ? $shortcode_data['eap_header_bg_color'] : '';
 $eap_border                     = isset( $shortcode_data['eap_border_css'] ) ? $shortcode_data['eap_border_css'] : '';
 $eap_border_width               = isset( $eap_border['all'] ) ? $eap_border['all'] : $eap_border['width'];
@@ -38,14 +38,14 @@ if ( true == $acc_section_title ) {
 	$ea_dynamic_css .= '.eap_section_title_' . $accordion_id . ' { color: ' . $section_title_typho_color . ' !important; margin-bottom:  ' . $acc_section_title_margin_bottom . 'px !important; }';
 }
 if ( 'vertical' === $accordion_layout ) {
-	$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single {border: ' . $eap_border_width . 'px ' . $eap_border_style . ' ' . $eap_border_color . '; }#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single  .ea-header a {color: ' . $eap_title_typho_color . ';}#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single .ea-body {background: ' . $eap_description_bg . '; color: ' . $eap_content_typo_color . ';}';
+	$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single {border: ' . $eap_border_width . 'px ' . $eap_border_style . ' ' . $eap_border_color . '; }#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.ea-header a {color: ' . $eap_title_typho_color . ';}#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.sp-collapse>.ea-body {background: ' . $eap_description_bg . '; color: ' . $eap_content_typo_color . ';}';
 	if ( true == $eap_accordion_fillspace ) {
-		$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single  .ea-body {display: block;height: ' . $eap_accordion_fillspace_height . 'px; overflow: auto;}';
+		$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.sp-collapse>.ea-body {display: block;height: ' . $eap_accordion_fillspace_height . 'px; overflow: auto;}';
 	}
 	if ( 'sp-ea-one' === $accordion_theme_class ) {
-		$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single {background: ' . $eap_header_bg . ';}#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single  .ea-header a .ea-expand-icon.fa { float: ' . $eap_ex_icon_position . '; color: ' . $eap_icon_color . ';font-size: ' . $eap_icon_size . 'px;}';
+		$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single {background: ' . $eap_header_bg . ';}#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.ea-header a .ea-expand-icon.fa { float: ' . $eap_ex_icon_position . '; color: ' . $eap_icon_color . ';font-size: ' . $eap_icon_size . 'px;}';
 		if ( 'right' === $eap_ex_icon_position ) {
-			$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion  .sp-ea-single  .ea-header a .ea-expand-icon.fa {margin-right: 0;}';
+			$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.ea-header a .ea-expand-icon.fa {margin-right: 0;}';
 		}
 	}
 }

@@ -259,6 +259,10 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.16 - Mar 25, 2021 =
+* Fix: Nested accordion styles issue.
+* Fix: When click on accordion it backs to top issue.
+
 = 2.0.15 - Mar 19, 2021 =
 * Fix: Line break issue.
 
