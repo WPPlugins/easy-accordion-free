@@ -259,6 +259,11 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.17 - Apr 27, 2021 =
+* Fix: Twenty twenty theme iframe issue.
+* Fix: Premium page responsive issue.
+* Improved: Help Tooltip position.
+
 = 2.0.16 - Mar 25, 2021 =
 * Fix: Nested accordion styles issue.
 * Fix: When click on accordion it backs to top issue.
