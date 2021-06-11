@@ -146,6 +146,7 @@ class Easy_Accordion_Free_Shortcode {
 		$eap_collapse_icon        = 'fa-plus';
 		$eap_expand_icon          = 'fa-minus';
 		// Description.
+		$eap_autop              = isset( $shortcode_data['eap_autop'] ) ? $shortcode_data['eap_autop'] : true;
 		$eap_content_typo       = isset( $shortcode_data['eap_content_typography'] ) ? $shortcode_data['eap_content_typography'] : '';
 		$eap_content_typo_color = isset( $eap_content_typo['color'] ) ? $eap_content_typo['color'] : '#444';
 		$eap_description_bg     = isset( $shortcode_data['eap_description_bg_color'] ) ? $shortcode_data['eap_description_bg_color'] : '';

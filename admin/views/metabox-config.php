@@ -496,6 +496,16 @@ SP_EAP::createSection(
 			// 'default'  => '#444',
 			// ),
 			array(
+				'id'         => 'eap_autop',
+				'type'       => 'switcher',
+				'title'      => __( 'Line Break', 'easy-accordion-free' ),
+				'subtitle'   => __( 'wpautop/line break with paragraph in description.', 'easy-accordion-free' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-pro' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-pro' ),
+				'text_width' => 94,
+				'default'    => true,
+			),
+			array(
 				'id'       => 'eap_description_bg_color',
 				'type'     => 'color',
 				'title'    => __( 'Description Background Color', 'easy-accordion-free' ),

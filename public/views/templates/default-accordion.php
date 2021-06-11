@@ -27,7 +27,12 @@ foreach ( $content_sources as $key => $content_source ) {
 	$content_title = $content_source['accordion_content_title'];
 	$content_embed = $content_source['accordion_content_description'];
 	global $wp_embed;
-	$content_description = do_shortcode( $wp_embed->autoembed( $content_embed ) );
+	$content_embed = $wp_embed->autoembed( $content_embed );
+	if ( $eap_autop ) {
+		$content_embed = wpautop( $content_embed );
+	}
+
+	$content_description = do_shortcode( $content_embed );
 	if ( 'ea-first-open' === $eap_accordion_mode ) {
 		$a_open_first      = ( 1 == $ea_key ) ? 'collapsed show' : '';
 		$expand_icon_first = ( 1 == $ea_key ) ? $eap_expand_icon : $eap_collapse_icon;
@@ -48,7 +53,7 @@ foreach ( $content_sources as $key => $content_source ) {
 	if ( ! empty( $content_description ) ) {
 		$content_description_markup = sprintf(
 			'<div class="ea-body"> %1$s </div>',
-			wpautop( $content_description )
+			$content_description
 		);
 	} elseif ( empty( $content_description ) ) {
 		$content_description_markup = sprintf(
