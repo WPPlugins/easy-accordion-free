@@ -5,7 +5,7 @@
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.0.18
+ * Version:     2.0.19
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -33,6 +33,7 @@ function is_easy_accordion_pro() {
  * The main class.
  */
 class SP_EASY_ACCORDION_FREE {
+
 	/**
 	 * The loader that's responsible for maintaining and registering all hooks that power
 	 * the plugin.
@@ -50,7 +51,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.0.18';
+	public $version = '2.0.19';
 
 	/**
 	 * The name of the plugin.
@@ -153,7 +154,6 @@ class SP_EASY_ACCORDION_FREE {
 	 * @access   private
 	 */
 	private function define_admin_hooks() {
-
 		$plugin_admin = new Easy_Accordion_Free_Admin( SP_PLUGIN_NAME, SP_EA_VERSION );
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_admin_styles' );
@@ -171,6 +171,10 @@ class SP_EASY_ACCORDION_FREE {
 		// Premium page.
 		$premium_page = new Easy_Accordion_Premium( SP_PLUGIN_NAME, SP_EA_VERSION );
 		$this->loader->add_action( 'admin_menu', $premium_page, 'premium_admin_menu', 40 );
+		// import export tools.
+		$import_export = new Easy_Accordion_Import_Export( SP_PLUGIN_NAME, SP_EA_VERSION );
+		$this->loader->add_action( 'wp_ajax_eap_export_accordions', $import_export, 'export_accordions' );
+		$this->loader->add_action( 'wp_ajax_eap_import_accordions', $import_export, 'import_accordions' );
 	}
 
 	/**
@@ -183,7 +187,6 @@ class SP_EASY_ACCORDION_FREE {
 	 * @access   private
 	 */
 	private function set_locale() {
-
 		$plugin_i18n = new Easy_Accordion_Free_I18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
@@ -223,9 +226,11 @@ class SP_EASY_ACCORDION_FREE {
 		require_once SP_EA_PATH . '/admin/views/models/classes/setup.class.php';
 		require_once SP_EA_PATH . '/admin/views/metabox-config.php';
 		require_once SP_EA_PATH . '/admin/views/option-config.php';
+		require_once SP_EA_PATH . '/admin/views/tools-config.php';
 		require_once SP_EA_PATH . '/admin/views/notices/review.php';
 		require_once SP_EA_PATH . '/public/views/class-easy-accordion-free-shortcode.php';
 		require_once SP_EA_PATH . '/public/views/deprecated/shortcode-deprecated.php';
+		require_once SP_EA_PATH . '/includes/class-easy-accordion-import-export.php';
 	}
 
 	/**
@@ -255,7 +260,7 @@ class SP_EASY_ACCORDION_FREE {
 	 * @since    2.0.0
 	 */
 	public function run() {
-		$this->loader->run();
+		 $this->loader->run();
 	}
 }
 

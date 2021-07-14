@@ -248,26 +248,28 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 				// font awesome 4 and 5.
 				if ( apply_filters( 'eapro_fa4', false ) ) {
-					wp_enqueue_style( 'eapro-fa', SP_EA_URL . 'public/assets/css/font-awesome' . $min . '.css', array(), '4.7.0', 'all' );
+					wp_enqueue_style( 'eapro-fa', SP_EA_URL . 'public/assets/css/font-awesome' . $min . '.css', array(), SP_EA_VERSION, 'all' );
 				} else {
-					wp_enqueue_style( 'eapro-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all' . $min . '.css', array(), '5.13.0', 'all' );
-					wp_enqueue_style( 'eapro-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/v4-shims' . $min . '.css', array(), '5.13.0', 'all' );
+					wp_enqueue_style( 'eapro-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all' . $min . '.css', array(), SP_EA_VERSION, 'all' );
+					wp_enqueue_style( 'eapro-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/v4-shims' . $min . '.css', array(), SP_EA_VERSION, 'all' );
 				}
 
 				// framework core styles.
-				wp_enqueue_style( 'eapro', SP_EAP::include_plugin_url( 'assets/css/eapro' . $min . '.css' ), array(), '1.0.0', 'all' );
+				wp_enqueue_style( 'eapro', self::include_plugin_url( 'assets/css/eapro' . $min . '.css' ), array(), SP_EA_VERSION, 'all' );
 
 				// rtl styles.
 				if ( is_rtl() ) {
-					wp_enqueue_style( 'eapro-rtl', SP_EAP::include_plugin_url( 'assets/css/eapro-rtl' . $min . '.css' ), array(), '1.0.0', 'all' );
+					wp_enqueue_style( 'eapro-rtl', self::include_plugin_url( 'assets/css/eapro-rtl' . $min . '.css' ), array(), SP_EA_VERSION, 'all' );
 				}
 
 				// framework core scripts.
-				wp_enqueue_script( 'eapro-plugins', SP_EAP::include_plugin_url( 'assets/js/eapro-plugins' . $min . '.js' ), array(), '1.0.0', true );
-				wp_enqueue_script( 'eapro', SP_EAP::include_plugin_url( 'assets/js/eapro' . $min . '.js' ), array( 'eapro-plugins' ), '1.0.0', true );
+				wp_enqueue_script( 'eapro-plugins', self::include_plugin_url( 'assets/js/eapro-plugins' . $min . '.js' ), array(), SP_EA_VERSION, true );
+				wp_enqueue_script( 'eapro', self::include_plugin_url( 'assets/js/eapro' . $min . '.js' ), array( 'eapro-plugins' ), SP_EA_VERSION, true );
 
 				wp_localize_script(
-					'eapro', 'eapro_vars', array(
+					'eapro',
+					'eapro_vars',
+					array(
 						'pluginsUrl'    => SP_EA_URL,
 						'color_palette' => apply_filters( 'eapro_color_palette', array() ),
 						'i18n'          => array(

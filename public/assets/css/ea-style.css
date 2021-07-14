@@ -111,3 +111,7 @@
     transition-duration: 0.5s;
     transition-timing-function: linear
 }
+.sp-collapse .ea-body iframe{
+    height: 400px !important;
+    width: 100% !important;
+}

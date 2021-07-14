@@ -2572,7 +2572,7 @@
         mouseenter: function () {
 
           $tooltip = $('<div class="eapro-tooltip"></div>').html($this.find('.eapro-help-text').html()).appendTo('body');
-          offset_left = (SP_EAP.vars.is_rtl) ? ($this.offset().left + 24) : ($this.offset().left - $tooltip.outerWidth());
+          offset_left = (SP_EAP.vars.is_rtl) ? ($this.offset().left - $tooltip.outerWidth()) : ($this.offset().left + 24);
 
           $tooltip.css({
             top: $this.offset().top - (($tooltip.outerHeight() / 2) - 14),
@@ -2878,5 +2878,84 @@
     }
   }
   );
+
+  // Accordion export.
+
+  var $export_type = $('.eap_what_export').find('input:checked').val();
+  $('.eap_what_export').on('change', function () {
+    $export_type = $(this).find('input:checked').val();
+  });
+  $('.eap_export .eapro--button').click(function (event) {
+    event.preventDefault();
+    var $accordion_ids = $('.eap_post_ids select').val();
+    var $accordion_ids_type = 'all_shortcodes' === $export_type ? 'all_shortcodes' : $accordion_ids;
+    var $ex_nonce = $('#eapro_options_noncesp_eap_tools').val();
+    if ('all_shortcodes' === $export_type || 'selected_shortcodes' === $export_type ) {
+      var data = {
+        action: 'eap_export_accordions',
+        eap_ids: $accordion_ids_type,
+        nonce: $ex_nonce,
+      }
+      $.post(ajaxurl, data, function (resp) {
+        if (resp) {
+          // Convert JSON Array to string.
+          var json = JSON.stringify(resp);
+          // Convert JSON string to BLOB.
+          json = [json];
+          var blob = new Blob(json);
+          var link = document.createElement('a');
+          var eap_time = $.now();
+          link.href = window.URL.createObjectURL(blob);
+          link.download = "easy-accordion-export-" + eap_time + ".json";
+          link.click();
+          $('.eapro-form-result.eapro-form-success').text('Exported successfully!').show();
+          setTimeout(function () {
+            $('.eapro-form-result.eapro-form-success').hide().text('');
+            $('.eap_post_ids select').val('').trigger('chosen:updated');
+          }, 3000);
+        }
+      });
+    } else {
+      $('.eapro-form-result.eapro-form-success').text('No accordion group selected.').show();
+      setTimeout(function () {
+        $('.eapro-form-result.eapro-form-success').hide().text('');
+      }, 3000);
+    }
+  });
+  // Accordion import.
+  $('.eap_import button.import').click(function (event) {
+    event.preventDefault();
+    var eap_accordions = $('#import').prop('files')[0];
+    if ($('#import').val() != '') {
+      var $im_nonce = $('#eapro_options_noncesp_eap_tools').val();
+      var reader = new FileReader();
+      reader.readAsText(eap_accordions);
+      reader.onload = function (event) {
+        var jsonObj = JSON.stringify(event.target.result);
+        $.ajax({
+          url: ajaxurl,
+          type: 'POST',
+          data: {
+            accordion: jsonObj,
+            action: 'eap_import_accordions',
+            nonce: $im_nonce,
+          },
+          success: function (resp) {
+            $('.eapro-form-result.eapro-form-success').text('Imported successfully!').show();
+            setTimeout(function () {
+              $('.eapro-form-result.eapro-form-success').hide().text('');
+              $('#import').val('');
+              window.location.replace($('#eap_link_redirect').attr('href'));
+            }, 2000);
+          }
+        });
+      }
+    } else {
+      $('.eapro-form-result.eapro-form-success').text('No exported json file chosen.').show();
+      setTimeout(function () {
+        $('.eapro-form-result.eapro-form-success').hide().text('');
+      }, 3000);
+    }
+  });
 
 })(jQuery, window, document);

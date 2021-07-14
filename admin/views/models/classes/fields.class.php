@@ -111,7 +111,8 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 						$query = new WP_Query(
 							wp_parse_args(
-								$query_args, array(
+								$query_args,
+								array(
 									's'              => $term,
 									'post_type'      => $option,
 									'post_status'    => 'publish',
@@ -124,7 +125,8 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 						$query = new WP_Query(
 							wp_parse_args(
-								$query_args, array(
+								$query_args,
+								array(
 									'post_type'   => $option,
 									'post_status' => 'publish',
 								)
@@ -139,6 +141,21 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 						}
 					}
 
+					break;
+
+				case 'sp_easy_accordion':
+					$eap_get_specific = array(
+						'post_type' => 'sp_easy_accordion',
+					);
+					$query_args       = array_merge( $query_args, $eap_get_specific );
+					$all_posts        = get_posts( $query_args );
+
+					if ( ! is_wp_error( $all_posts ) && ! empty( $all_posts ) ) {
+						foreach ( $all_posts as $post_obj ) {
+							$options[ $post_obj->ID ] = isset( $post_obj->post_title ) && ! empty( $post_obj->post_title ) ? $post_obj->post_title : 'Untitled';
+						}
+					}
+					wp_reset_postdata();
 					break;
 
 				case 'terms':
@@ -180,7 +197,8 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 						$query = new WP_Term_Query(
 							wp_parse_args(
-								$query_args, array(
+								$query_args,
+								array(
 									'search'     => $term,
 									'taxonomy'   => $option,
 									'hide_empty' => false,
@@ -193,7 +211,8 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 						$query = new WP_Term_Query(
 							wp_parse_args(
-								$query_args, array(
+								$query_args,
+								array(
 									'taxonomy'   => $option,
 									'hide_empty' => false,
 								)

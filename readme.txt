@@ -259,6 +259,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.19 - Jun 11, 2021 =
+* New: Export and Import option for accordion groups.
+
 = 2.0.18 - May 29, 2021 =
 * New: wpautop/line break enabled/disabled option.
 

@@ -530,6 +530,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 			$has_nav       = ( count( $this->pre_tabs ) > 1 ) ? true : false;
 			$show_all      = ( ! $has_nav ) ? ' eapro-show-all' : '';
+			$show_buttons  = isset( $this->args['show_buttons'] ) ? $this->args['show_buttons'] : true;
 			$ajax_class    = ( $this->args['ajax_save'] ) ? ' eapro-save-ajax' : '';
 			$sticky_class  = ( $this->args['sticky_header'] ) ? ' eapro-sticky-header' : '';
 			$wrapper_class = ( $this->args['framework_class'] ) ? ' ' . $this->args['framework_class'] : '';
@@ -543,7 +544,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 			echo '<div class="eapro-form-result eapro-form-success ' . esc_attr( $notice_class ) . '">' . wp_kses_post( $notice_text ) . '</div>';
 
-		//	echo ( $this->args['show_form_warning'] ) ? '<div class="eapro-form-result eapro-form-warning">' . esc_html__( 'Settings have changed, you should save them!', 'easy-accordion-pro' ) . '</div>' : '';
+			// echo ( $this->args['show_form_warning'] ) ? '<div class="eapro-form-result eapro-form-warning">' . esc_html__( 'Settings have changed, you should save them!', 'easy-accordion-pro' ) . '</div>' : '';
 
 			echo '<div class="eapro-container">';
 
@@ -557,7 +558,11 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			echo '<div class="eapro-header-inner">';
 
 			echo '<div class="eapro-header-left">';
-			echo '<h1><img src="' . SP_EA_URL . '/admin/img/ea-icon.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+			if ( $show_buttons ) {
+				echo '<h1><img src="' . SP_EA_URL . '/admin/img/ea-icon.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+			} else {
+				echo '<h1><img src="' . SP_EA_URL . '/admin/img/import-export.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+			}
 			echo '</div>';
 
 			echo '<div class="eapro-header-right">';
@@ -572,13 +577,13 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			echo ( $has_nav && $this->args['show_all_options'] ) ? '<div class="eapro-expand-all" title="' . esc_html__( 'show all options', 'easy-accordion-free' ) . '"><i class="fa fa-outdent"></i></div>' : '';
 
 			echo ( $this->args['show_search'] ) ? '<div class="eapro-search"><input type="text" name="eapro-search" placeholder="' . esc_html__( 'Search option(s)', 'easy-accordion-free' ) . '" autocomplete="off" /></div>' : '';
-
-			echo '<div class="eapro-buttons">';
-			echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary eapro-top-save eapro-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save', 'easy-accordion-free' ) . '" data-save="' . esc_html__( 'Saving...', 'easy-accordion-free' ) . '">';
-			echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="eapro_transient[reset_section]" class="button button-secondary eapro-reset-section eapro-confirm" value="' . esc_html__( 'Reset Section', 'easy-accordion-free' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'easy-accordion-free' ) . '">' : '';
-			echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="eapro_transient[reset]" class="button eapro-warning-primary eapro-reset-all eapro-confirm" value="' . esc_html__( 'Reset All', 'easy-accordion-free' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'easy-accordion-free' ) . '">' : '';
-			echo '</div>';
-
+			if ( $show_buttons ) {
+				echo '<div class="eapro-buttons">';
+				echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary eapro-top-save eapro-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save', 'easy-accordion-pro' ) . '" data-save="' . esc_html__( 'Saving...', 'easy-accordion-pro' ) . '">';
+				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="eapro_transient[reset_section]" class="button button-secondary eapro-reset-section eapro-confirm" value="' . esc_html__( 'Reset Section', 'easy-accordion-pro' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'easy-accordion-pro' ) . '">' : '';
+				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="eapro_transient[reset]" class="button eapro-warning-primary eapro-reset-all eapro-confirm" value="' . esc_html__( 'Reset All', 'easy-accordion-pro' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'easy-accordion-pro' ) . '">' : '';
+				echo '</div>';
+			}
 			echo '</div>';
 
 			echo '<div class="clear"></div>';
