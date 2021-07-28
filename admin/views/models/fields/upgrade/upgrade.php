@@ -62,10 +62,12 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 				<li> Margin Between Accordions.</li>
 				<li>Accordion Border and Radius options.</li>
 				<li>AutoPlay Accordion.</li>
+				<li>Expand/Collapse All Button.</li>
 			</ul>
 		</div>
 		<div class="col-6">
 			<ul>
+				<li> Ajax Search through all FAQ items in the front-end.</li>
 				<li> 940+ Google Fonts. (Typography Options)</li>
 				<li>Supported any Contents. (e.g. HTML, shortcodes, images, YouTube, audio etc.)</li>
 				<li>Accordion Title Background Color & Custom Padding.</li>

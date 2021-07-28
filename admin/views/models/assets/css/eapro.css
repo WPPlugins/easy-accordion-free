@@ -4464,6 +4464,11 @@
   line-height: 18px;
 }
 
+.only-for-pro-switcher .eapro-title,
+.only-for-pro .eapro-title{
+  opacity: .7;
+}
+
 .only-for-pro .eapro-fieldset {
   pointer-events: none;
   opacity: 0.7;
@@ -4575,4 +4580,9 @@
   -moz-transform: rotate(-90deg);
   -ms-transform: rotate(-90deg);
   -o-transform: rotate(-90deg);
+}
+/* Accordion open mode style */
+.eap_accordion_open_mode .eapro-fieldset ul li:last-child{
+  opacity: .7;
+  pointer-events: none;
 }

@@ -37,14 +37,17 @@ foreach ( $content_sources as $key => $content_source ) {
 		$a_open_first      = ( 1 == $ea_key ) ? 'collapsed show' : '';
 		$expand_icon_first = ( 1 == $ea_key ) ? $eap_expand_icon : $eap_collapse_icon;
 		$expand_class      = ( 1 == $ea_key ) ? 'ea-expand' : '';
+		$aria_expanded     = ( 1 == $ea_key ) ? 'true' : 'false';
 	} elseif ( 'ea-multi-open' === $eap_accordion_mode ) {
 		$a_open_first      = 'collapsed show';
 		$expand_icon_first = $eap_expand_icon;
 		$expand_class      = 'ea-expand';
+		$aria_expanded     = 'true';
 	} elseif ( 'ea-all-close' === $eap_accordion_mode ) {
 		$a_open_first      = 'spcollapse';
 		$expand_icon_first = $eap_collapse_icon;
 		$expand_class      = '';
+		$aria_expanded     = 'false';
 	}
 	$data_parent_id      = ( false == $eap_mutliple_collapse ) ? 'data-parent="#sp-ea-' . $post_id . '"' : '';
 	$eap_exp_icon_markup = ( true == $eap_icon ) ? '<i class="ea-expand-icon fa ' . $expand_icon_first . '"></i>' : '';
@@ -62,10 +65,11 @@ foreach ( $content_sources as $key => $content_source ) {
 	}
 		echo '<div class="ea-card ' . $expand_class . ' ' . $accordion_item_class . '">';
 			echo sprintf(
-				'<h3 class="ea-header"><a class="collapsed" data-sptoggle="spcollapse" %1$s href="javascript:void(0)">%2$s %3$s</a></h3>',
+				'<h3 class="ea-header"><a class="collapsed" data-sptoggle="spcollapse" %1$s href="javascript:void(0)" aria-expanded="%4$s">%2$s %3$s</a></h3>',
 				$data_sptarget,
 				$eap_icon_markup,
-				$content_title
+				$content_title,
+				$aria_expanded
 			);
 		echo '<div class="sp-collapse spcollapse ' . $a_open_first . '" id="collapse' . $post_id . $key . '" ' . $data_parent_id . '>';
 		echo $content_description_markup;

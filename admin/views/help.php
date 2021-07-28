@@ -126,11 +126,13 @@ class Easy_Accordion_Free_Help {
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Accordion Border and Radius options.</li>
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">AutoPlay Accordion.</li>
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">940+ Google Fonts. (Typography Options).</li>
+										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Supported any Contents. (e.g. HTML, shortcodes, images, YouTube, audio etc.)</li>
 									</ul>
 								</div>
 								<div class="col-lg-6">
 									<ul class="upgrade-list">
-										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Supported any Contents. (e.g. HTML, shortcodes, images, YouTube, audio etc.)</li>
+										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Expand/Collapse All Button.</li>
+										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Ajax Search through all FAQ items in the front-end.</li>
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Accordion Title Background Color & Custom Padding.</li>
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Accordion Description Background Color.</li>						
 										<li><img src="<?php echo SP_EA_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Accordion Description Custom Padding.</li>
