@@ -259,6 +259,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.0.21 - Jul 28, 2021 =
+* Fix: Accordion CSS style is broken.
+
 = 2.0.20 - Jul 14, 2021 =
 * Improved: Backend options panel and typo.
 * Fix: Accessibility issue.

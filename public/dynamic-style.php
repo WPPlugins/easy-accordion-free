@@ -18,28 +18,29 @@ $section_title_typho_color       = isset( $section_title_typho['color'] ) ? $sec
 $acc_section_title_margin_bottom = isset( $shortcode_data['section_title_margin_bottom']['all'] ) ? $shortcode_data['section_title_margin_bottom']['all'] : $shortcode_data['section_title_margin_bottom'];
 
 $eap_description_bg             = isset( $shortcode_data['eap_description_bg_color'] ) ? $shortcode_data['eap_description_bg_color'] : '';
+$eap_content_typo               = isset( $shortcode_data['eap_content_typography'] ) ? $shortcode_data['eap_content_typography'] : '';
 $eap_content_typo_color         = isset( $eap_content_typo['color'] ) ? $eap_content_typo['color'] : '#444';
 $eap_accordion_fillspace        = isset( $shortcode_data['eap_accordion_fillspace'] ) ? $shortcode_data['eap_accordion_fillspace'] : '';
 $eap_accordion_fillspace_height = isset( $shortcode_data['eap_accordion_fillspace_height']['all'] ) ? $shortcode_data['eap_accordion_fillspace_height']['all'] : $shortcode_data['eap_accordion_fillspace_height'];
 $eap_ex_icon_position           = isset( $shortcode_data['eap_icon_position'] ) ? $shortcode_data['eap_icon_position'] : '';
-$eap_icon_color                 = isset( $shortcode_data['eap_icon_color_set']['color1'] ) ? $shortcode_data['eap_icon_color_set']['color1'] : '#444';
+$eap_icon_color                 = isset( $shortcode_data['eap_icon_color_set'] ) ? $shortcode_data['eap_icon_color_set'] : '#444';
 $eap_icon_size                  = isset( $shortcode_data['eap_icon_size']['all'] ) ? $shortcode_data['eap_icon_size']['all'] : $shortcode_data['eap_icon_size'];
-$eap_header_bg                  = isset( $shortcode_data['eap_header_bg_color']['color1'] ) ? $shortcode_data['eap_header_bg_color']['color1'] : '#eee';
+$eap_header_bg                  = isset( $shortcode_data['eap_header_bg_color'] ) ? $shortcode_data['eap_header_bg_color'] : '#eee';
 $eap_border                     = isset( $shortcode_data['eap_border_css'] ) ? $shortcode_data['eap_border_css'] : '';
 $eap_border_width               = isset( $eap_border['all'] ) ? $eap_border['all'] : $eap_border['width'];
 $eap_border_style               = isset( $eap_border['style'] ) ? $eap_border['style'] : '';
 $eap_border_color               = isset( $eap_border['color'] ) ? $eap_border['color'] : '';
 
 $ea_dynamic_css .= '#sp-ea-' . $accordion_id . ' .spcollapsing { height: 0; overflow: hidden; transition-property: height;transition-duration: ' . $eap_animation_time . 'ms;} .sp-easy-accordion iframe {width: 100%;}';
-if ( true == $eap_preloader ) {
+if ( $eap_preloader ) {
 	$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '{ position: relative; }#sp-ea-' . $accordion_id . ' .ea-card{ opacity: 0;}#eap-preloader-' . $accordion_id . '{ position: absolute; left: 0; top: 0; height: 100%;width: 100%; text-align: center;display: flex; align-items: center;justify-content: center;}';
 }
-if ( true == $acc_section_title ) {
+if ( $acc_section_title ) {
 	$ea_dynamic_css .= '.eap_section_title_' . $accordion_id . ' { color: ' . $section_title_typho_color . ' !important; margin-bottom:  ' . $acc_section_title_margin_bottom . 'px !important; }';
 }
 if ( 'vertical' === $accordion_layout ) {
 	$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single {border: ' . $eap_border_width . 'px ' . $eap_border_style . ' ' . $eap_border_color . '; }#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.ea-header a {color: ' . $eap_title_typho_color . ';}#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.sp-collapse>.ea-body {background: ' . $eap_description_bg . '; color: ' . $eap_content_typo_color . ';}';
-	if ( true == $eap_accordion_fillspace ) {
+	if ( $eap_accordion_fillspace ) {
 		$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '.sp-easy-accordion>.sp-ea-single>.sp-collapse>.ea-body {display: block;height: ' . $eap_accordion_fillspace_height . 'px; overflow: auto;}';
 	}
 	if ( 'sp-ea-one' === $accordion_theme_class ) {

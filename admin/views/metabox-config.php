@@ -267,6 +267,27 @@ SP_EAP::createSection(
 				'default'    => false,
 			),
 			array(
+				'id'              => 'section_title_margin_bottom',
+				'type'            => 'spacing',
+				'title'           => __( 'Margin Bottom from Section Title', 'easy-accordion-free' ),
+				'subtitle'        => __( 'Set a margin bottom for the accordion section title. Defualt value is 30px.', 'easy-accordion-free' ),
+				'all'             => true,
+				'all_icon'        => '<i class="fa fa-long-arrow-down"></i>',
+				'class'           => 'section-title-margin',
+				'all_placeholder' => 'margin',
+				'default'         => array(
+					'all' => '30',
+				),
+				'units'           => array(
+					'px',
+				),
+				'dependency'      => array(
+					'section_title',
+					'==',
+					'true',
+				),
+			),
+			array(
 				'id'         => 'eap_faq_collapse_button',
 				'type'       => 'switcher',
 				'class'      => 'only-for-pro-switcher',
@@ -287,27 +308,6 @@ SP_EAP::createSection(
 				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
 				'text_width' => 80,
 				'default'    => false,
-			),
-			array(
-				'id'              => 'section_title_margin_bottom',
-				'type'            => 'spacing',
-				'title'           => __( 'Margin Bottom from Section Title', 'easy-accordion-free' ),
-				'subtitle'        => __( 'Set a margin bottom for the accordion section title. Defualt value is 30px.', 'easy-accordion-free' ),
-				'all'             => true,
-				'all_icon'        => '<i class="fa fa-long-arrow-down"></i>',
-				'class'           => 'section-title-margin',
-				'all_placeholder' => 'margin',
-				'default'         => array(
-					'all' => '30',
-				),
-				'units'           => array(
-					'px',
-				),
-				'dependency'      => array(
-					'section_title',
-					'==',
-					'true',
-				),
 			),
 			array(
 				'type'    => 'subheading',
