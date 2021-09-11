@@ -1,15 +1,36 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework fields.class file.
  *
- * Fields Class
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP_Fields' ) ) {
+	/**
+	 *
+	 * Fields Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	abstract class SP_EAP_Fields extends SP_EAP_Abstract {
 
+		/**
+		 * Constructor of the class.
+		 *
+		 * @param array  $field field.
+		 * @param string $value value.
+		 * @param string $unique unique.
+		 * @param string $where where.
+		 * @param string $parent parent.
+		 */
 		public function __construct( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
 			$this->field  = $field;
 			$this->value  = $value;
@@ -18,6 +39,11 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 			$this->parent = $parent;
 		}
 
+		/**
+		 * Field name.
+		 *
+		 * @param array $nested_name Field name.
+		 */
 		public function field_name( $nested_name = '' ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -33,6 +59,11 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field attributes.
+		 *
+		 * @param array $custom_atts Field attributes.
+		 */
 		public function field_attributes( $custom_atts = array() ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -52,7 +83,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 			if ( ! empty( $attributes ) ) {
 				foreach ( $attributes as $key => $value ) {
-					if ( $value === 'only-key' ) {
+					if ( 'only-key' === $value ) {
 						$atts .= ' ' . esc_attr( $key );
 					} else {
 						$atts .= ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
@@ -64,10 +95,16 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field before.
+		 */
 		public function field_before() {
 			return ( ! empty( $this->field['before'] ) ) ? wp_kses_post( $this->field['before'] ) : '';
 		}
 
+		/**
+		 * Field after.
+		 */
 		public function field_after() {
 
 			$output  = ( ! empty( $this->field['after'] ) ) ? wp_kses_post( $this->field['after'] ) : '';
@@ -79,34 +116,41 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field data.
+		 *
+		 * @param string  $type Field type.
+		 * @param boolean $term Field term.
+		 * @param array   $query_args Field query_args.
+		 */
 		public static function field_data( $type = '', $term = false, $query_args = array() ) {
 
 			$options      = array();
 			$array_search = false;
 
-			// sanitize type name
-			if ( in_array( $type, array( 'page', 'pages' ) ) ) {
+			// sanitize type name.
+			if ( in_array( $type, array( 'page', 'pages' ), true ) ) {
 				$option = 'page';
-			} elseif ( in_array( $type, array( 'post', 'posts' ) ) ) {
+			} elseif ( in_array( $type, array( 'post', 'posts' ), true ) ) {
 				$option = 'post';
-			} elseif ( in_array( $type, array( 'category', 'categories' ) ) ) {
+			} elseif ( in_array( $type, array( 'category', 'categories' ), true ) ) {
 				$option = 'category';
-			} elseif ( in_array( $type, array( 'tag', 'tags' ) ) ) {
+			} elseif ( in_array( $type, array( 'tag', 'tags' ), true ) ) {
 				$option = 'post_tag';
-			} elseif ( in_array( $type, array( 'menu', 'menus' ) ) ) {
+			} elseif ( in_array( $type, array( 'menu', 'menus' ), true ) ) {
 				$option = 'nav_menu';
 			} else {
 				$option = '';
 			}
 
-			// switch type
+			// switch type.
 			switch ( $type ) {
 
 				case 'page':
 				case 'pages':
 				case 'post':
 				case 'posts':
-					// term query required for ajax select
+					// term query required for ajax select.
 					if ( ! empty( $term ) ) {
 
 						$query = new WP_Query(
@@ -263,7 +307,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 					if ( ! empty( $wp_registered_sidebars ) ) {
 						foreach ( $wp_registered_sidebars as $sidebar ) {
-							  $options[ $sidebar['id'] ] = $sidebar['name'];
+							$options[ $sidebar['id'] ] = $sidebar['name'];
 						}
 					}
 
@@ -293,7 +337,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 					if ( ! is_wp_error( $post_types ) && ! empty( $post_types ) ) {
 						foreach ( $post_types as $post_type ) {
-							  $options[ $post_type->name ] = $post_type->labels->name;
+							$options[ $post_type->name ] = $post_type->labels->name;
 						}
 					}
 
@@ -304,7 +348,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 				default:
 					if ( function_exists( $type ) ) {
 						if ( ! empty( $term ) ) {
-							  $options = call_user_func( $type, $query_args );
+							$options = call_user_func( $type, $query_args );
 						} else {
 							$options = call_user_func( $type, $term, $query_args );
 						}
@@ -314,12 +358,12 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 			}
 
-			// Array search by "term"
+			// Array search by "term".
 			if ( ! empty( $term ) && ! empty( $options ) && ! empty( $array_search ) ) {
 				$options = preg_grep( '/' . $term . '/i', $options );
 			}
 
-			// Make multidimensional array for ajax search
+			// Make multidimensional array for ajax search.
 			if ( ! empty( $term ) && ! empty( $options ) ) {
 				$arr = array();
 				foreach ( $options as $option_key => $option_value ) {
@@ -335,6 +379,12 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field wp query data title.
+		 *
+		 * @param string $type Post type.
+		 * @param string $values Post values.
+		 */
 		public function field_wp_query_data_title( $type, $values ) {
 
 			$options = array();
@@ -349,7 +399,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 						case 'posts':
 						case 'page':
 						case 'pages':
-							  $title = get_the_title( $value );
+							$title = get_the_title( $value );
 
 							if ( ! is_wp_error( $title ) && ! empty( $title ) ) {
 								$options[ $value ] = $title;
@@ -406,7 +456,7 @@ if ( ! class_exists( 'SP_EAP_Fields' ) ) {
 							$post_types = get_post_types( array( 'show_in_nav_menus' => true ) );
 
 							if ( ! is_wp_error( $post_types ) && ! empty( $post_types ) && ! empty( $post_types[ $value ] ) ) {
-								  $options[ $value ] = ucfirst( $value );
+								$options[ $value ] = ucfirst( $value );
 							}
 
 							break;

@@ -4,6 +4,7 @@ Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
 Tested up to: 5.8
+Stable tag: 2.0.22
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -258,6 +259,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.0.22 - Sep 07, 2021 =
+* Improved: Plugin security.
+* Removed: Unused code.
 
 = 2.0.21 - Jul 28, 2021 =
 * Fix: Accordion CSS style is broken.

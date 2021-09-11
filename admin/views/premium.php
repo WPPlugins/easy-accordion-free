@@ -61,9 +61,9 @@ class Easy_Accordion_Premium {
 	/**
 	 * Happy users.
 	 *
-	 * @param boolean $username
-	 * @param array   $args
-	 * @return void
+	 * @param boolean $username Happy user.
+	 * @param array   $args User args.
+	 * @return $data
 	 */
 	public function happy_users( $username = 'shapedplugin', $args = array() ) {
 		if ( $username ) {
@@ -106,10 +106,10 @@ class Easy_Accordion_Premium {
 				<div class="row">
 					<div class="sp-eap-col-xl-6">
 						<div class="sp-eap-banner-content">
-							<h2 class="sp-eap-font-30 main-color sp-eap-font-weight-500"><?php _e( 'Upgrade To Easy Accordion Pro', 'easy-accordion-free' ); ?></h2>
-							<h4 class="sp-eap-mt-10 sp-eap-font-18 sp-eap-font-weight-500"><?php _e( 'Supercharge <strong>Your Accordion & FAQs Page </strong> with powerful functionality!', 'easy-accordion-free' ); ?></h4>
-							<p class="sp-eap-mt-25 text-color-2 line-height-20 sp-eap-font-weight-400"><?php _e( 'A highly flexible and customizable accordion plugin designed for everyone including designers & developers.', 'easy-accordion-free' ); ?></p>
-							<p class="sp-eap-mt-20 text-color-2 sp-eap-line-height-20 sp-eap-font-weight-400"><?php _e( 'The best responsive and drag & drop Accordion FAQ builder plugin for WordPress with a lot of customization options including 16+ Beautiful Accordion Themes. It helps you to display multiple accordions including Nested or Multi-level into your WordPress site.', 'easy-accordion-free' ); ?></p>
+							<h2 class="sp-eap-font-30 main-color sp-eap-font-weight-500"><?php esc_html_e( 'Upgrade To Easy Accordion Pro', 'easy-accordion-free' ); ?></h2>
+							<h4 class="sp-eap-mt-10 sp-eap-font-18 sp-eap-font-weight-500"><?php echo wp_kses_post( 'Supercharge <strong>Your Accordion & FAQs Page </strong> with powerful functionality!', 'easy-accordion-free' ); ?></h4>
+							<p class="sp-eap-mt-25 text-color-2 line-height-20 sp-eap-font-weight-400"><?php esc_html_e( 'A highly flexible and customizable accordion plugin designed for everyone including designers & developers.', 'easy-accordion-free' ); ?></p>
+							<p class="sp-eap-mt-20 text-color-2 sp-eap-line-height-20 sp-eap-font-weight-400"><?php esc_html_e( 'The best responsive and drag & drop Accordion FAQ builder plugin for WordPress with a lot of customization options including 16+ Beautiful Accordion Themes. It helps you to display multiple accordions including Nested or Multi-level into your WordPress site.', 'easy-accordion-free' ); ?></p>
 						</div>
 						<div class="sp-eap-banner-button sp-eap-mt-40">
 							<a class="sp-eap-btn sp-eap-btn-sky" href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Upgrade To Pro Now</a>
@@ -118,7 +118,7 @@ class Easy_Accordion_Premium {
 					</div>
 					<div class="sp-eap-col-xl-6">
 						<div class="sp-eap-banner-img">
-							<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/eap-vector.svg'; ?>" alt="">
+							<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/eap-vector.svg' ); ?>" alt="">
 						</div>
 					</div>
 				</div>
@@ -173,7 +173,7 @@ class Easy_Accordion_Premium {
 					<h4 class="sp-eap-font-16 sp-eap-mt-10 sp-eap-font-weight-400">Learn why Easy Accordion Pro is the best Accordion FAQ plugin.</h4>
 				</div>
 				<div class="video-area text-center">
-					<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/eap-vector-2.svg'; ?>" alt="">
+					<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/eap-vector-2.svg' ); ?>" alt="">
 					<div class="video-button">
 						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/Q5FMbMGz76Q">
 							<span><i class="fa fa-play"></i></span>
@@ -195,7 +195,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/layouts.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/layouts.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">2 Accordion Layouts (Horizontal and Vertical)</h3>
@@ -206,7 +206,7 @@ class Easy_Accordion_Premium {
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_EA_URL . 'admin/css/images/premium/Nested-Accordion.svg'; ?>
+								<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/Nested-Accordion.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -219,7 +219,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_EA_URL . 'admin/css/images/premium/color-styling.svg'; ?>
+								<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/color-styling.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -229,7 +229,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/Customize-Everything-Easily.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/Customize-Everything-Easily.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Easily Customize Everything</h3>
@@ -240,7 +240,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/flat-icon.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/flat-icon.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">14+ Expand & Collapse Icon Style Sets</h3>
@@ -249,7 +249,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/post.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/post.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Accordion from Posts, Pages & Category</h3>
@@ -260,7 +260,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/cart.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/cart.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">WooCommerce FAQ Tab Accordion</h3>
@@ -269,7 +269,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/animation.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/animation.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">20+ Smooth Animations</h3>
@@ -280,7 +280,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/Supported-any-Contents.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/Supported-any-Contents.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Supported any Contents</h3>
@@ -289,7 +289,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/schema.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/schema.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Schema Ready FAQs</h3>
@@ -300,7 +300,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/typo.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/typo.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Advanced Typography (fonts, color & styling)</h3>
@@ -310,7 +310,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/Translation-RTL-Ready.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/Translation-RTL-Ready.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Multisite, Multilingual, RTL, Accessibility Ready</h3>
@@ -321,7 +321,7 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/page-bilder.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/page-bilder.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Page Builders & Countless Theme Compatibility</h3>
@@ -330,7 +330,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/premium/frequent.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/frequent.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Top-notch Support and Frequently Updates</h3>
@@ -382,7 +382,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/Richard-Joss-min.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/Richard-Joss-min.jpeg' ); ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Richard Joss</h3>
@@ -400,7 +400,7 @@ class Easy_Accordion_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_EA_URL . 'admin/css/images/Joel-Roberts-min.png'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/Joel-Roberts-min.png' ); ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Joel Roberts</h3>

@@ -10,12 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SP_EA_Front_Scripts {
 
 	/**
+	 * This class Instance.
+	 *
 	 * @var null
 	 * @since 1.0
 	 */
 	protected static $_instance = null;
 
 	/**
+	 * This class Instance function.
+	 *
 	 * @return SP_EA_Front_Scripts
 	 * @since 1.0
 	 */
@@ -42,14 +46,14 @@ class SP_EA_Front_Scripts {
 		$settings = get_option( 'sp_eap_settings' );
 		$prefix   = defined( 'WP_DEBUG' ) && WP_DEBUG ? '' : '.min';
 		// CSS Files.
-		if ( false != $settings['eap_dequeue_fa_css'] ) {
-			wp_enqueue_style( 'sp-ea-font-awesome', SP_EA_URL . 'public/assets/css/font-awesome.min.css', array(), SP_EA_VERSION );
+		if ( false !== $settings['eap_dequeue_fa_css'] ) {
+			wp_enqueue_style( 'sp-ea-font-awesome', esc_url( SP_EA_URL . 'public/assets/css/font-awesome.min.css' ), array(), SP_EA_VERSION );
 		}
-		wp_enqueue_style( 'sp-ea-style', SP_EA_URL . 'public/assets/css/ea-style.css', array(), SP_EA_VERSION );
+		wp_enqueue_style( 'sp-ea-style', esc_url( SP_EA_URL . 'public/assets/css/ea-style.css' ), array(), SP_EA_VERSION );
 
 		// JS Files.
-		wp_register_script( 'sp-ea-accordion-js', SP_EA_URL . 'public/assets/js/collapse' . $prefix . '.js', array( 'jquery' ), SP_EA_VERSION, false );
-		wp_register_script( 'sp-ea-accordion-config', SP_EA_URL . 'public/assets/js/script.js', array( 'jquery', 'sp-ea-accordion-js' ), SP_EA_VERSION, true );
+		wp_register_script( 'sp-ea-accordion-js', esc_url( SP_EA_URL . 'public/assets/js/collapse' . $prefix . '.js' ), array( 'jquery' ), SP_EA_VERSION, false );
+		wp_register_script( 'sp-ea-accordion-config', esc_url( SP_EA_URL . 'public/assets/js/script.js' ), array( 'jquery', 'sp-ea-accordion-js' ), SP_EA_VERSION, true );
 
 		$accordion_posts = new WP_Query(
 			array(

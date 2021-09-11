@@ -1,13 +1,26 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework validate file.
  *
- * Email validate
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! function_exists( 'eapro_validate_email' ) ) {
+	/**
+	 * Email validate
+	 *
+	 * @param  string $value email.
+	 * @return string
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_validate_email( $value ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
@@ -17,14 +30,13 @@ if ( ! function_exists( 'eapro_validate_email' ) ) {
 	}
 }
 
-/**
- *
- * Numeric validate
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_validate_numeric' ) ) {
+	/**
+	 * Numeric validate
+	 *
+	 * @param  int $value int.
+	 * @return int
+	 */
 	function eapro_validate_numeric( $value ) {
 
 		if ( ! is_numeric( $value ) ) {
@@ -34,14 +46,15 @@ if ( ! function_exists( 'eapro_validate_numeric' ) ) {
 	}
 }
 
-/**
- *
- * Required validate
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_validate_required' ) ) {
+	/**
+	 * Required validate
+	 *
+	 * @param  string $value string.
+	 * @return string
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_validate_required( $value ) {
 
 		if ( empty( $value ) ) {
@@ -51,14 +64,15 @@ if ( ! function_exists( 'eapro_validate_required' ) ) {
 	}
 }
 
-/**
- *
- * URL validate
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_validate_url' ) ) {
+	/**
+	 * URL validate
+	 *
+	 * @param  string $value value.
+	 * @return string
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_validate_url( $value ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
@@ -68,14 +82,17 @@ if ( ! function_exists( 'eapro_validate_url' ) ) {
 	}
 }
 
-/**
- *
- * Email validate for Customizer
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_customize_validate_email' ) ) {
+	/**
+	 *
+	 * Email validate for Customizer
+	 *
+	 * @param object $validity Email validity.
+	 * @param string $value The Email.
+	 * @param object $wp_customize Customize option.
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_customize_validate_email( $validity, $value, $wp_customize ) {
 
 		if ( ! sanitize_email( $value ) ) {
@@ -87,14 +104,18 @@ if ( ! function_exists( 'eapro_customize_validate_email' ) ) {
 	}
 }
 
-/**
- *
- * Numeric validate for Customizer
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_customize_validate_numeric' ) ) {
+	/**
+	 *
+	 * Numeric validate for Customizer
+	 *
+	 * @param object $validity Numeric validity.
+	 * @param string $value The Numeric.
+	 * @param object $wp_customize Customize option.
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_customize_validate_numeric( $validity, $value, $wp_customize ) {
 
 		if ( ! is_numeric( $value ) ) {
@@ -106,14 +127,17 @@ if ( ! function_exists( 'eapro_customize_validate_numeric' ) ) {
 	}
 }
 
-/**
- *
- * Required validate for Customizer
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_customize_validate_required' ) ) {
+	/**
+	 *
+	 * Required validate for Customizer
+	 *
+	 * @param object $validity Required validity.
+	 * @param string $value The Required.
+	 * @param object $wp_customize Customize option.
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_customize_validate_required( $validity, $value, $wp_customize ) {
 
 		if ( empty( $value ) ) {
@@ -125,14 +149,17 @@ if ( ! function_exists( 'eapro_customize_validate_required' ) ) {
 	}
 }
 
-/**
- *
- * URL validate for Customizer
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'eapro_customize_validate_url' ) ) {
+	/**
+	 *
+	 * URL validate for Customizer
+	 *
+	 * @param object $validity URL validity.
+	 * @param string $value The URL.
+	 * @param object $wp_customize Customize option.
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function eapro_customize_validate_url( $validity, $value, $wp_customize ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {

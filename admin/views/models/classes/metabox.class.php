@@ -1,24 +1,65 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * Framework metabox.class file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
-/**
- *
- * Metabox Class
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
+	/**
+	 *
+	 * Metabox Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP_Metabox extends SP_EAP_Abstract {
 
 
-		// constans
-		public $unique     = '';
-		public $abstract   = 'metabox';
+		/**
+		 * $unique variable
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * $abstract variable
+		 *
+		 * @var string
+		 */
+		public $abstract = 'metabox';
+		/**
+		 * $pre_fields variable
+		 *
+		 * @var string
+		 */
 		public $pre_fields = array();
-		public $sections   = array();
-		public $post_type  = array();
-		public $args       = array(
+		/**
+		 * $sections variable
+		 *
+		 * @var string
+		 */
+		public $sections = array();
+		/**
+		 * $post_type variable
+		 *
+		 * @var string
+		 */
+		public $post_type = array();
+		/**
+		 * $args variable
+		 *
+		 * @var string
+		 */
+		public $args = array(
 			'title'              => '',
 			'post_type'          => 'post',
 			'data_type'          => 'serialize',
@@ -36,38 +77,55 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 			'defaults'           => array(),
 		);
 
-		// run metabox construct
+		/**
+		 * Constructor of the class.
+		 *
+		 * @param string $key key.
+		 * @param array  $params params.
+		 */
 		public function __construct( $key, $params = array() ) {
 
-			  $this->unique        = $key;
-			$this->args            = apply_filters( "eapro_{$this->unique}_args", wp_parse_args( $params['args'], $this->args ), $this );
-			 $this->sections       = apply_filters( "eapro_{$this->unique}_sections", $params['sections'], $this );
-			$this->post_type       = ( is_array( $this->args['post_type'] ) ) ? $this->args['post_type'] : array_filter( (array) $this->args['post_type'] );
-			  $this->post_formats  = ( is_array( $this->args['post_formats'] ) ) ? $this->args['post_formats'] : array_filter( (array) $this->args['post_formats'] );
-			 $this->page_templates = ( is_array( $this->args['page_templates'] ) ) ? $this->args['page_templates'] : array_filter( (array) $this->args['page_templates'] );
-			$this->pre_fields      = $this->pre_fields( $this->sections );
+			$this->unique         = $key;
+			$this->args           = apply_filters( "eapro_{$this->unique}_args", wp_parse_args( $params['args'], $this->args ), $this );
+			$this->sections       = apply_filters( "eapro_{$this->unique}_sections", $params['sections'], $this );
+			$this->post_type      = ( is_array( $this->args['post_type'] ) ) ? $this->args['post_type'] : array_filter( (array) $this->args['post_type'] );
+			$this->post_formats   = ( is_array( $this->args['post_formats'] ) ) ? $this->args['post_formats'] : array_filter( (array) $this->args['post_formats'] );
+			$this->page_templates = ( is_array( $this->args['page_templates'] ) ) ? $this->args['page_templates'] : array_filter( (array) $this->args['page_templates'] );
+			$this->pre_fields     = $this->pre_fields( $this->sections );
 
 			add_action( 'add_meta_boxes', array( &$this, 'add_meta_box' ) );
-			 add_action( 'save_post', array( &$this, 'save_meta_box' ) );
-			 add_action( 'edit_attachment', array( &$this, 'save_meta_box' ) );
+			add_action( 'save_post', array( &$this, 'save_meta_box' ) );
+			add_action( 'edit_attachment', array( &$this, 'save_meta_box' ) );
 
 			if ( ! empty( $this->page_templates ) || ! empty( $this->post_formats ) || ! empty( $this->args['class'] ) ) {
 				foreach ( $this->post_type as $post_type ) {
-						   add_filter( 'postbox_classes_' . $post_type . '_' . $this->unique, array( &$this, 'add_metabox_classes' ) );
+						add_filter( 'postbox_classes_' . $post_type . '_' . $this->unique, array( &$this, 'add_metabox_classes' ) );
 				}
 			}
 
-			// wp enqeueu for typography and output css
-			  parent::__construct();
+			/**
+			 * Wp enqeueu for typography and output css.
+			 */
+			parent::__construct();
 
 		}
 
-		// instance
+		/**
+		 * Instance.
+		 *
+		 * @param string $key key.
+		 * @param array  $params params.
+		 */
 		public static function instance( $key, $params = array() ) {
 
 			return new self( $key, $params );
 		}
 
+		/**
+		 * Pre fields.
+		 *
+		 * @param array $sections sections.
+		 */
 		public function pre_fields( $sections ) {
 
 			$result = array();
@@ -75,7 +133,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 			foreach ( $sections as $key => $section ) {
 				if ( ! empty( $section['fields'] ) ) {
 					foreach ( $section['fields'] as $field ) {
-						 $result[] = $field;
+						$result[] = $field;
 					}
 				}
 			}
@@ -83,19 +141,25 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 			return $result;
 		}
 
+		/**
+		 * Add metabox classes.
+		 *
+		 * @param array $classes classes.
+		 */
 		public function add_metabox_classes( $classes ) {
 
 			global $post;
 
 			if ( ! empty( $this->post_formats ) ) {
 
-				 $saved_post_format  = ( is_object( $post ) ) ? get_post_format( $post ) : false;
-				  $saved_post_format = ( ! empty( $saved_post_format ) ) ? $saved_post_format : 'default';
+				$saved_post_format = ( is_object( $post ) ) ? get_post_format( $post ) : false;
+				$saved_post_format = ( ! empty( $saved_post_format ) ) ? $saved_post_format : 'default';
 
 				$classes[] = 'eapro-post-formats';
 
-				  // Sanitize post format for standard to default
-				if ( ( $key = array_search( 'standard', $this->post_formats ) ) !== false ) {
+				// Sanitize post format for standard to default.
+				$key = array_search( 'standard', $this->post_formats, true );
+				if ( ( $key ) !== false ) {
 					$this->post_formats[ $key ] = 'default';
 				}
 
@@ -103,7 +167,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 					$classes[] = 'eapro-post-format-' . $format;
 				}
 
-				if ( ! in_array( $saved_post_format, $this->post_formats ) ) {
+				if ( ! in_array( $saved_post_format, $this->post_formats, true ) ) {
 					$classes[] = 'eapro-hide';
 				} else {
 					$classes[] = 'eapro-show';
@@ -114,13 +178,13 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 					$saved_template = ( is_object( $post ) && ! empty( $post->page_template ) ) ? $post->page_template : 'default';
 
-				 $classes[] = 'eapro-page-templates';
+				$classes[] = 'eapro-page-templates';
 
 				foreach ( $this->page_templates as $template ) {
 					$classes[] = 'eapro-page-' . preg_replace( '/[^a-zA-Z0-9]+/', '-', strtolower( $template ) );
 				}
 
-				if ( ! in_array( $saved_template, $this->page_templates ) ) {
+				if ( ! in_array( $saved_template, $this->page_templates, true ) ) {
 					$classes[] = 'eapro-hide';
 				} else {
 					$classes[] = 'eapro-show';
@@ -128,33 +192,45 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 			}
 
 			if ( ! empty( $this->args['class'] ) ) {
-				 $classes[] = $this->args['class'];
+				$classes[] = $this->args['class'];
 			}
 
 			return $classes;
 
 		}
 
-		// add metabox
+		/**
+		 * Add metabox.
+		 *
+		 * @param array $post_type Add meta box post type.
+		 */
 		public function add_meta_box( $post_type ) {
 
-			if ( ! in_array( $post_type, $this->args['exclude_post_types'] ) ) {
+			if ( ! in_array( $post_type, $this->args['exclude_post_types'], true ) ) {
 				add_meta_box( $this->unique, wp_kses_post( $this->args['title'] ), array( &$this, 'add_meta_box_content' ), $this->post_type, $this->args['context'], $this->args['priority'], $this->args );
 			}
 
 		}
 
-		// get default value
+		/**
+		 * Get default value.
+		 *
+		 * @param array $field Default field.
+		 */
 		public function get_default( $field ) {
 
-			$default   = ( isset( $field['default'] ) ) ? $field['default'] : '';
-			  $default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : $default;
+			$default = ( isset( $field['default'] ) ) ? $field['default'] : '';
+			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : $default;
 
 			return $default;
 
 		}
 
-		// get meta value
+		/**
+		 * Get meta value.
+		 *
+		 * @param array $field Meta value field.
+		 */
 		public function get_meta_value( $field ) {
 
 			global $post;
@@ -163,7 +239,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			if ( is_object( $post ) && ! empty( $field['id'] ) ) {
 
-				if ( $this->args['data_type'] !== 'serialize' ) {
+				if ( 'serialize' !== $this->args['data_type'] ) {
 					$meta  = get_post_meta( $post->ID, $field['id'] );
 					$value = ( isset( $meta[0] ) ) ? $meta[0] : null;
 				} else {
@@ -179,19 +255,24 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 		}
 
-		// add metabox content
+		/**
+		 * Add metabox content.
+		 *
+		 * @param array  $post post.
+		 * @param string $callback callback function.
+		 */
 		public function add_meta_box_content( $post, $callback ) {
 
 			global $post;
 
-			$has_nav  = ( count( $this->sections ) > 1 && $this->args['context'] !== 'side' ) ? true : false;
+			$has_nav  = ( count( $this->sections ) > 1 && 'side' !== $this->args['context'] ) ? true : false;
 			$show_all = ( ! $has_nav ) ? ' eapro-show-all' : '';
 			$errors   = ( is_object( $post ) ) ? get_post_meta( $post->ID, '_eapro_errors_' . $this->unique, true ) : array();
 			$errors   = ( ! empty( $errors ) ) ? $errors : array();
 			$theme    = ( $this->args['theme'] ) ? ' eapro-theme-' . $this->args['theme'] : '';
 
 			if ( is_object( $post ) && ! empty( $errors ) ) {
-				 delete_post_meta( $post->ID, '_eapro_errors_' . $this->unique );
+				delete_post_meta( $post->ID, '_eapro_errors_' . $this->unique );
 			}
 
 			wp_nonce_field( 'eapro_metabox_nonce', 'eapro_metabox_nonce' . $this->unique );
@@ -243,7 +324,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 					foreach ( $section['fields'] as $field ) {
 
 						if ( ! empty( $field['id'] ) && ! empty( $errors['fields'][ $field['id'] ] ) ) {
-							   $field['_error'] = $errors['fields'][ $field['id'] ];
+							$field['_error'] = $errors['fields'][ $field['id'] ];
 						}
 
 						if ( ! empty( $field['id'] ) ) {
@@ -255,7 +336,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 					}
 				} else {
 
-							   echo '<div class="eapro-no-option eapro-text-muted">' . esc_html__( 'No option provided by developer.', 'easy-accordion-free' ) . '</div>';
+					echo '<div class="eapro-no-option eapro-text-muted">' . esc_html__( 'No option provided by developer.', 'easy-accordion-free' ) . '</div>';
 
 				}
 
@@ -271,13 +352,13 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			if ( ! empty( $this->args['show_restore'] ) ) {
 
-				 echo '<div class="eapro-restore-wrapper">';
+				echo '<div class="eapro-restore-wrapper">';
 				echo '<label>';
 				echo '<input type="checkbox" name="' . esc_attr( $this->unique ) . '[_restore]" />';
-				 echo '<span class="button eapro-button-restore">' . esc_html__( 'Restore', 'easy-accordion-free' ) . '</span>';
+				echo '<span class="button eapro-button-restore">' . esc_html__( 'Restore', 'easy-accordion-free' ) . '</span>';
 				echo '<span class="button eapro-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'easy-accordion-free' ), esc_html__( 'Cancel', 'easy-accordion-free' ) ) . '</span>';
 				echo '</label>';
-				 echo '</div>';
+				echo '</div>';
 
 			}
 
@@ -293,7 +374,11 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 		}
 
-		// save metabox
+		/**
+		 * Save metabox.
+		 *
+		 * @param int $post_id post_id.
+		 */
 		public function save_meta_box( $post_id ) {
 
 			$count    = 1;
@@ -308,7 +393,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			// XSS ok.
 			// No worries, This "POST" requests is sanitizing in the below foreach.
-			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
+			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array(); // phpcs:ignore
 
 			if ( ! empty( $request ) ) {
 
@@ -320,28 +405,9 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 							if ( ! empty( $field['id'] ) ) {
 
-								 $field_id     = $field['id'];
-								  $field_value = isset( $request[ $field_id ] ) ? $request[ $field_id ] : '';
-
-								  // // Sanitize "post" request of field.
-								   // if ( ! isset( $field['sanitize'] ) ) {
-
-								// if( is_array( $field_value ) ) {
-								 // $data[$field_id] = wp_kses_post_deep( $field_value );
-								  // } else {
-								 // $data[$field_id] = wp_kses_post( $field_value );
-								   // }
-
-								   // } else if( isset( $field['sanitize'] ) && function_exists( $field['sanitize'] ) ) {
-
-								   // $data[$field_id] = call_user_func( $field['sanitize'], $field_value );
-
-								  // } else {
-
-								  // $data[$field_id] = $field_value;
-
-								// }
-								  // Sanitize "post" request of field.
+								$field_id    = $field['id'];
+								$field_value = isset( $request[ $field_id ] ) ? $request[ $field_id ] : '';
+								// Sanitize "post" request of field.
 								if ( ! empty( $field['sanitize'] ) ) {
 									$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
 								} else {
@@ -365,7 +431,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 						}
 					}
 
-					 $count++;
+					$count++;
 
 				}
 			}
@@ -376,18 +442,18 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			if ( empty( $data ) || ! empty( $request['_restore'] ) ) {
 
-				if ( $this->args['data_type'] !== 'serialize' ) {
+				if ( 'serialize' !== $this->args['data_type'] ) {
 					foreach ( $data as $key => $value ) {
-						  delete_post_meta( $post_id, $key );
+						delete_post_meta( $post_id, $key );
 					}
 				} else {
 					delete_post_meta( $post_id, $this->unique );
 				}
 			} else {
 
-				if ( $this->args['data_type'] !== 'serialize' ) {
+				if ( 'serialize' !== $this->args['data_type'] ) {
 					foreach ( $data as $key => $value ) {
-						  update_post_meta( $post_id, $key, $value );
+						update_post_meta( $post_id, $key, $value );
 					}
 				} else {
 					update_post_meta( $post_id, $this->unique, $data );

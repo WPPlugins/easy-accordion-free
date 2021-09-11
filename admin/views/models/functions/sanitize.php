@@ -1,29 +1,45 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+<?php
 /**
+ * Framework sanitize file.
  *
- * Sanitize
- * Replace letter a to letter b
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
- *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 if ( ! function_exists( 'eapro_sanitize_replace_a_to_b' ) ) {
-  function eapro_sanitize_replace_a_to_b( $value ) {
-    return str_replace( 'a', 'b', $value );
-  }
+	/**
+	 *
+	 * Sanitize
+	 * Replace letter a to letter b
+	 *
+	 * @param  string $value string.
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	function eapro_sanitize_replace_a_to_b( $value ) {
+
+		return str_replace( 'a', 'b', $value );
+	}
 }
 
-/**
- *
- * Sanitize title
- *
- * @since 1.0.0
- * @version 1.0.0
- *
- */
 if ( ! function_exists( 'eapro_sanitize_title' ) ) {
-  function eapro_sanitize_title( $value ) {
-    return sanitize_title( $value );
-  }
+	/**
+	 *
+	 * Sanitize title
+	 *
+	 * @param  string $value string.
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	function eapro_sanitize_title( $value ) {
+
+		return sanitize_title( $value );
+	}
 }

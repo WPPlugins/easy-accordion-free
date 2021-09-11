@@ -1,29 +1,67 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework typography field.
  *
- * Field: typography
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
+	/**
+	 *
+	 * Field: typography
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP_Field_typography extends SP_EAP_Fields {
 
+		/**
+		 * Chosen
+		 *
+		 * @var bool
+		 */
 		public $chosen = false;
 
+		/**
+		 * Value
+		 *
+		 * @var array
+		 */
 		public $value = array();
 
+		/**
+		 * Typography field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render field
+		 *
+		 * @return void
+		 */
 		public function render() {
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_before();
 
 			$args = wp_parse_args(
-				$this->field, array(
+				$this->field,
+				array(
 					'font_family'        => true,
 					'font_weight'        => true,
 					'font_style'         => true,
@@ -81,22 +119,25 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			echo '<div class="eapro--blocks eapro--blocks-selects">';
 
 			//
-			// Font Family
+			// Font Family.
 			if ( ! empty( $args['font_family'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Font Family', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo $this->create_select( array( $this->value['font-family'] => $this->value['font-family'] ), 'font-family', esc_html__( 'Select a font', 'easy-accordion-free' ) );
 				echo '</div>';
 			}
 
 			//
-			// Backup Font Family
+			// Backup Font Family.
 			if ( ! empty( $args['backup_font_family'] ) ) {
 				echo '<div class="eapro--block eapro--block-backup-font-family hidden">';
 				echo '<div class="eapro--title">' . esc_html__( 'Backup Font Family', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo $this->create_select(
 					apply_filters(
-						'eapro_field_typography_backup_font_family', array(
+						'eapro_field_typography_backup_font_family',
+						array(
 							'Arial, Helvetica, sans-serif',
 							"'Arial Black', Gadget, sans-serif",
 							"'Comic Sans MS', cursive, sans-serif",
@@ -110,20 +151,23 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 							'Georgia, serif',
 							'Palatino Linotype',
 						)
-					), 'backup-font-family', esc_html__( 'Default', 'easy-accordion-free' )
+					),
+					'backup-font-family',
+					esc_html__( 'Default', 'easy-accordion-free' )
 				);
 				echo '</div>';
 			}
 
 			//
-			// Font Style and Extra Style Select
+			// Font Style and Extra Style Select.
 			if ( ! empty( $args['font_weight'] ) || ! empty( $args['font_style'] ) ) {
 
 				//
-				// Font Style Select
+				// Font Style Select.
 				echo '<div class="eapro--block eapro--block-font-style hidden">';
 				echo '<div class="eapro--title">' . esc_html__( 'Font Style', 'easy-accordion-free' ) . '</div>';
 				echo '<select class="eapro--font-style-select" data-placeholder="Default">';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'easy-accordion-free' ) : '' ) . '</option>';
 				if ( ! empty( $this->value['font-weight'] ) || ! empty( $this->value['font-style'] ) ) {
 					echo '<option value="' . esc_attr( strtolower( $this->value['font-weight'] . $this->value['font-style'] ) ) . '" selected></option>';
@@ -133,11 +177,12 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[font-style]' ) ) . '" class="eapro--font-style" value="' . esc_attr( $this->value['font-style'] ) . '" />';
 
 				//
-				// Extra Font Style Select
+				// Extra Font Style Select.
 				if ( ! empty( $args['extra_styles'] ) ) {
 					echo '<div class="eapro--block-extra-styles hidden">';
 					echo ( ! $this->chosen ) ? '<div class="eapro--title">' . esc_html__( 'Load Extra Styles', 'easy-accordion-free' ) . '</div>' : '';
 					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'easy-accordion-free' ) : esc_html__( 'Default', 'easy-accordion-free' );
+					// phpcs:ignore
 					echo $this->create_select( $this->value['extra-styles'], 'extra-styles', $placeholder, true );
 					echo '</div>';
 				}
@@ -146,21 +191,22 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 			}
 
-			//
-			// Subset
+			// Subset.
 			if ( ! empty( $args['subset'] ) ) {
 				echo '<div class="eapro--block eapro--block-subset hidden">';
 				echo '<div class="eapro--title">' . esc_html__( 'Subset', 'easy-accordion-free' ) . '</div>';
 				$subset = ( is_array( $this->value['subset'] ) ) ? $this->value['subset'] : array_filter( (array) $this->value['subset'] );
+				// phpcs:ignore
 				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'easy-accordion-free' ), $args['multi_subset'] );
 				echo '</div>';
 			}
 
 			//
-			// Text Align
+			// Text Align.
 			if ( ! empty( $args['text_align'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Text Align', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore
 				echo $this->create_select(
 					array(
 						'inherit' => esc_html__( 'Inherit', 'easy-accordion-free' ),
@@ -169,47 +215,56 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 						'right'   => esc_html__( 'Right', 'easy-accordion-free' ),
 						'justify' => esc_html__( 'Justify', 'easy-accordion-free' ),
 						'initial' => esc_html__( 'Initial', 'easy-accordion-free' ),
-					), 'text-align', esc_html__( 'Default', 'easy-accordion-free' )
+					),
+					'text-align',
+					esc_html__( 'Default', 'easy-accordion-free' )
 				);
 				echo '</div>';
 			}
 
 			//
-			// Font Variant
+			// Font Variant.
 			if ( ! empty( $args['font_variant'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Font Variant', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore
 				echo $this->create_select(
 					array(
 						'normal'         => esc_html__( 'Normal', 'easy-accordion-free' ),
 						'small-caps'     => esc_html__( 'Small Caps', 'easy-accordion-free' ),
 						'all-small-caps' => esc_html__( 'All Small Caps', 'easy-accordion-free' ),
-					), 'font-variant', esc_html__( 'Default', 'easy-accordion-free' )
+					),
+					'font-variant',
+					esc_html__( 'Default', 'easy-accordion-free' )
 				);
 				echo '</div>';
 			}
 
 			//
-			// Text Transform
+			// Text Transform.
 			if ( ! empty( $args['text_transform'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Text Transform', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore
 				echo $this->create_select(
 					array(
 						'none'       => esc_html__( 'None', 'easy-accordion-free' ),
 						'capitalize' => esc_html__( 'Capitalize', 'easy-accordion-free' ),
 						'uppercase'  => esc_html__( 'Uppercase', 'easy-accordion-free' ),
 						'lowercase'  => esc_html__( 'Lowercase', 'easy-accordion-free' ),
-					), 'text-transform', esc_html__( 'Default', 'easy-accordion-free' )
+					),
+					'text-transform',
+					esc_html__( 'Default', 'easy-accordion-free' )
 				);
 				echo '</div>';
 			}
 
 			//
-			// Text Decoration
+			// Text Decoration.
 			if ( ! empty( $args['text_decoration'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Text Decoration', 'easy-accordion-free' ) . '</div>';
+				// phpcs:ignore
 				echo $this->create_select(
 					array(
 						'none'               => esc_html__( 'None', 'easy-accordion-free' ),
@@ -220,7 +275,9 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 						'underline wavy'     => esc_html__( 'Wavy', 'easy-accordion-free' ),
 						'underline overline' => esc_html__( 'Overline', 'easy-accordion-free' ),
 						'line-through'       => esc_html__( 'Line-through', 'easy-accordion-free' ),
-					), 'text-decoration', esc_html__( 'Default', 'easy-accordion-free' )
+					),
+					'text-decoration',
+					esc_html__( 'Default', 'easy-accordion-free' )
 				);
 				echo '</div>';
 			}
@@ -229,8 +286,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 			echo '<div class="eapro--blocks eapro--blocks-inputs">';
 
-			//
-			// Font Size
+			// Font Size.
 			if ( ! empty( $args['font_size'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Font Size', 'easy-accordion-free' ) . '</div>';
@@ -241,8 +297,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				echo '</div>';
 			}
 
-			//
-			// Line Height
+			// Line Height.
 			if ( ! empty( $args['line_height'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Line Height', 'easy-accordion-free' ) . '</div>';
@@ -254,7 +309,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			}
 
 			//
-			// Letter Spacing
+			// Letter Spacing.
 			if ( ! empty( $args['letter_spacing'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Letter Spacing', 'easy-accordion-free' ) . '</div>';
@@ -266,7 +321,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			}
 
 			//
-			// Word Spacing
+			// Word Spacing.
 			if ( ! empty( $args['word_spacing'] ) ) {
 				echo '<div class="eapro--block">';
 				echo '<div class="eapro--title">' . esc_html__( 'Word Spacing', 'easy-accordion-free' ) . '</div>';
@@ -280,19 +335,20 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			echo '</div>';
 
 			//
-			// Font Color
+			// Font Color.
 			if ( ! empty( $args['color'] ) ) {
 				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['color'] ) . '"' : '';
 				echo '<div class="eapro--block eapro--block-font-color">';
 				echo '<div class="eapro--title">' . esc_html__( 'Font Color', 'easy-accordion-free' ) . '</div>';
 				echo '<div class="eapro-field-color">';
+				// phpcs:ignore
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" class="eapro-color eapro--color" value="' . esc_attr( $this->value['color'] ) . '"' . $default_color_attr . ' />';
 				echo '</div>';
 				echo '</div>';
 			}
 
 			//
-			// Custom style
+			// Custom style.
 			if ( ! empty( $args['custom_style'] ) ) {
 				echo '<div class="eapro--block eapro--block-custom-style">';
 				echo '<div class="eapro--title">' . esc_html__( 'Custom Style', 'easy-accordion-free' ) . '</div>';
@@ -301,8 +357,8 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			}
 
 			//
-			// Preview
-			$always_preview = ( $args['preview'] !== 'always' ) ? ' hidden' : '';
+			// Preview.
+			$always_preview = ( 'always' !== $args['preview'] ) ? ' hidden' : '';
 
 			if ( ! empty( $args['preview'] ) ) {
 				echo '<div class="eapro--block eapro--block-preview' . esc_attr( $always_preview ) . '">';
@@ -315,11 +371,20 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[unit]' ) ) . '" class="eapro--unit-save" value="' . esc_attr( $args['unit'] ) . '" />';
 
 			echo '</div>';
-
+			// phpcs:ignore
 			echo $this->field_after();
 
 		}
 
+		/**
+		 * Create select
+		 *
+		 * @param  array  $options options.
+		 * @param  string $name name.
+		 * @param  mixed  $placeholder placeholder.
+		 * @param  bool   $is_multiple is_multiple.
+		 * @return statement
+		 */
 		public function create_select( $options, $name, $placeholder = '', $is_multiple = false ) {
 
 			$multiple_name = ( $is_multiple ) ? '[]' : '';
@@ -332,7 +397,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			if ( ! empty( $options ) ) {
 				foreach ( $options as $option_key => $option_value ) {
 					if ( $is_multiple ) {
-						$selected = ( in_array( $option_value, $this->value[ $name ] ) ) ? ' selected' : '';
+						$selected = ( in_array( $option_value, $this->value[ $name ], true ) ) ? ' selected' : '';
 						$output  .= '<option value="' . esc_attr( $option_value ) . '"' . esc_attr( $selected ) . '>' . esc_attr( $option_value ) . '</option>';
 					} else {
 						$option_key = ( is_numeric( $option_key ) ) ? $option_value : $option_key;
@@ -348,6 +413,11 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Field enqueue script.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'eapro-webfontloader' ) ) {
@@ -370,7 +440,8 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				$webfonts['safe'] = array(
 					'label' => esc_html__( 'Safe Web Fonts', 'easy-accordion-free' ),
 					'fonts' => apply_filters(
-						'eapro_field_typography_safewebfonts', array(
+						'eapro_field_typography_safewebfonts',
+						array(
 							'Arial',
 							'Arial Black',
 							'Helvetica',
@@ -392,14 +463,16 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				$webfonts['google'] = array(
 					'label' => esc_html__( 'Google Web Fonts', 'easy-accordion-free' ),
 					'fonts' => apply_filters(
-						'eapro_field_typography_googlewebfonts', eapro_get_google_fonts()
+						'eapro_field_typography_googlewebfonts',
+						eapro_get_google_fonts()
 					),
 				);
 
 				$defaultstyles = apply_filters( 'eapro_field_typography_defaultstyles', array( 'normal', 'italic', '700', '700italic' ) );
 
 				$googlestyles = apply_filters(
-					'eapro_field_typography_googlestyles', array(
+					'eapro_field_typography_googlestyles',
+					array(
 						'100'       => 'Thin 100',
 						'100italic' => 'Thin 100 Italic',
 						'200'       => 'Extra-Light 200',
@@ -424,7 +497,9 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				$webfonts = apply_filters( 'eapro_field_typography_webfonts', $webfonts );
 
 				wp_localize_script(
-					'eapro', 'eapro_typography_json', array(
+					'eapro',
+					'eapro_typography_json',
+					array(
 						'webfonts'      => $webfonts,
 						'defaultstyles' => $defaultstyles,
 						'googlestyles'  => $googlestyles,
@@ -435,6 +510,11 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Enqueue google fonts
+		 *
+		 * @return mixed
+		 */
 		public function enqueue_google_fonts() {
 
 			$value     = $this->value;
@@ -442,7 +522,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			$is_google = false;
 
 			if ( ! empty( $this->value['type'] ) ) {
-				$is_google = ( $this->value['type'] === 'google' ) ? true : false;
+				$is_google = ( 'google' === $this->value['type'] ) ? true : false;
 			} else {
 				SP_EAP::include_plugin_file( 'fields/typography/google-fonts.php' );
 				$is_google = ( array_key_exists( $this->value['font-family'], eapro_get_google_fonts() ) ) ? true : false;
@@ -450,7 +530,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 			if ( $is_google ) {
 
-				// set style
+				// set style.
 				$font_weight = ( ! empty( $value['font-weight'] ) ) ? $value['font-weight'] : '';
 				$font_style  = ( ! empty( $value['font-style'] ) ) ? $value['font-style'] : '';
 
@@ -459,14 +539,14 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 					$families['style'][ $style ] = $style;
 				}
 
-				// set extra styles
+				// set extra styles.
 				if ( ! empty( $value['extra-styles'] ) ) {
 					foreach ( $value['extra-styles'] as $extra_style ) {
 						$families['style'][ $extra_style ] = $extra_style;
 					}
 				}
 
-				// set subsets
+				// set subsets.
 				if ( ! empty( $value['subset'] ) ) {
 					$value['subset'] = ( is_array( $value['subset'] ) ) ? $value['subset'] : array_filter( (array) $value['subset'] );
 					foreach ( $value['subset'] as $subset ) {
@@ -489,6 +569,11 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Field output
+		 *
+		 * @return statement
+		 */
 		public function output() {
 
 			$output    = '';
@@ -503,7 +588,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 				$output .= 'font-family:"' . $font_family . '"' . $backup_family . $important . ';';
 			}
 
-			// Common font properties
+			// Common font properties.
 			$properties = array(
 				'color',
 				'font-weight',
@@ -515,7 +600,7 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			);
 
 			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && $this->value[ $property ] !== '' ) {
+				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
 					$output .= $property . ':' . $this->value[ $property ] . $important . ';';
 				}
 			}
@@ -531,8 +616,8 @@ if ( ! class_exists( 'SP_EAP_Field_typography' ) ) {
 			$line_height_unit = ( ! empty( $this->value['line_height_unit'] ) ) ? $this->value['line_height_unit'] : $unit;
 
 			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && $this->value[ $property ] !== '' ) {
-					$unit    = ( $property === 'line-height' ) ? $line_height_unit : $unit;
+				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
+					$unit    = ( 'line-height' === $property ) ? $line_height_unit : $unit;
 					$output .= $property . ':' . $this->value[ $property ] . $unit . $important . ';';
 				}
 			}

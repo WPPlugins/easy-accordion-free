@@ -1,4 +1,14 @@
 <?php
+/**
+ * Dynamic style.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/public
+ */
+
 $settings              = get_option( 'sp_eap_settings' );
 $shortcode_data        = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
 $custom_css            = $settings['ea_custom_css'];

@@ -1,8 +1,19 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * Framework Font Awesome 4 Free Icons.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
-//
-// Font Awesome 4 Icons
-//
+/**
+ * Font Awesome 4 Free Icons.
+ */
 function eapro_get_default_icons() {
 	return array(
 		array(

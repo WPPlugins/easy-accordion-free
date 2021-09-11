@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 /**
  * Custom import export.
  *
@@ -11,6 +8,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package Easy_Accordion_free
  * @subpackage Easy_Accordion_free/includes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * Custom import export.
@@ -32,7 +33,7 @@ class Easy_Accordion_Import_Export {
 				'post_type'        => 'sp_easy_accordion',
 				'post_status'      => array( 'inherit', 'publish' ),
 				'orderby'          => 'modified',
-				'suppress_filters' => 1, // wpml, ignore language filter
+				'suppress_filters' => 1, // wpml, ignore language filter.
 				'posts_per_page'   => -1,
 				'post__in'         => $post_in,
 			);
@@ -53,7 +54,7 @@ class Easy_Accordion_Import_Export {
 				}
 				$export['metadata'] = array(
 					'version' => SP_EA_VERSION,
-					'date'    => date( 'Y/m/d' ),
+					'date'    => gmdate( 'Y/m/d' ),
 				);
 			}
 			return $export;
@@ -66,10 +67,12 @@ class Easy_Accordion_Import_Export {
 	 * @return void
 	 */
 	public function export_accordions() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'eapro_options_nonce' ) ) {
+		$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'eapro_options_nonce' ) ) {
 			die();
 		}
-		$accordion_ids = isset( $_POST['eap_ids'] ) ? $_POST['eap_ids'] : '';
+
+		$accordion_ids = isset( $_POST['eap_ids'] ) ? $_POST['eap_ids'] : ''; // phpcs:ignore
 
 		$export = $this->export( $accordion_ids );
 
@@ -94,8 +97,8 @@ class Easy_Accordion_Import_Export {
 	/**
 	 * Import
 	 *
-	 * @param  mixed $accordions Import accordion array.
-	 *
+	 * @param  array $accordions Import accordion array.
+	 * @throws \Exception Error message.
 	 * @return string
 	 */
 	public function import( $accordions ) {
@@ -152,11 +155,12 @@ class Easy_Accordion_Import_Export {
 	 * @return void
 	 */
 	public function import_accordions() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'eapro_options_nonce' ) ) {
+		$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'eapro_options_nonce' ) ) {
 			die();
 		}
-		$data       = isset( $_POST['accordion'] ) ? $_POST['accordion'] : '';
-		$data       = json_decode( stripslashes( $data ) );
+		$data       = isset( $_POST['accordion'] ) ? wp_kses_data( wp_unslash( $_POST['accordion'] ) ) : '';
+		$data       = json_decode( $data );
 		$data       = json_decode( $data, true );
 		$accordions = $data['accordion'];
 		if ( ! $data ) {

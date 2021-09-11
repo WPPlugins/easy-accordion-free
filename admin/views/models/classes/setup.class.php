@@ -1,40 +1,94 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework setup.class file.
  *
- * Setup Class
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP' ) ) {
+	/**
+	 *
+	 * Setup Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP {
 
-		// constants
+		/**
+		 * Version.
+		 *
+		 * @var string
+		 */
 		public static $version = '2.1.5';
+		/**
+		 * Premium.
+		 *
+		 * @var string
+		 */
 		public static $premium = true;
-		public static $dir     = null;
-		public static $url     = null;
-		public static $inited  = array();
-		public static $fields  = array();
-		public static $args    = array(
+		/**
+		 * Dir.
+		 *
+		 * @var string
+		 */
+		public static $dir = null;
+		/**
+		 * Url.
+		 *
+		 * @var string
+		 */
+		public static $url = null;
+		/**
+		 * Init.
+		 *
+		 * @var array
+		 */
+		public static $inited = array();
+		/**
+		 * Field.
+		 *
+		 * @var array
+		 */
+		public static $fields = array();
+		/**
+		 * Args.
+		 *
+		 * @var array
+		 */
+		public static $args = array(
 			'options'   => array(),
 			'metaboxes' => array(),
 		);
 
-		// shortcode instances
+		/**
+		 * Shortcode instances.
+		 *
+		 * @var array
+		 */
 		public static $shortcode_instances = array();
 
-		// init
+		/**
+		 * Init
+		 *
+		 * @return void
+		 */
 		public static function init() {
 
-			// init action
+			// init action.
 			do_action( 'eapro_init' );
 
-			// set constants
+			// set constants.
 			self::constants();
 
-			// include files
+			// include files.
 			self::includes();
 
 			add_action( 'after_setup_theme', array( 'SP_EAP', 'setup' ) );
@@ -45,10 +99,14 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		// setup
+		/**
+		 * Setup
+		 *
+		 * @return void
+		 */
 		public static function setup() {
 
-			// setup options
+			// setup options.
 			$params = array();
 			if ( ! empty( self::$args['options'] ) ) {
 				foreach ( self::$args['options'] as $key => $value ) {
@@ -61,16 +119,16 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 						SP_EAP_Options::instance( $key, $params );
 
 						if ( ! empty( $value['show_in_customizer'] ) ) {
-							  $value['output_css']                     = false;
-							  $value['enqueue_webfont']                = false;
-							  self::$args['customize_options'][ $key ] = $value;
-							  self::$inited[ $key ]                    = null;
+							$value['output_css']                     = false;
+							$value['enqueue_webfont']                = false;
+							self::$args['customize_options'][ $key ] = $value;
+							self::$inited[ $key ]                    = null;
 						}
 					}
 				}
 			}
 
-			// setup metaboxes
+			// setup metaboxes.
 			$params = array();
 			if ( ! empty( self::$args['metaboxes'] ) ) {
 				foreach ( self::$args['metaboxes'] as $key => $value ) {
@@ -90,26 +148,51 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		// create options
+		/**
+		 * Create options.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $args The arguments array.
+		 * @return void
+		 */
+		// phpcs:ignore
 		public static function createOptions( $id, $args = array() ) {
 			self::$args['options'][ $id ] = $args;
 		}
 
-		// create metabox options
+		/**
+		 * Create metabox options.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $args The arguments array.
+		 * @return void
+		 */
+		// phpcs:ignore
 		public static function createMetabox( $id, $args = array() ) {
 			self::$args['metaboxes'][ $id ] = $args;
 		}
 
-		// create section
+		/**
+		 * Create sections.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $sections The sections array.
+		 * @return void
+		 */
+		// phpcs:ignore
 		public static function createSection( $id, $sections ) {
 			self::$args['sections'][ $id ][] = $sections;
 			self::set_used_fields( $sections );
 		}
 
-		// constants
+		/**
+		 * Constants.
+		 *
+		 * @return void
+		 */
 		public static function constants() {
 
-			// we need this path-finder code for set URL of framework
+			// we need this path-finder code for set URL of framework.
 			$dirname        = wp_normalize_path( dirname( dirname( __FILE__ ) ) );
 			$theme_dir      = wp_normalize_path( get_parent_theme_file_path() );
 			$plugin_dir     = wp_normalize_path( WP_PLUGIN_DIR );
@@ -125,6 +208,14 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
+		/**
+		 * Include plugin files.
+		 *
+		 * @param string  $file Plugin files.
+		 * @param boolean $load Load files.
+		 *
+		 * @return mixed
+		 */
 		public static function include_plugin_file( $file, $load = true ) {
 
 			$path     = '';
@@ -156,37 +247,56 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 				}
 			} else {
 
-				  return self::$dir . '/' . $file;
+				return self::$dir . '/' . $file;
 
 			}
 
 		}
 
+		/**
+		 * Is plugin active.
+		 *
+		 * @param string $file The plugin file.
+		 * @return boolean
+		 */
 		public static function is_active_plugin( $file = '' ) {
-			return in_array( $file, (array) get_option( 'active_plugins', array() ) );
+			return in_array( $file, (array) get_option( 'active_plugins', array() ), true );
 		}
 
-		// Sanitize dirname
+		/**
+		 * Sanitize dirname.
+		 *
+		 * @param string $dirname The directory name.
+		 * @return string
+		 */
 		public static function sanitize_dirname( $dirname ) {
 			return preg_replace( '/[^A-Za-z]/', '', $dirname );
 		}
 
-		// Set plugin url
+		/**
+		 * Set plugin url.
+		 *
+		 * @param string $file Plugin url.
+		 */
 		public static function include_plugin_url( $file ) {
 			return esc_url( self::$url ) . '/' . ltrim( $file, '/' );
 		}
 
-		// General includes
+		/**
+		 * General includes.
+		 *
+		 * @return void
+		 */
 		public static function includes() {
 
-			// includes helpers
+			// includes helpers.
 			self::include_plugin_file( 'functions/actions.php' );
 			self::include_plugin_file( 'functions/deprecated.php' );
 			self::include_plugin_file( 'functions/helpers.php' );
 			self::include_plugin_file( 'functions/sanitize.php' );
 			self::include_plugin_file( 'functions/validate.php' );
 
-			// includes classes
+			// includes classes.
 			self::include_plugin_file( 'classes/abstract.class.php' );
 			self::include_plugin_file( 'classes/fields.class.php' );
 			self::include_plugin_file( 'classes/options.class.php' );
@@ -194,14 +304,24 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		// Include field
+		/**
+		 * Include field.
+		 *
+		 * @param string $type File type.
+		 * @return void
+		 */
 		public static function maybe_include_field( $type = '' ) {
 			if ( ! class_exists( 'SP_EAP_Field_' . $type ) && class_exists( 'SP_EAP_Fields' ) ) {
 				self::include_plugin_file( 'fields/' . $type . '/' . $type . '.php' );
 			}
 		}
 
-		// Get all of fields
+		/**
+		 * Get all of fields.
+		 *
+		 * @param array $sections All the sections used in the plugin.
+		 * @return void
+		 */
 		public static function set_used_fields( $sections ) {
 
 			if ( ! empty( $sections['fields'] ) ) {
@@ -228,8 +348,12 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		//
-		// Enqueue admin and fields styles and scripts.
+		/**
+		 * Enqueue admin and fields styles and scripts.
+		 *
+		 * @param string $hook Hooks.
+		 * @return void
+		 */
 		public static function add_admin_enqueue_scripts( $hook ) {
 
 			$current_screen        = get_current_screen();
@@ -310,12 +434,13 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		//
-		// WP 5.2 fallback
-		//
-		// This function has been created as temporary.
-		// It will be remove after stable version of wp 5.3.
-		//
+		/**
+		 * WP 5.2 fallback.
+		 * This function has been created as temporary.
+		 * It will be remove after stable version of wp 5.3.
+		 *
+		 * @return void
+		 */
 		public static function add_admin_head_css() {
 
 			global $wp_version;
@@ -344,8 +469,16 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 		}
 
-		//
-		// Add a new framework field.
+		/**
+		 * Add a new framework field.
+		 *
+		 * @param array  $field The fields array.
+		 * @param string $value The field value.
+		 * @param string $unique The unique string.
+		 * @param string $where The position to show the fields.
+		 * @param string $parent If the fields has parent.
+		 * @return void
+		 */
 		public static function field( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
 
 			// Check for unallow fields.
@@ -398,7 +531,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 			if ( ! empty( $field_type ) ) {
 
 				// These attributes has been sanitized above.
-				echo '<div class="eapro-field eapro-field-' . $field_type . $is_pseudo . $class . $hidden . '"' . $depend . '>';
+				echo '<div class="eapro-field eapro-field-' . esc_attr( $field_type ) . esc_attr( $is_pseudo ) . esc_attr( $class ) . esc_attr( $hidden ) . '"' . wp_kses_post( $depend ) . '>';
 
 				if ( ! empty( $field['fancy_title'] ) ) {
 					echo '<div class="eapro-fancy-title">' . wp_kses_post( $field['fancy_title'] ) . '</div>';
@@ -427,7 +560,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 					echo '<p>' . esc_html__( 'This field class is not available!', 'easy-accordion-free' ) . '</p>';
 				}
 			} else {
-				  echo '<p>' . esc_html__( 'This type is not found!', 'easy-accordion-free' ) . '</p>';
+				echo '<p>' . esc_html__( 'This type is not found!', 'easy-accordion-free' ) . '</p>';
 			}
 
 			echo ( ! empty( $field['title'] ) || ! empty( $field['fancy_title'] ) ) ? '</div>' : '';

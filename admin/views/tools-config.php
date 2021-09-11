@@ -1,7 +1,16 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The tools configuration.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
-
-
 
 //
 // Set a unique slug-like ID.
@@ -53,8 +62,7 @@ SP_EAP::createSection(
 				'id'          => 'eap_post',
 				'class'       => 'eap_post_ids',
 				'type'        => 'select',
-				'title'       => __( ' ', 'easy-accordion-free' ),
-				// 'help'        => __( 'Export your existing accordion groups and import the same accordion groups into a different site.', 'easy-accordion-free' ),
+				'title'       => ' ',
 				'options'     => 'sp_easy_accordion',
 				'chosen'      => true,
 				'sortable'    => false,
@@ -89,7 +97,6 @@ SP_EAP::createSection(
 				'class' => 'eap_import',
 				'type'  => 'custom_import',
 				'title' => __( 'Import JSON File To Upload', 'easy-accordion-free' ),
-				// 'help'  => __( 'Import accordion group shortcode(s) which is exported with Easy Accordion Pro.', 'easy-accordion-free' ),
 			),
 		),
 	)

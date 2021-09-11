@@ -1,4 +1,15 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The options configuration.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 //
@@ -76,7 +87,6 @@ SP_EAP::createSection(
 				'id'       => 'ea_custom_css',
 				'type'     => 'code_editor',
 				'title'    => __( 'Custom CSS', 'easy-accordion-free' ),
-				//'subtitle' => __( 'Type your custom CSS.', 'easy-accordion-free' ),
 				'settings' => array(
 					'mode'  => 'css',
 					'theme' => 'monokai',

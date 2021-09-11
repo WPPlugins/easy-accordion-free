@@ -1,32 +1,93 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework options.class file.
  *
- * Options Class
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP_Options' ) ) {
+	/**
+	 *
+	 * Options Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP_Options extends SP_EAP_Abstract {
 
-		// constans
-		public $unique       = '';
-		public $notice       = '';
-		public $abstract     = 'options';
-		public $sections     = array();
-		public $options      = array();
-		public $errors       = array();
-		public $pre_tabs     = array();
-		public $pre_fields   = array();
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Notice
+		 *
+		 * @var string
+		 */
+		public $notice = '';
+		/**
+		 * Abstract
+		 *
+		 * @var string
+		 */
+		public $abstract = 'options';
+		/**
+		 * Sections
+		 *
+		 * @var array
+		 */
+		public $sections = array();
+		/**
+		 * Options
+		 *
+		 * @var array
+		 */
+		public $options = array();
+		/**
+		 * Errors
+		 *
+		 * @var array
+		 */
+		public $errors = array();
+		/**
+		 * Pre_tabs
+		 *
+		 * @var array
+		 */
+		public $pre_tabs = array();
+		/**
+		 * Pre_fields
+		 *
+		 * @var array
+		 */
+		public $pre_fields = array();
+		/**
+		 * Pre_sections
+		 *
+		 * @var array
+		 */
 		public $pre_sections = array();
-		public $args         = array(
+		/**
+		 * Default args.
+		 *
+		 * @var array
+		 */
+		public $args = array(
 
-			// framework title
+			// framework title.
 			'framework_title'         => '',
 			'framework_class'         => '',
 
-			// menu settings
+			// menu settings.
 			'menu_title'              => '',
 			'menu_slug'               => '',
 			'menu_type'               => 'menu',
@@ -37,7 +98,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			'menu_parent'             => '',
 			'sub_menu_title'          => '',
 
-			// menu extras
+			// menu extras.
 			'show_bar_menu'           => true,
 			'show_sub_menu'           => true,
 			'show_network_menu'       => true,
@@ -52,45 +113,51 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			'save_defaults'           => true,
 			'ajax_save'               => true,
 
-			// admin bar menu settings
+			// admin bar menu settings.
 			'admin_bar_menu_icon'     => '',
 			'admin_bar_menu_priority' => 80,
 
-			// footer
+			// footer.
 			'footer_after'            => '',
 
-			// database model
-			'database'                => '', // options, transient, theme_mod, network
+			// database model.
+			'database'                => '', // options, transient, theme_mod, network.
 			'transient_time'          => 0,
 
-			// contextual help
+			// contextual help.
 			'contextual_help'         => array(),
 			'contextual_help_sidebar' => '',
 
-			// typography options
+			// typography options.
 			'enqueue_webfont'         => true,
 			'async_webfont'           => false,
 
-			// others
+			// others.
 			'output_css'              => true,
 
-			// theme
+			// theme.
 			'theme'                   => 'dark',
 			'class'                   => '',
 
-			// external default values
+			// external default values.
 			'defaults'                => array(),
 
 		);
 
-		// run framework construct
+		/**
+		 * Run framework construct.
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return void
+		 */
 		public function __construct( $key, $params = array() ) {
 
 			$this->unique   = $key;
 			$this->args     = apply_filters( "eapro_{$this->unique}_args", wp_parse_args( $params['args'], $this->args ), $this );
 			$this->sections = apply_filters( "eapro_{$this->unique}_sections", $params['sections'], $this );
 
-			// run only is admin panel options, avoid performance loss
+			// run only is admin panel options, avoid performance loss.
 			$this->pre_tabs     = $this->pre_tabs( $this->sections );
 			$this->pre_fields   = $this->pre_fields( $this->sections );
 			$this->pre_sections = $this->pre_sections( $this->sections );
@@ -107,16 +174,28 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 				add_action( 'network_admin_menu', array( &$this, 'add_admin_menu' ) );
 			}
 
-			// wp enqeueu for typography and output css
+			// wp enqeueu for typography and output css.
 			parent::__construct();
 
 		}
 
-		// instance
+		/**
+		 * Instance
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return statement
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
 
+		/**
+		 * Pre_tabs
+		 *
+		 * @param  array $sections sections.
+		 * @return array
+		 */
 		public function pre_tabs( $sections ) {
 
 			$result  = array();
@@ -144,6 +223,12 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			return wp_list_sort( $result, array( 'priority' => 'ASC' ), 'ASC', true );
 		}
 
+		/**
+		 * Pre_fields
+		 *
+		 * @param  mixed $sections sections.
+		 * @return array
+		 */
 		public function pre_fields( $sections ) {
 
 			$result = array();
@@ -159,6 +244,12 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			return $result;
 		}
 
+		/**
+		 * Pre_sections
+		 *
+		 * @param  mixed $sections section.
+		 * @return array
+		 */
 		public function pre_sections( $sections ) {
 
 			$result = array();
@@ -177,7 +268,12 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			return $result;
 		}
 
-		// add admin bar menu
+		/**
+		 * Add admin bar menu.
+		 *
+		 * @param object $wp_admin_bar admin bar.
+		 * @return void
+		 */
 		public function add_admin_bar_menu( $wp_admin_bar ) {
 
 			if ( ! empty( $this->args['show_bar_menu'] ) && empty( $this->args['menu_hidden'] ) ) {
@@ -222,6 +318,11 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
+		/**
+		 * Ajax_save
+		 *
+		 * @return void
+		 */
 		public function ajax_save() {
 
 			$result = $this->set_options( true );
@@ -239,7 +340,12 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// get default value
+		/**
+		 * Get default value
+		 *
+		 * @param  mixed $field field.
+		 * @return mixed
+		 */
 		public function get_default( $field ) {
 
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : '';
@@ -249,7 +355,11 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// save defaults and set new fields value to main options
+		/**
+		 * Save defaults and set new fields value to main options.
+		 *
+		 * @return void
+		 */
 		public function save_defaults() {
 
 			$tmp_options = $this->options;
@@ -266,12 +376,17 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// set options
+		/**
+		 * Set options.
+		 *
+		 * @param boolean $ajax ajax option.
+		 * @return bool
+		 */
 		public function set_options( $ajax = false ) {
 
 			// XSS ok.
-			// No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-			$response = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+			// No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341.
+			$response = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST; // phpcs:ignore
 
 			// Set variables.
 			$data      = array();
@@ -288,7 +403,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 				if ( ! $ajax && ! empty( $response['eapro_import_data'] ) ) {
 
 					// XSS ok.
-					// No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
+					// No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341.
 					$import_data  = json_decode( wp_unslash( trim( $response['eapro_import_data'] ) ), true );
 					$options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
 					$importing    = true;
@@ -323,15 +438,15 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 				} else {
 
-					// sanitize and validate
+					// sanitize and validate.
 					foreach ( $this->pre_fields as $field ) {
 
 						if ( ! empty( $field['id'] ) ) {
 
-							  $field_id    = $field['id'];
-							  $field_value = isset( $options[ $field_id ] ) ? $options[ $field_id ] : '';
+							$field_id    = $field['id'];
+							$field_value = isset( $options[ $field_id ] ) ? $options[ $field_id ] : '';
 
-							  // Ajax and Importing doing wp_unslash already.
+							// Ajax and Importing doing wp_unslash already.
 							if ( ! $ajax && ! $importing ) {
 								$field_value = wp_unslash( $field_value );
 							}
@@ -350,7 +465,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 								}
 							} elseif ( isset( $field['sanitize'] ) && function_exists( $field['sanitize'] ) ) {
 
-									  $data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
+									$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
 
 							} else {
 
@@ -396,14 +511,19 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// save options database
+		/**
+		 * Save options database.
+		 *
+		 * @param array $data The options values.
+		 * @return void
+		 */
 		public function save_options( $data ) {
 
-			if ( $this->args['database'] === 'transient' ) {
+			if ( 'transient' === $this->args['database'] ) {
 				set_transient( $this->unique, $data, $this->args['transient_time'] );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
 				set_theme_mod( $this->unique, $data );
-			} elseif ( $this->args['database'] === 'network' ) {
+			} elseif ( 'network' === $this->args['database'] ) {
 				update_site_option( $this->unique, $data );
 			} else {
 				update_option( $this->unique, $data );
@@ -413,14 +533,18 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// get options from database
+		/**
+		 * Get options from database.
+		 *
+		 * @return mixed
+		 */
 		public function get_options() {
 
-			if ( $this->args['database'] === 'transient' ) {
+			if ( 'transient' === $this->args['database'] ) {
 				$this->options = get_transient( $this->unique );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
 				$this->options = get_theme_mod( $this->unique );
-			} elseif ( $this->args['database'] === 'network' ) {
+			} elseif ( 'network' === $this->args['database'] ) {
 				$this->options = get_site_option( $this->unique );
 			} else {
 				$this->options = get_option( $this->unique );
@@ -434,12 +558,14 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
-		// admin menu
+		/**
+		 * WP api – admin menu.
+		 */
 		public function add_admin_menu() {
-
+			// @codingStandardsIgnoreLine
 			extract( $this->args );
 
-			if ( $menu_type === 'submenu' ) {
+			if ( 'submenu' === $menu_type ) {
 
 				$menu_page = call_user_func( 'add_submenu_page', $menu_parent, esc_attr( $menu_title ), esc_attr( $menu_title ), $menu_capability, $menu_slug, array( &$this, 'add_options_html' ) );
 
@@ -453,14 +579,14 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 				if ( ! empty( $this->args['show_sub_menu'] ) && count( $this->pre_tabs ) > 1 ) {
 
-					// create submenus
+					// create submenus.
 					$tab_key = 1;
 					foreach ( $this->pre_tabs as $section ) {
 
 						call_user_func( 'add_submenu_page', $menu_slug, esc_attr( $section['title'] ), esc_attr( $section['title'] ), $menu_capability, $menu_slug . '#tab=' . $tab_key, '__return_null' );
 
 						if ( ! empty( $section['subs'] ) ) {
-							  $tab_key += ( count( $section['subs'] ) - 1 );
+							$tab_key += ( count( $section['subs'] ) - 1 );
 						}
 
 						$tab_key++;
@@ -480,6 +606,9 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
+		/**
+		 * Add page on load.
+		 */
 		public function add_page_on_load() {
 
 			if ( ! empty( $this->args['contextual_help'] ) ) {
@@ -497,6 +626,13 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 		}
 
+		/**
+		 * Error Check function
+		 *
+		 * @param mixed  $sections The section.
+		 * @param string $err The error.
+		 * @return statement
+		 */
 		public function error_check( $sections, $err = '' ) {
 
 			if ( ! $this->args['ajax_save'] ) {
@@ -525,7 +661,11 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 			return $err;
 		}
 
-		// option page html output
+		/**
+		 * Option page html output.
+		 *
+		 * @return void
+		 */
 		public function add_options_html() {
 
 			$has_nav       = ( count( $this->pre_tabs ) > 1 ) ? true : false;
@@ -544,8 +684,6 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 			echo '<div class="eapro-form-result eapro-form-success ' . esc_attr( $notice_class ) . '">' . wp_kses_post( $notice_text ) . '</div>';
 
-			// echo ( $this->args['show_form_warning'] ) ? '<div class="eapro-form-result eapro-form-warning">' . esc_html__( 'Settings have changed, you should save them!', 'easy-accordion-pro' ) . '</div>' : '';
-
 			echo '<div class="eapro-container">';
 
 			echo '<form method="post" action="" enctype="multipart/form-data" id="eapro-form" autocomplete="off">';
@@ -559,9 +697,9 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 			echo '<div class="eapro-header-left">';
 			if ( $show_buttons ) {
-				echo '<h1><img src="' . SP_EA_URL . '/admin/img/ea-icon.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+				echo '<h1><img src="' . esc_url( SP_EA_URL . '/admin/img/ea-icon.svg' ) . '" alt="">' . esc_html( $this->args['framework_title'] ) . '</h1>';
 			} else {
-				echo '<h1><img src="' . SP_EA_URL . '/admin/img/import-export.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+				echo '<h1><img src="' . esc_url( SP_EA_URL . '/admin/img/import-export.svg' ) . '" alt="">' . esc_html( $this->args['framework_title'] ) . '</h1>';
 			}
 			echo '</div>';
 
@@ -569,10 +707,6 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 			$notice_class = ( ! empty( $this->notice ) ) ? 'eapro-form-show' : '';
 			$notice_text  = ( ! empty( $this->notice ) ) ? $this->notice : '';
-
-			// echo '<div class="eapro-form-result eapro-form-success ' . esc_attr( $notice_class ) . '">' . wp_kses_post( $notice_text ) . '</div>';
-
-			// echo ( $this->args['show_form_warning'] ) ? '<div class="eapro-form-result eapro-form-warning">' . esc_html__( 'Settings have changed, you should save them!', 'easy-accordion-free' ) . '</div>' : '';
 
 			echo ( $has_nav && $this->args['show_all_options'] ) ? '<div class="eapro-expand-all" title="' . esc_html__( 'show all options', 'easy-accordion-free' ) . '"><i class="fa fa-outdent"></i></div>' : '';
 
@@ -609,7 +743,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 
 						echo '<li class="eapro-tab-depth-0">';
 
-						echo '<a href="#tab=' . $tab_key . '" class="eapro-arrow">' . wp_kses_post( $tab_icon . $tab['title'] . $tab_error ) . '</a>';
+						echo '<a href="#tab=' . esc_attr( $tab_key ) . '" class="eapro-arrow">' . wp_kses_post( $tab_icon . $tab['title'] . $tab_error ) . '</a>';
 
 						echo '<ul>';
 
@@ -654,7 +788,7 @@ if ( ! class_exists( 'SP_EAP_Options' ) ) {
 				$onload       = ( ! $has_nav ) ? ' eapro-onload' : '';
 				$section_icon = ( ! empty( $section['icon'] ) ) ? '<i class="eapro-section-icon ' . esc_attr( $section['icon'] ) . '"></i>' : '';
 
-				echo '<div id="eapro-section-' . $section_key . '" class="eapro-section' . esc_attr( $onload ) . '">';
+				echo '<div id="eapro-section-' . esc_attr( $section_key ) . '" class="eapro-section' . esc_attr( $onload ) . '">';
 				echo ( $has_nav ) ? '<div class="eapro-section-title"><h3>' . wp_kses_post( $section_icon . $section['title'] ) . '</h3></div>' : '';
 				echo ( ! empty( $section['description'] ) ) ? '<div class="eapro-field eapro-section-description">' . wp_kses_post( $section['description'] ) . '</div>' : '';
 

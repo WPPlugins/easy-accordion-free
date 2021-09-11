@@ -1,23 +1,49 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework border field.
  *
- * Field: border
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
-if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
-	class SP_EAP_Field_border extends SP_EAP_Fields {
 
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
+if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
+	/**
+	 *
+	 * Field: border
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	class SP_EAP_Field_border extends SP_EAP_Fields {
+		/**
+		 * Border field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render field
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
-				$this->field, array(
+				$this->field,
+				array(
 					'top_icon'           => '<i class="fa fa-long-arrow-up"></i>',
 					'left_icon'          => '<i class="fa fa-long-arrow-left"></i>',
 					'bottom_icon'        => '<i class="fa fa-long-arrow-down"></i>',
@@ -65,6 +91,7 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 
 			$value = wp_parse_args( $this->value, $default_value );
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_before();
 
 			echo '<div class="eapro--inputs">';
@@ -75,6 +102,7 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 
 				echo '<div class="eapro--input">';
 				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="eapro--label eapro--icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . ' class="eapro-input-number eapro--is-unit" />';
 				echo ( ! empty( $args['unit'] ) ) ? '<span class="eapro--label eapro--unit">' . esc_attr( $args['unit'] ) . '</span>' : '';
 				echo '</div>';
@@ -89,7 +117,7 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'right', 'left' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
@@ -97,6 +125,7 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 
 					echo '<div class="eapro--input">';
 					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="eapro--label eapro--icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . ' class="eapro-input-number eapro--is-unit" />';
 					echo ( ! empty( $args['unit'] ) ) ? '<span class="eapro--label eapro--unit">' . esc_attr( $args['unit'] ) . '</span>' : '';
 					echo '</div>';
@@ -121,15 +150,22 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['color'] ) . '"' : '';
 				echo '<div class="eapro--color">';
 				echo '<div class="eapro-field-color">';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" value="' . esc_attr( $value['color'] ) . '" class="eapro-color"' . $default_color_attr . ' />';
 				echo '</div>';
 				echo '</div>';
 			}
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_after();
 
 		}
 
+		/**
+		 * Output
+		 *
+		 * @return statement
+		 */
 		public function output() {
 
 			$output    = '';
@@ -137,32 +173,32 @@ if ( ! class_exists( 'SP_EAP_Field_border' ) ) {
 			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
 			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
 
-			// properties
-			$top    = ( isset( $this->value['top'] ) && $this->value['top'] !== '' ) ? $this->value['top'] : '';
-			$right  = ( isset( $this->value['right'] ) && $this->value['right'] !== '' ) ? $this->value['right'] : '';
-			$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] !== '' ) ? $this->value['bottom'] : '';
-			$left   = ( isset( $this->value['left'] ) && $this->value['left'] !== '' ) ? $this->value['left'] : '';
-			$style  = ( isset( $this->value['style'] ) && $this->value['style'] !== '' ) ? $this->value['style'] : '';
-			$color  = ( isset( $this->value['color'] ) && $this->value['color'] !== '' ) ? $this->value['color'] : '';
-			$all    = ( isset( $this->value['all'] ) && $this->value['all'] !== '' ) ? $this->value['all'] : '';
+			// properties.
+			$top    = ( isset( $this->value['top'] ) && '' !== $this->value['top'] ) ? $this->value['top'] : '';
+			$right  = ( isset( $this->value['right'] ) && '' !== $this->value['right'] ) ? $this->value['right'] : '';
+			$bottom = ( isset( $this->value['bottom'] ) && '' !== $this->value['bottom'] ) ? $this->value['bottom'] : '';
+			$left   = ( isset( $this->value['left'] ) && '' !== $this->value['left'] ) ? $this->value['left'] : '';
+			$style  = ( isset( $this->value['style'] ) && '' !== $this->value['style'] ) ? $this->value['style'] : '';
+			$color  = ( isset( $this->value['color'] ) && '' !== $this->value['color'] ) ? $this->value['color'] : '';
+			$all    = ( isset( $this->value['all'] ) && '' !== $this->value['all'] ) ? $this->value['all'] : '';
 
-			if ( ! empty( $this->field['all'] ) && ( $all !== '' || $color !== '' ) ) {
+			if ( ! empty( $this->field['all'] ) && ( '' !== $all || '' !== $color ) ) {
 
 				$output  = $element . '{';
-				$output .= ( $all !== '' ) ? 'border-width:' . $all . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $all ) ? 'border-width:' . $all . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
-			} elseif ( $top !== '' || $right !== '' || $bottom !== '' || $left !== '' || $color !== '' ) {
+			} elseif ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left || '' !== $color ) {
 
 				$output  = $element . '{';
-				$output .= ( $top !== '' ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
-				$output .= ( $right !== '' ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
-				$output .= ( $bottom !== '' ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
-				$output .= ( $left !== '' ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $top ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
+				$output .= ( '' !== $right ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
+				$output .= ( '' !== $bottom ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
+				$output .= ( '' !== $left ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
 			}

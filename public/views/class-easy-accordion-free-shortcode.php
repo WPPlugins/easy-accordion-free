@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The file that defines the shortcode plugin class.
  *
@@ -159,5 +158,5 @@ class Easy_Accordion_Free_Shortcode {
 		ob_end_clean();
 		return apply_filters( 'sp_easy_accordion', $html, $post_id );
 	}
-};
+}
 new Easy_Accordion_Free_Shortcode();

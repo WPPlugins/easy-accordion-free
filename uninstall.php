@@ -6,7 +6,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 require_once 'plugin-main.php';
 
 $settings = get_option( 'sp_eap_settings' );
-if ( true == ( $settings['eap_data_remove'] ) ) {
+if ( true === ( $settings['eap_data_remove'] ) ) {
 	// Delete Accordions and shortcodes.
 	global $wpdb;
 	$wpdb->query( "DELETE FROM wp_posts WHERE post_type = 'sp_easy_accordion'" );

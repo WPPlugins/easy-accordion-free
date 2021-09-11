@@ -1,23 +1,50 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework spacing field.
  *
- * Field: spacing
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
+	/**
+	 *
+	 * Field: spacing
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP_Field_spacing extends SP_EAP_Fields {
 
+		/**
+		 * Spacing field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render field
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
-				$this->field, array(
+				$this->field,
+				array(
 					'top_icon'           => '<i class="fa fa-long-arrow-up"></i>',
 					'right_icon'         => '<i class="fa fa-long-arrow-right"></i>',
 					'bottom_icon'        => '<i class="fa fa-long-arrow-down"></i>',
@@ -52,6 +79,7 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 			$unit    = ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? $args['units'][0] : '';
 			$is_unit = ( ! empty( $unit ) ) ? ' eapro--is-unit' : '';
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_before();
 
 			echo '<div class="eapro--inputs">';
@@ -62,6 +90,7 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 
 				echo '<div class="eapro--input">';
 				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="eapro--label eapro--icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . ' class="eapro-input-number' . esc_attr( $is_unit ) . '" />';
 				echo ( $unit ) ? '<span class="eapro--label eapro--unit">' . esc_attr( $args['units'][0] ) . '</span>' : '';
 				echo '</div>';
@@ -76,7 +105,7 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'right', 'left' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
@@ -84,6 +113,7 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 
 					echo '<div class="eapro--input">';
 					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="eapro--label eapro--icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . ' class="eapro-input-number' . esc_attr( $is_unit ) . '" />';
 					echo ( $unit ) ? '<span class="eapro--label eapro--unit">' . esc_attr( $args['units'][0] ) . '</span>' : '';
 					echo '</div>';
@@ -104,10 +134,16 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 
 			echo '</div>';
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_after();
 
 		}
 
+		/**
+		 * Output
+		 *
+		 * @return statement
+		 */
 		public function output() {
 
 			$output    = '';
@@ -116,10 +152,10 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
 
 			$mode = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
-			$mode = ( $mode === 'relative' || $mode === 'absolute' || $mode === 'none' ) ? '' : $mode;
+			$mode = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
 			$mode = ( ! empty( $mode ) ) ? $mode . '-' : '';
 
-			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && $this->value['all'] !== '' ) {
+			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && '' !== $this->value['all'] ) {
 
 				$output  = $element . '{';
 				$output .= $mode . 'top:' . $this->value['all'] . $unit . $important . ';';
@@ -130,12 +166,12 @@ if ( ! class_exists( 'SP_EAP_Field_spacing' ) ) {
 
 			} else {
 
-				$top    = ( isset( $this->value['top'] ) && $this->value['top'] !== '' ) ? $mode . 'top:' . $this->value['top'] . $unit . $important . ';' : '';
-				$right  = ( isset( $this->value['right'] ) && $this->value['right'] !== '' ) ? $mode . 'right:' . $this->value['right'] . $unit . $important . ';' : '';
-				$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] !== '' ) ? $mode . 'bottom:' . $this->value['bottom'] . $unit . $important . ';' : '';
-				$left   = ( isset( $this->value['left'] ) && $this->value['left'] !== '' ) ? $mode . 'left:' . $this->value['left'] . $unit . $important . ';' : '';
+				$top    = ( isset( $this->value['top'] ) && '' !== $this->value['top'] ) ? $mode . 'top:' . $this->value['top'] . $unit . $important . ';' : '';
+				$right  = ( isset( $this->value['right'] ) && '' !== $this->value['right'] ) ? $mode . 'right:' . $this->value['right'] . $unit . $important . ';' : '';
+				$bottom = ( isset( $this->value['bottom'] ) && '' !== $this->value['bottom'] ) ? $mode . 'bottom:' . $this->value['bottom'] . $unit . $important . ';' : '';
+				$left   = ( isset( $this->value['left'] ) && '' !== $this->value['left'] ) ? $mode . 'left:' . $this->value['left'] . $unit . $important . ';' : '';
 
-				if ( $top !== '' || $right !== '' || $bottom !== '' || $left !== '' ) {
+				if ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left ) {
 					$output = $element . '{' . $top . $right . $bottom . $left . '}';
 				}
 			}

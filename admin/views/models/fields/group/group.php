@@ -1,23 +1,50 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework group field.
  *
- * Field: group
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
+	/**
+	 *
+	 * Field: group
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_EAP_Field_group extends SP_EAP_Fields {
 
+		/**
+		 * Group field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render field
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
-				$this->field, array(
+				$this->field,
+				array(
 					'max'                    => 0,
 					'min'                    => 0,
 					'fields'                 => array(),
@@ -38,6 +65,7 @@ if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
 
 			} else {
 
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo $this->field_before();
 
 				echo '<div class="eapro-cloneable-item eapro-cloneable-hidden">';
@@ -83,21 +111,21 @@ if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
 
 						echo '<div class="eapro-cloneable-item">';
 
-						  echo '<div class="eapro-cloneable-helper">';
-						  echo '<i class="eapro-cloneable-sort fa fa-arrows-alt" title="Sorter"></i>';
-						  echo '<i class="eapro-cloneable-clone fa fa-clone"  title="Clone"></i>';
-						  echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '" title="Remove"></i>';
-						  echo '</div>';
+						echo '<div class="eapro-cloneable-helper">';
+						echo '<i class="eapro-cloneable-sort fa fa-arrows-alt" title="Sorter"></i>';
+						echo '<i class="eapro-cloneable-clone fa fa-clone"  title="Clone"></i>';
+						echo '<i class="eapro-cloneable-remove eapro-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'easy-accordion-free' ) . '" title="Remove"></i>';
+						echo '</div>';
 
-						  echo '<h4 class="eapro-cloneable-title">';
-						  echo '<span class="eapro-cloneable-text">';
-						  echo ( $title_number ) ? '<span class="eapro-cloneable-title-number">' . esc_attr( $num + 1 ) . '.</span>' : '';
-						  echo ( $title_prefix ) ? '<span class="eapro-cloneable-title-prefix">' . esc_attr( $title_prefix ) . '</span>' : '';
-						  echo ( $title_auto ) ? '<span class="eapro-cloneable-value">' . esc_attr( $first_value ) . '</span>' : '';
-						  echo '</span>';
-						  echo '</h4>';
+						echo '<h4 class="eapro-cloneable-title">';
+						echo '<span class="eapro-cloneable-text">';
+						echo ( $title_number ) ? '<span class="eapro-cloneable-title-number">' . esc_attr( $num + 1 ) . '.</span>' : '';
+						echo ( $title_prefix ) ? '<span class="eapro-cloneable-title-prefix">' . esc_attr( $title_prefix ) . '</span>' : '';
+						echo ( $title_auto ) ? '<span class="eapro-cloneable-value">' . esc_attr( $first_value ) . '</span>' : '';
+						echo '</span>';
+						echo '</h4>';
 
-						  echo '<div class="eapro-cloneable-content">';
+						echo '<div class="eapro-cloneable-content">';
 
 						foreach ( $this->field['fields'] as $field ) {
 
@@ -125,12 +153,18 @@ if ( ! class_exists( 'SP_EAP_Field_group' ) ) {
 
 				echo '<a href="#" class="button button-primary eapro-cloneable-add">' . wp_kses_post( $args['button_title'] ) . '</a>';
 
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo $this->field_after();
 
 			}
 
 		}
 
+		/**
+		 * Enqueue.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'jquery-ui-accordion' ) ) {

@@ -1,4 +1,15 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The Metabox configuration.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.0.0
+ *
+ * @package    easy-accordion-free
+ * @subpackage easy-accordion-free/framework
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access pages directly.
 
 //
@@ -72,7 +83,6 @@ SP_EAP::createSection(
 						'class'        => 'pro_only_field',
 						'wrap_class'   => 'eap_accordion_content_source',
 						'button_title' => __( 'Custom Icon (Pro)', 'easy-accordion-free' ),
-						// 'dependency'   => array( 'accordion_custom_icon', '==', '' ),
 					),
 					array(
 						'id'         => 'accordion_content_description',
@@ -469,13 +479,6 @@ SP_EAP::createSection(
 					'color' => '#e2e2e2',
 				),
 			),
-			// array(
-			// 'id'       => 'eap_title_color',
-			// 'type'     => 'color',
-			// 'title'    => __( 'Title  Color', 'easy-accordion-free' ),
-			// 'subtitle' => __( 'Set accordion title color.', 'easy-accordion-free' ),
-			// 'default'  => '#444',
-			// ),
 			array(
 				'id'         => 'eap_title_icon',
 				'type'       => 'switcher',
@@ -527,13 +530,6 @@ SP_EAP::createSection(
 
 				),
 			),
-			// array(
-			// 'id'       => 'eap_description_color',
-			// 'type'     => 'color',
-			// 'title'    => __( 'Description Color', 'easy-accordion-free' ),
-			// 'subtitle' => __( 'Set accordion description color.', 'easy-accordion-free' ),
-			// 'default'  => '#444',
-			// ),
 			array(
 				'id'         => 'eap_autop',
 				'type'       => 'switcher',
