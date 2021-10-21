@@ -68,12 +68,24 @@ if ( ! class_exists( 'SP_EAP_Field_wp_editor' ) ) {
 				'media_buttons' => $args['media_buttons'],
 			);
 
+			$allowed_tags           = wp_kses_allowed_html( 'post' );
+			$allowed_tags['iframe'] = array(
+				'src'             => array(),
+				'height'          => array(),
+				'width'           => array(),
+				'frameborder'     => array(),
+				'allowfullscreen' => array(),
+				'title'           => array(),
+				'alt'             => array(),
+			);
+			$allowed_tags['style']  = array();
+
       // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_before();
 
 			echo ( eapro_wp_editor_api() ) ? '<div class="eapro-wp-editor" data-editor-settings="' . esc_attr( wp_json_encode( $editor_settings ) ) . '">' : '';
       // phpcs:ignore
-			echo '<textarea name="' . esc_attr( $this->field_name() ) . '"' . $this->field_attributes( $attributes ) . $editor_height . '>' . wp_kses_post( $this->value ) . '</textarea>';
+			echo '<textarea name="' . esc_attr( $this->field_name() ) . '"' . $this->field_attributes( $attributes ) . $editor_height . '>' . wp_kses( $this->value, apply_filters( 'sp_ea_description_allow_tags', $allowed_tags ) ) . '</textarea>';
 
 			echo ( eapro_wp_editor_api() ) ? '</div>' : '';
       // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

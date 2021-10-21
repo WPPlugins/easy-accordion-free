@@ -54,28 +54,41 @@ foreach ( $content_sources as $key => $content_source ) {
 	$eap_exp_icon_markup = ( $eap_icon ) ? '<i class="ea-expand-icon fa ' . $expand_icon_first . '"></i>' : '';
 	$data_sptarget       = 'data-sptarget=#collapse' . $post_id . $key . '';
 	$eap_icon_markup     = $eap_exp_icon_markup;
+
+	$allowed_tags           = wp_kses_allowed_html( 'post' );
+	$allowed_tags['iframe'] = array(
+		'src'             => array(),
+		'height'          => array(),
+		'width'           => array(),
+		'frameborder'     => array(),
+		'allowfullscreen' => array(),
+		'title'           => array(),
+		'alt'             => array(),
+	);
+	$allowed_tags['style']  = array();
+
 	if ( ! empty( $content_description ) ) {
 		$content_description_markup = sprintf(
-			'<div class="ea-body"> %1$s </div>',
+			'<div class="ea-body">%1$s</div>',
 			$content_description
 		);
 	} elseif ( empty( $content_description ) ) {
 		$content_description_markup = sprintf(
-			'<div class="ea-body"> No Content </div>'
+			'<div class="ea-body">No Content</div>'
 		);
 	}
-		echo '<div class="ea-card ' . esc_attr( $expand_class . ' ' . $accordion_item_class ) . '">';
-			echo sprintf(
-				'<h3 class="ea-header"><a class="collapsed" data-sptoggle="spcollapse" %1$s href="javascript:void(0)" aria-expanded="%4$s">%2$s %3$s</a></h3>',
-				esc_attr( $data_sptarget ),
-				wp_kses_post( $eap_icon_markup ),
-				wp_kses_post( $content_title ),
-				esc_attr( $aria_expanded )
-			);
-		echo '<div class="sp-collapse spcollapse ' . esc_attr( $a_open_first ) . '" id="collapse' . esc_attr( $post_id . $key ) . '" ' . esc_attr( $data_parent_id ) . '>';
-		echo wp_kses_post( $content_description_markup );
-		echo '</div>';
-		echo '</div>';
+	echo '<div class="ea-card ' . esc_attr( $expand_class . ' ' . $accordion_item_class ) . '">';
+		echo sprintf(
+			'<h3 class="ea-header"><a class="collapsed" data-sptoggle="spcollapse" %1$s href="javascript:void(0)" aria-expanded="%4$s">%2$s %3$s</a></h3>',
+			esc_attr( $data_sptarget ),
+			wp_kses_post( $eap_icon_markup ),
+			wp_kses_post( $content_title ),
+			esc_attr( $aria_expanded )
+		);
+	echo '<div class="sp-collapse spcollapse ' . esc_attr( $a_open_first ) . '" id="collapse' . esc_attr( $post_id . $key ) . '" ' . esc_attr( $data_parent_id ) . '>';
+	echo wp_kses( $content_description_markup, apply_filters( 'sp_ea_description_allow_tags', $allowed_tags ) );
+	echo '</div>';
+	echo '</div>';
 	$ea_key++;
 }
 if ( $eap_schema_markup ) {
