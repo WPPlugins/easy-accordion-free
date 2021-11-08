@@ -9,9 +9,14 @@
  * @subpackage easy-accordion-free/public
  */
 
-$settings              = get_option( 'sp_eap_settings' );
-$shortcode_data        = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
-$custom_css            = $settings['ea_custom_css'];
+if ( is_admin() ) {
+	$shortcode_data = $setting['sp_eap_shortcode_options'];
+} else {
+	$settings       = get_option( 'sp_eap_settings' );
+	$shortcode_data = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
+	$custom_css     = $settings['ea_custom_css'];
+}
+
 $eap_title_font_load   = isset( $shortcode_data['eap_title_font_load'] ) ? $shortcode_data['eap_title_font_load'] : '';
 $eap_desc_font_load    = isset( $shortcode_data['eap_desc_font_load'] ) ? $shortcode_data['eap_desc_font_load'] : '';
 $eap_preloader         = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;
@@ -60,4 +65,7 @@ if ( 'vertical' === $accordion_layout ) {
 		}
 	}
 }
-$ea_dynamic_css .= $custom_css;
+if ( ! is_admin() ) {
+	$ea_dynamic_css .= $custom_css;
+}
+

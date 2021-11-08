@@ -65,8 +65,8 @@ if ( ! class_exists( 'SP_EAP_Field_image_select' ) ) {
 
 					$type     = ( $args['multiple'] ) ? 'checkbox' : 'radio';
 					$extra    = ( $args['multiple'] ) ? '[]' : '';
-					$active   = ( in_array( $key, $value, true ) ) ? ' eapro--active' : '';
-					$checked  = ( in_array( $key, $value, true ) ) ? ' checked' : '';
+					$active   = ( in_array( $key, $value ) ) ? ' eapro--active' : '';
+					$checked  = ( in_array( $key, $value ) ) ? ' checked' : '';
 					$pro_only = isset( $option['pro_only'] ) ? ' disabled' : '';
 
 					echo '<div class="eapro--sibling ' . esc_attr( $pro_only ) . ' eapro--image' . esc_attr( $active ) . '">';

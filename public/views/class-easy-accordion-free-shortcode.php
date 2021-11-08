@@ -81,29 +81,21 @@ class Easy_Accordion_Free_Shortcode {
 
 
 	/**
-	 * A shortcode for rendering the accordion.
+	 * Full html show.
 	 *
-	 * @param [string] $attributes Shortcode attributes.
-	 * @param [string] $content Shortcode content.
-	 * @return array
+	 * @param array $post_id Shortcode ID.
+	 * @param array $upload_data get all layout options.
+	 * @param array $shortcode_data get all meta options.
+	 * @param array $main_section_title shows section title.
 	 */
-	public function sp_easy_accordion_shortcode( $attributes, $content = null ) {
-		if ( empty( $attributes['id'] ) || ( get_post_status( $attributes['id'] ) === 'trash' ) ) {
-			return;
-		}
-
-		$post_id = intval( $attributes['id'] );
-
-		// Content Accordion.
-		$upload_data = get_post_meta( $post_id, 'sp_eap_upload_options', true );
+	public static function sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title ) {
 		if ( empty( $upload_data ) ) {
-				return;
+			return;
 		}
 		$accordion_type  = isset( $upload_data['eap_accordion_type'] ) ? $upload_data['eap_accordion_type'] : '';
 		$content_sources = isset( $upload_data['accordion_content_source'] ) ? $upload_data['accordion_content_source'] : '';
 
 		// Shortcode Option.
-		$shortcode_data        = get_post_meta( $post_id, 'sp_eap_shortcode_options', true );
 		$accordion_layout      = isset( $shortcode_data['eap_accordion_layout'] ) ? $shortcode_data['eap_accordion_layout'] : '';
 		$accordion_theme_class = isset( $shortcode_data['eap_accordion_theme'] ) ? $shortcode_data['eap_accordion_theme'] : '';
 		global $accordion_wraper_class;
@@ -155,8 +147,29 @@ class Easy_Accordion_Free_Shortcode {
 		ob_start();
 		include SP_EA_PATH . '/public/views/templates/default-accordion.php';
 		$html = ob_get_contents();
-		ob_end_clean();
 		return apply_filters( 'sp_easy_accordion', $html, $post_id );
+	}
+
+	/**
+	 * A shortcode for rendering the accordion.
+	 *
+	 * @param [string] $attributes Shortcode attributes.
+	 * @param [string] $content Shortcode content.
+	 * @return array
+	 */
+	public function sp_easy_accordion_shortcode( $attributes, $content = null ) {
+		if ( empty( $attributes['id'] ) || ( get_post_status( $attributes['id'] ) === 'trash' ) ) {
+			return;
+		}
+
+		$post_id = intval( $attributes['id'] );
+
+		// Content Accordion.
+		$upload_data        = get_post_meta( $post_id, 'sp_eap_upload_options', true );
+		$shortcode_data     = get_post_meta( $post_id, 'sp_eap_shortcode_options', true );
+		$main_section_title = get_the_title( $post_id );
+		self::sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title );
+		return ob_get_clean();
 	}
 }
 new Easy_Accordion_Free_Shortcode();

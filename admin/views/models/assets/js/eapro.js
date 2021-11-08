@@ -2958,4 +2958,44 @@
     }
   });
 
+  // Live Preview script.
+	var preview_box = $('#sp_eap-preview-box');
+	var preview_display = $('#sp_eap_live_preview').hide();
+	$(document).on('click', '#sp__eap-show-preview:contains(Hide)', function (e) {
+	  e.preventDefault();
+	  var _this = $(this);
+	  _this.html('<i class="fa fa-eye" aria-hidden="true"></i> Show Preview');
+	  preview_box.html('');
+	  preview_display.hide();
+	});
+
+  $(document).on('click', '#sp__eap-show-preview:not(:contains(Hide))', function (e) {
+    e.preventDefault();
+    var _data = $('form#post').serialize();
+    var _this = $(this);
+    var data = {
+      action: 'sp_eap_preview_meta_box',
+      data: _data,
+      ajax_nonce: $('#eapro_metabox_noncesp_eap_live_preview').val()
+    };
+    $.ajax({
+      type: "POST",
+      url: ajaxurl,
+      data: data,
+      error: function (response) {
+        console.log(response)
+      },
+      success: function (response) {
+        preview_display.show();
+        preview_box.html(response);
+        _this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
+        $(document).on('keyup change', function (e) {
+          e.preventDefault();
+          _this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+        });
+        $("html, body").animate({ scrollTop: preview_display.offset().top - 50 }, "slow");
+      }
+    })
+  });
+
 })(jQuery, window, document);

@@ -34,7 +34,7 @@ SP_EAP::createOptions(
 		'show_all_options' => false,
 		'show_search'      => false,
 		'show_footer'      => false,
-		'framework_title'  => __( 'Settings', 'easy-accordion-pro' ),
+		'framework_title'  => __( 'Settings', 'easy-accordion-free' ),
 		'framework_class'  => 'sp-eap-options',
 		'theme'            => 'light',
 	)
@@ -50,11 +50,11 @@ SP_EAP::createSection(
 		'icon'   => 'fa fa-cogs',
 		'fields' => array(
 			array(
-				'id'      => 'eap_data_remove',
-				'type'    => 'checkbox',
-				'title'   => __( 'Clean-up Data on Deletion', 'easy-accordion-free' ),
-				'help'    => __( 'Check this box if you would like Easy Accordion to completely remove all of its data when the plugin is deleted.', 'easy-accordion-free' ),
-				'default' => false,
+				'id'         => 'eap_data_remove',
+				'type'       => 'checkbox',
+				'title'      => __( 'Clean-up Data on Deletion', 'easy-accordion-free' ),
+				'title_help' => __( 'Check this box if you would like Easy Accordion to completely remove all of its data when the plugin is deleted.', 'easy-accordion-free' ),
+				'default'    => false,
 			),
 			array(
 				'type'    => 'subheading',

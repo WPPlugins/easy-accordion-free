@@ -18,13 +18,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 //
 $eap_accordion_content_source_settings = 'sp_eap_upload_options';
 
+/**
+ * Preview metabox.
+ *
+ * @param string $prefix The metabox main Key.
+ * @return void
+ */
+SP_EAP::createMetabox(
+	'sp_eap_live_preview',
+	array(
+		'title'        => __( 'Live Preview', 'easy-accordion-free' ),
+		'post_type'    => 'sp_easy_accordion',
+		'show_restore' => false,
+		'context'      => 'normal',
+	)
+);
+SP_EAP::createSection(
+	'sp_eap_live_preview',
+	array(
+		'fields' => array(
+			array(
+				'type' => 'preview',
+			),
+		),
+	)
+);
+
 //
 // Create a metabox.
 //
 SP_EAP::createMetabox(
 	$eap_accordion_content_source_settings,
 	array(
-		'title'     => __( 'Easy Accordion Pro', 'easy-accordion-free' ),
+		'title'     => __( 'Easy Accordion', 'easy-accordion-free' ),
 		'post_type' => 'sp_easy_accordion',
 		'context'   => 'normal',
 	)
@@ -192,7 +218,7 @@ SP_EAP::createSection(
 					'ea-first-open' => __( 'First Open', 'easy-accordion-free' ),
 					'ea-multi-open' => __( 'All Open', 'easy-accordion-free' ),
 					'ea-all-close'  => __( 'All Folded', 'easy-accordion-free' ),
-					'custom'        => __( 'Custom Open (Pro)', 'easy-accordion-pro' ),
+					'custom'        => __( 'Custom Open (Pro)', 'easy-accordion-free' ),
 				),
 				'default'  => 'ea-first-open',
 			),
@@ -201,8 +227,8 @@ SP_EAP::createSection(
 				'type'       => 'switcher',
 				'title'      => __( 'Multiple Opening Together', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Enable/Disable multiple opening accordions together.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Enabled', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Disabled', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
 				'text_width' => 94,
 				'default'    => false,
 			),
@@ -248,8 +274,8 @@ SP_EAP::createSection(
 				'type'       => 'switcher',
 				'title'      => __( 'Preloader', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Accordion will be hidden until page load completed.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Enabled', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Disabled', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
 				'text_width' => 94,
 				'default'    => false,
 			),
@@ -271,8 +297,8 @@ SP_EAP::createSection(
 				'type'       => 'switcher',
 				'title'      => __( 'Accordion Section Title', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Show/hide the accordion section title.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Show', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Show', 'easy-accordion-free' ),
+				'text_off'   => __( 'Hide', 'easy-accordion-free' ),
 				'text_width' => 80,
 				'default'    => false,
 			),
@@ -301,10 +327,10 @@ SP_EAP::createSection(
 				'id'         => 'eap_faq_collapse_button',
 				'type'       => 'switcher',
 				'class'      => 'only-for-pro-switcher',
-				'title'      => __( 'Expand/Collapse All Button', 'easy-accordion-pro' ),
-				'subtitle'   => __( 'Show/hide expand/collapse all button.', 'easy-accordion-pro' ),
-				'text_on'    => __( 'Show', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
+				'title'      => __( 'Expand/Collapse All Button', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Show/hide expand/collapse all button.', 'easy-accordion-free' ),
+				'text_on'    => __( 'Show', 'easy-accordion-free' ),
+				'text_off'   => __( 'Hide', 'easy-accordion-free' ),
 				'text_width' => 80,
 				'default'    => false,
 			),
@@ -312,10 +338,10 @@ SP_EAP::createSection(
 				'id'         => 'eap_faq_search',
 				'type'       => 'switcher',
 				'class'      => 'only-for-pro-switcher',
-				'title'      => __( 'Accordion FAQ Search', 'easy-accordion-pro' ),
-				'subtitle'   => __( 'Show/hide accordion FAQ search field.', 'easy-accordion-pro' ),
-				'text_on'    => __( 'Show', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
+				'title'      => __( 'Accordion FAQ Search', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Show/hide accordion FAQ search field.', 'easy-accordion-free' ),
+				'text_on'    => __( 'Show', 'easy-accordion-free' ),
+				'text_off'   => __( 'Hide', 'easy-accordion-free' ),
 				'text_width' => 80,
 				'default'    => false,
 			),
@@ -328,8 +354,8 @@ SP_EAP::createSection(
 				'type'       => 'switcher',
 				'title'      => __( 'Expand & Collapse Icon', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Show/hide expand and collapse icon.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Show', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Show', 'easy-accordion-free' ),
+				'text_off'   => __( 'Hide', 'easy-accordion-free' ),
 				'text_width' => 80,
 				'default'    => true,
 			),
@@ -485,8 +511,8 @@ SP_EAP::createSection(
 				'class'      => 'only-for-pro-switcher',
 				'title'      => __( 'Title Icon', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Show/hide title icon. e.g. FontAwesome icon before the accordion title.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Show', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Hide', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Show', 'easy-accordion-free' ),
+				'text_off'   => __( 'Hide', 'easy-accordion-free' ),
 				'text_width' => 80,
 				'default'    => false,
 			),
@@ -535,8 +561,8 @@ SP_EAP::createSection(
 				'type'       => 'switcher',
 				'title'      => __( 'Line Break', 'easy-accordion-free' ),
 				'subtitle'   => __( 'wpautop/line break with paragraph in description.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Enabled', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Disabled', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
 				'text_width' => 94,
 				'default'    => true,
 			),
@@ -576,8 +602,8 @@ SP_EAP::createSection(
 				'class'      => 'only-for-pro-switcher',
 				'title'      => __( 'Animation', 'easy-accordion-free' ),
 				'subtitle'   => __( 'Enable/Disable accordion animation.', 'easy-accordion-free' ),
-				'text_on'    => __( 'Enabled', 'easy-accordion-pro' ),
-				'text_off'   => __( 'Disabled', 'easy-accordion-pro' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
 				'text_width' => 94,
 				'default'    => false,
 			),
@@ -599,7 +625,7 @@ SP_EAP::createSection(
 				'unit'     => 'ms',
 				'min'      => 0,
 				'max'      => 99999,
-				'default'  => 500,
+				'default'  => 300,
 			),
 		),
 	)

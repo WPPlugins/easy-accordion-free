@@ -877,6 +877,7 @@
 .eapro-field .eapro-title h4 {
   margin: 0;
   color: #23282d;
+  display: inline-block;
 }
 
 .eapro-field .eapro-fieldset {
@@ -2510,6 +2511,12 @@
   display: block;
   /* bottom: auto; */
   float: left;
+}
+
+.eapro-field.eapro-field-checkbox .eapro-help.eapro-title-help {
+  position: relative;
+  display: inline-block;
+  margin-left: 0;
 }
 
 .eapro-help .eapro-help-text {

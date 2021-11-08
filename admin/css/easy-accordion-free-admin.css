@@ -117,3 +117,36 @@ div.sp-eap-help .feature-section i.sp-eap-font-icon{
 #sp-eafree-review-notice .sp-eafree-notice-text .sp-eafree-review-actions a.button {
     color:#fff;
 }
+
+/* Live preview */
+#sp__eap-show-preview {
+    position: fixed;
+    right: 144px;
+    bottom: 30px;
+    z-index: 1001;
+    width: 155px;
+    text-align: center;
+    padding: 10px 0px;
+    background: #54b154;
+    color: #fff;
+    border-radius: 3px;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    margin: 0;
+    box-sizing: border-box;
+    border-color: #44a944;
+    overflow: hidden;
+  }
+
+  .sp-easy-accordion .ea-body p{
+      font-size: 16px;
+      line-height: 24px;
+  }
+
+  #sp_eap_live_preview .handle-order-higher,
+  #sp_eap_live_preview .handle-order-lower {
+      display: none;
+  }

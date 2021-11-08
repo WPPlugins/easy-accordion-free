@@ -45,8 +45,8 @@ if ( ! class_exists( 'SP_EAP_Field_icon' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'button_title' => esc_html__( 'Add Icon', 'easy-accordion-pro' ),
-					'remove_title' => esc_html__( 'Remove Icon', 'easy-accordion-pro' ),
+					'button_title' => esc_html__( 'Add Icon', 'easy-accordion-free' ),
+					'remove_title' => esc_html__( 'Remove Icon', 'easy-accordion-free' ),
 				)
 			);
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -348,6 +348,8 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			echo '</div>';
 
+			echo '<a class="btn btn-success" id="sp__eap-show-preview" data-id="' . $post->ID . '"href=""> <i class="fa fa-eye" aria-hidden="true"></i> Show Preview</a>';
+
 			echo '<div class="clear"></div>';
 
 			if ( ! empty( $this->args['show_restore'] ) ) {
