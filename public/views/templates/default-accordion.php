@@ -65,7 +65,19 @@ foreach ( $content_sources as $key => $content_source ) {
 		'title'           => array(),
 		'alt'             => array(),
 	);
-	$allowed_tags['style']  = array();
+	$allowed_tags['video']  = array(
+		'width'    => true,
+		'height'   => true,
+		'controls' => true,
+		'style'    => true,
+		'poster'   => true,
+	);
+	$allowed_tags['source'] = array(
+		'src'  => true,
+		'type' => true,
+	);
+
+	$allowed_tags['style'] = array();
 
 	if ( ! empty( $content_description ) ) {
 		$content_description_markup = sprintf(
