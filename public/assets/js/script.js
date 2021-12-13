@@ -29,6 +29,9 @@
             if (ea_active === 'ea-hover') {
                 $("#" + accordion_id + " > .ea-card").mouseover(function () {
                     $(this).children(".sp-collapse").spcollapse("show");
+                    if( $('.sp-collapse.show').length > 1 ) {
+                        $(this).children(".sp-collapse").spcollapse("hide");
+                    }
                 });
                 $("#" + accordion_id + " > .ea-card > .sp-collapse").on("hide.bs.spcollapse", function (e) {
                     $(this).parent(".ea-card").removeClass("ea-expand");

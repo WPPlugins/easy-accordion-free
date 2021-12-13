@@ -26,7 +26,9 @@ if ( $eap_preloader ) {
 $ea_key = 1;
 foreach ( $content_sources as $key => $content_source ) {
 	$content_title = $content_source['accordion_content_title'];
-	$content_embed = $content_source['accordion_content_description'];
+	$content_embed = apply_filters( 'the_content', $content_source['accordion_content_description'] );
+	$content_embed = str_replace( ']]>', ']]&gt;', $content_embed );
+
 	global $wp_embed;
 	$content_embed = $wp_embed->autoembed( $content_embed );
 	if ( $eap_autop ) {
@@ -55,30 +57,6 @@ foreach ( $content_sources as $key => $content_source ) {
 	$data_sptarget       = 'data-sptarget=#collapse' . $post_id . $key . '';
 	$eap_icon_markup     = $eap_exp_icon_markup;
 
-	$allowed_tags           = wp_kses_allowed_html( 'post' );
-	$allowed_tags['iframe'] = array(
-		'src'             => array(),
-		'height'          => array(),
-		'width'           => array(),
-		'frameborder'     => array(),
-		'allowfullscreen' => array(),
-		'title'           => array(),
-		'alt'             => array(),
-	);
-	$allowed_tags['video']  = array(
-		'width'    => true,
-		'height'   => true,
-		'controls' => true,
-		'style'    => true,
-		'poster'   => true,
-	);
-	$allowed_tags['source'] = array(
-		'src'  => true,
-		'type' => true,
-	);
-
-	$allowed_tags['style'] = array();
-
 	if ( ! empty( $content_description ) ) {
 		$content_description_markup = sprintf(
 			'<div class="ea-body">%1$s</div>',
@@ -98,7 +76,7 @@ foreach ( $content_sources as $key => $content_source ) {
 			esc_attr( $aria_expanded )
 		);
 	echo '<div class="sp-collapse spcollapse ' . esc_attr( $a_open_first ) . '" id="collapse' . esc_attr( $post_id . $key ) . '" ' . esc_attr( $data_parent_id ) . '>';
-	echo wp_kses( $content_description_markup, apply_filters( 'sp_ea_description_allow_tags', $allowed_tags ) );
+	echo $content_description_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo '</div>';
 	echo '</div>';
 	$ea_key++;
