@@ -30,7 +30,7 @@ SP_EAP::createOptions(
 		'ajax_save'        => true,
 		'show_bar_menu'    => false,
 		'save_defaults'    => true,
-		'show_reset_all'   => true,
+		'show_reset_all'   => false,
 		'show_all_options' => false,
 		'show_search'      => false,
 		'show_footer'      => false,

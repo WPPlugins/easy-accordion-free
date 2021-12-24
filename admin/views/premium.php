@@ -182,7 +182,7 @@ class Easy_Accordion_Premium {
 				<div class="video-area text-center">
 					<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/eap-vector-2.svg' ); ?>" alt="">
 					<div class="video-button">
-						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/Q5FMbMGz76Q">
+						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/JEv8hP5NvnY">
 							<span><i class="fa fa-play"></i></span>
 						</a>
 					</div>

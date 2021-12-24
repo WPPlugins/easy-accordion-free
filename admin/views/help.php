@@ -83,7 +83,7 @@ class Easy_Accordion_Free_Help {
 						</div>
 					</div>
 					<div class="video-area">
-						<iframe width="560" height="315" src="https://www.youtube.com/embed/rZrx-4cisAY" frameborder="0" allowfullscreen=""></iframe>
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLoUb-7uG-5jPBSfjZalo6KKrc4jniAuix" frameborder="0" allowfullscreen=""></iframe>
 					</div>
 					<div class="content-area">
 						<div class="container">

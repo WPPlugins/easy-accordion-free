@@ -4,7 +4,7 @@ Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
 Tested up to: 5.8.2
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ The best responsive and drag & drop Accordion FAQ builder plugin. User-friendly,
 
 We believe that you shouldn’t be a programmer or hire a developer to create a professional looking accordion for your WordPress site. That’s why we built the **Easy Accordion** plugin that’s both EASY and POWERFUL.
 
-[youtube https://www.youtube.com/watch?v=rZrx-4cisAY]
+[youtube https://www.youtube.com/watch?v=jQwLyM0Zb3M&list=PLoUb-7uG-5jPBSfjZalo6KKrc4jniAuix]
 
 
 [__Live Demo__](https://demo.shapedplugin.com/easy-accordion/) | [__Docs__](https://docs.shapedplugin.com/docs/easy-accordion-pro/introduction/) | [__Support__](https://shapedplugin.com/support/?user=lite) | [__Premium features &raquo;__](https://demo.shapedplugin.com/easy-accordion/#feature)
@@ -259,6 +259,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.1.3 - Dec 13, 2021 =
+* Improved: Settings page “Save Changes” and “Reset Tab” button.
+* Removed: “Reset All” button.
 
 = 2.1.2 - Dec 07, 2021 =
 * Improved: Security filter improved.
