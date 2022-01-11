@@ -122,10 +122,11 @@ class Easy_Accordion_Import_Export {
 
 				if ( isset( $accordion['meta'] ) && is_array( $accordion['meta'] ) ) {
 					foreach ( $accordion['meta'] as $key => $value ) {
+						$data = maybe_unserialize( str_replace( '{#ID#}', $new_accordion_id, $value ) );
 						update_post_meta(
 							$new_accordion_id,
 							$key,
-							maybe_unserialize( str_replace( '{#ID#}', $new_accordion_id, $value ) )
+							wp_slash( $data )
 						);
 					}
 				}
@@ -159,7 +160,7 @@ class Easy_Accordion_Import_Export {
 		if ( ! wp_verify_nonce( $nonce, 'eapro_options_nonce' ) ) {
 			die();
 		}
-		$data       = isset( $_POST['accordion'] ) ? wp_kses_data( wp_unslash( $_POST['accordion'] ) ) : '';
+		$data       = isset( $_POST['accordion'] ) ? wp_unslash( $_POST['accordion'] ) : '';
 		$data       = json_decode( $data );
 		$data       = json_decode( $data, true );
 		$accordions = $data['accordion'];

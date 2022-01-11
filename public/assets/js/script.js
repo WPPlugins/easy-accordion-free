@@ -52,5 +52,7 @@
                 $('#' + accordion_id).find('.ea-card').animate({ opacity: 1 }, 500);
             });
         }
+        $("#" + accordion_id + ' iframe').addClass('wp-ea-iframe').wrap("<div class='wp-easy-accordion-iframe-container'></div>");
+
     });
 })(jQuery);

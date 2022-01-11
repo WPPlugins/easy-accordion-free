@@ -44,8 +44,10 @@ class SP_EA_Front_Scripts {
 	 * Plugin Scripts and Styles
 	 */
 	public function front_scripts() {
-		$settings = get_option( 'sp_eap_settings' );
-		$prefix   = defined( 'WP_DEBUG' ) && WP_DEBUG ? '' : '.min';
+		$settings   = get_option( 'sp_eap_settings' );
+		$prefix     = defined( 'WP_DEBUG' ) && WP_DEBUG ? '' : '.min';
+		$custom_css = isset( $settings['ea_custom_css'] ) ? trim( html_entity_decode( $settings['ea_custom_css'] ) ) : '';
+
 		// CSS Files.
 		if ( false !== $settings['eap_dequeue_fa_css'] ) {
 			wp_enqueue_style( 'sp-ea-font-awesome', esc_url( SP_EA_URL . 'public/assets/css/font-awesome.min.css' ), array(), SP_EA_VERSION );
@@ -69,6 +71,9 @@ class SP_EA_Front_Scripts {
 
 		foreach ( $accordion_ids as $accordion_id ) {
 			include SP_EA_PATH . '/public/dynamic-style.php';
+		}
+		if ( ! empty( $custom_css ) ) {
+			$ea_dynamic_css .= $custom_css;
 		}
 		wp_add_inline_style( 'sp-ea-style', $ea_dynamic_css );
 	}

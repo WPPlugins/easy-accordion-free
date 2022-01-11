@@ -12,9 +12,7 @@
 if ( is_admin() ) {
 	$shortcode_data = $setting['sp_eap_shortcode_options'];
 } else {
-	$settings       = get_option( 'sp_eap_settings' );
 	$shortcode_data = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
-	$custom_css     = $settings['ea_custom_css'];
 }
 
 $eap_title_font_load   = isset( $shortcode_data['eap_title_font_load'] ) ? $shortcode_data['eap_title_font_load'] : '';
@@ -50,7 +48,7 @@ $eap_border_width                   = isset( $eap_border['all'] ) ? $eap_border[
 $eap_border_style                   = isset( $eap_border['style'] ) ? $eap_border['style'] : '';
 $eap_border_color                   = isset( $eap_border['color'] ) ? $eap_border['color'] : '';
 
-$ea_dynamic_css .= '#sp-ea-' . $accordion_id . ' .spcollapsing { height: 0; overflow: hidden; transition-property: height;transition-duration: ' . $eap_animation_time . 'ms;} .sp-easy-accordion iframe {width: 100%;}';
+$ea_dynamic_css .= '#sp-ea-' . $accordion_id . ' .spcollapsing { height: 0; overflow: hidden; transition-property: height;transition-duration: ' . $eap_animation_time . 'ms;}';
 if ( $eap_preloader ) {
 	$ea_dynamic_css .= '#sp-ea-' . $accordion_id . '{ position: relative; }#sp-ea-' . $accordion_id . ' .ea-card{ opacity: 0;}#eap-preloader-' . $accordion_id . '{ position: absolute; left: 0; top: 0; height: 100%;width: 100%; text-align: center;display: flex; align-items: center;justify-content: center;}';
 }
@@ -69,7 +67,5 @@ if ( 'vertical' === $accordion_layout ) {
 		}
 	}
 }
-if ( ! is_admin() ) {
-	$ea_dynamic_css .= $custom_css;
-}
+
 
