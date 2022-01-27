@@ -9,12 +9,6 @@
  * @subpackage easy-accordion-free/public
  */
 
-if ( is_admin() ) {
-	$shortcode_data = $setting['sp_eap_shortcode_options'];
-} else {
-	$shortcode_data = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
-}
-
 $eap_title_font_load   = isset( $shortcode_data['eap_title_font_load'] ) ? $shortcode_data['eap_title_font_load'] : '';
 $eap_desc_font_load    = isset( $shortcode_data['eap_desc_font_load'] ) ? $shortcode_data['eap_desc_font_load'] : '';
 $eap_preloader         = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;

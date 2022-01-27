@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('wp-element', 'wp-escape-html'), 'version' => 'b580da30969ef9273bafd27006b2ff34');

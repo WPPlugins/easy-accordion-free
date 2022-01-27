@@ -70,6 +70,7 @@ class SP_EA_Front_Scripts {
 		$ea_dynamic_css = '';
 
 		foreach ( $accordion_ids as $accordion_id ) {
+			$shortcode_data = get_post_meta( $accordion_id, 'sp_eap_shortcode_options', true );
 			include SP_EA_PATH . '/public/dynamic-style.php';
 		}
 		if ( ! empty( $custom_css ) ) {

@@ -94,7 +94,7 @@ if ( $eap_schema_markup ) {
 			"name": "' . esc_attr( wp_strip_all_tags( $content_title ) ) . '",
 			"acceptedAnswer": {
 			  "@type": "Answer",
-			  "text": "' . esc_html( wp_strip_all_tags( $content_description ) ) . '"
+			  "text": "' . esc_html( wp_strip_all_tags( strip_shortcodes( $content_description ) ) ) . '"
 			}
 		  }';
 		if ( $keys !== $key ) {

@@ -57,6 +57,7 @@ class Easy_Accordion_Free_Preview {
 		$post_id            = $setting['post_ID'];
 		$upload_data        = $setting['sp_eap_upload_options'];
 		$accordion_id       = $post_id;
+		$shortcode_data     = $setting['sp_eap_shortcode_options'];
 		$main_section_title = $setting['post_title'];
 
 		$ea_dynamic_css = '';
