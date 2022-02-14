@@ -19,7 +19,7 @@
  * @since      2.0.0
  * @package   easy-accordion-free
  * @subpackage easy-accordion-free/includes
- * @author     ShapedPlugin <shapedplugin@gmail.com>
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Easy_Accordion_Free_Shortcode {
 
