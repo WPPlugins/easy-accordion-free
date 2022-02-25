@@ -106,6 +106,7 @@ class Easy_Accordion_Free_Review {
 	 **/
 	public function dismiss_review_notice() {
 		$post_data = wp_unslash( $_POST );
+		$review    = get_option( 'sp_eafree_review_notice_dismiss' );
 
 		if ( ! isset( $post_data['nonce'] ) || ! wp_verify_nonce( sanitize_key( $post_data['nonce'] ), 'sp_eafree_review_notice' ) ) {
 			return;

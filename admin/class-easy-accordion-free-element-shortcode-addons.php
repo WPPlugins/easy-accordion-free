@@ -131,8 +131,8 @@ class Easy_Accordion_Free_Element_Shortcode_Addons {
 	 */
 	public function init_widgets() {
 		// Register widget.
-		require_once SP_EA_PATH . 'admin/ElementAddons/Shortcode_Widget.php';
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Shortcode_Widget() );
+		require_once SP_EA_PATH . 'admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php';
+		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Sp_Easy_Accordion_Shortcode_Widget() );
 
 	}
 

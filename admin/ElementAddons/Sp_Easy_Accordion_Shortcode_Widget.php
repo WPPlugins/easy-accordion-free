@@ -5,7 +5,7 @@
  *
  * @since 2.1.6
  */
-class Shortcode_Widget extends \Elementor\Widget_Base {
+class Sp_Easy_Accordion_Shortcode_Widget extends \Elementor\Widget_Base {
 	/**
 	 * Get widget name.
 	 *
@@ -88,7 +88,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 			array(
 				'label' => __( 'Content', 'easy-accordion-free' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-			),
+			)
 		);
 
 		$this->add_control(

@@ -44,7 +44,7 @@ if ( ! class_exists( 'Easy_Accordion_Free_Gutenberg_Block_Init' ) ) {
 			wp_enqueue_script(
 				'sp-easy-accordion-free-shortcode-block',
 				plugins_url( '/GutenbergBlock/build/index.js', dirname( __FILE__ ) ),
-				array( 'jquery', 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components', 'wp-editor' ),
+				array( 'jquery', 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components' ),
 				SP_EA_VERSION,
 				true
 			);
