@@ -93,6 +93,7 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 		</div>
 		<div class="col-6">
 			<ul>
+				<li>Multiple Ajax Pagination Options for Accordion Items.</li>
 				<li> Ajax Search through all FAQ items in the front-end.</li>
 				<li> 940+ Google Fonts. (Typography Options)</li>
 				<li>Supported any Contents. (e.g. HTML, shortcodes, images, YouTube, audio etc.)</li>
@@ -104,15 +105,14 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 				<li>Multilingual & RTL Ready.</li>
 				<li>Widget Supported.</li>
 				<li>Multi-site Supported.</li>
-				<li>Developer friendly & easy to use.</li>
-				<li>Highly Customizable.</li>
+				<li>Developer Friendly & Highly Customizable.</li>
 				<li>And much more options.</li>
 			</ul>
 		</div>
 			</div>
 		</div>
 		<div class="sp-ea-upgrade-footer text-center">
-			<h1>Join ' . esc_attr( $install + '15000' ) . '+ Happy Users in 160+ Countries</h2>
+			<h1>Join ' . esc_attr( $install + '15000' ) . '+ ShapedPlugin Happy Users in 160+ Countries</h2>
 			<div class="buy-btn">
 				<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank">Get a License Now!</a>
 			</div>

@@ -98,10 +98,10 @@ class Easy_Accordion_Free_Shortcode {
 		// Shortcode Option.
 		$accordion_layout      = isset( $shortcode_data['eap_accordion_layout'] ) ? $shortcode_data['eap_accordion_layout'] : '';
 		$accordion_theme_class = isset( $shortcode_data['eap_accordion_theme'] ) ? $shortcode_data['eap_accordion_theme'] : '';
-		global $accordion_wraper_class;
-		$accordion_wraper_class = $accordion_theme_class . ' sp-easy-accordion';
-		$accordion_item_class   = 'sp-ea-single';
-		$eap_schema_markup      = isset( $shortcode_data['eap_schema_markup'] ) ? $shortcode_data['eap_schema_markup'] : false;
+		global $accordion_wrapper_class;
+		$accordion_wrapper_class = $accordion_theme_class . ' sp-easy-accordion';
+		$accordion_item_class    = 'sp-ea-single';
+		$eap_schema_markup       = isset( $shortcode_data['eap_schema_markup'] ) ? $shortcode_data['eap_schema_markup'] : false;
 		// Accordion settings.
 		$eap_preloader                   = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;
 		$eap_active_event                = isset( $shortcode_data['eap_accordion_event'] ) ? $shortcode_data['eap_accordion_event'] : '';

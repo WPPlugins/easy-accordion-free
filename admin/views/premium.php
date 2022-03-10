@@ -328,11 +328,11 @@ class Easy_Accordion_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/page-bilder.svg' ); ?>" alt="">
+								<img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/premium/page-builder.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-eap-font-18 sp-eap-font-weight-600">Page Builders & Countless Theme Compatibility</h3>
-								<p class="sp-eap-font-15 sp-eap-mt-15 sp-eap-line-height-24">The plugin works smoothly with the popular themes and page builders plugins, e,g: Gutenberg, WPBakery, Elementor/Pro, Divi builder, BeaverBuilder, Fusion Builder, SiteOrgin, Themify Builder, etc.</p>
+								<p class="sp-eap-font-15 sp-eap-mt-15 sp-eap-line-height-24">The plugin works smoothly with the popular themes and page builders plugins, e,g: Gutenberg, WPBakery, Elementor/Pro, Divi Builder, BeaverBuilder, Fusion Builder, SiteOrigin, Themify Builder, etc.</p>
 							</div>
 						</div>
 						<div class="feature-item ml-30">

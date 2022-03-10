@@ -4359,6 +4359,11 @@
   font-weight: 500;
 }
 
+ /* To fix alignment with Elementor*/
+.sp-ea-upgrade-body > h1 {
+  display: block !important;
+}
+
 .sp-ea-upgrade-body p {
   color: #444;
   font-size: 18px;
@@ -4556,10 +4561,7 @@
   left: 400px;
 }
 
-.sp-eap-options .eapro-field-select .eapro-fieldset {
-  position: relative;
-}
-
+.sp-eap-options .eapro-field-select .eapro-fieldset,
 .eapro-field.eapro-field-custom_import.eap_import .eapro-fieldset {
   position: relative;
 }
@@ -4604,4 +4606,8 @@
 .eap_accordion_open_mode .eapro-fieldset ul li:last-child{
   opacity: .7;
   pointer-events: none;
+}
+/* Accordion Pagination label. */
+#eapro-section-sp_eap_shortcode_options_2 .eapro-field-text input{
+  width: 30%;
 }

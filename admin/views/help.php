@@ -131,6 +131,7 @@ class Easy_Accordion_Free_Help {
 								</div>
 								<div class="col-lg-6">
 									<ul class="upgrade-list">
+										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Multiple Ajax Pagination Options for Accordion Items.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Expand/Collapse All Button.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Ajax Search through all FAQ items in the front-end.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Accordion Title Background Color & Custom Padding.</li>
@@ -142,7 +143,6 @@ class Easy_Accordion_Free_Help {
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Widget Supported.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Multi-site Supported.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">Highly Customizable & developer friendly.</li>
-										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt="">And much more options.</li>
 										<li><img src="<?php echo esc_url( SP_EA_URL . 'admin/css/images/checkmark.svg' ); ?>" alt=""><span>Not Happy? 100% No Questions Asked <a href="https://shapedplugin.com/refund-policy/" target="_blank">Refund Policy!</a></span></li>
 									</ul>
 								</div>

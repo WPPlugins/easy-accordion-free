@@ -175,7 +175,7 @@ SP_EAP::createSection(
 				'type'       => 'theme_select',
 				'title'      => __( 'Choose a Theme', 'easy-accordion-free' ),
 				'class'      => 'sp_eap_accordion_theme',
-				'subtitle'   => __( 'Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b> </a>', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a href="https://shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"> <b>Upgrade To Pro!</b> </a>', 'easy-accordion-free' ),
 				'desc'       => __( 'Check out <a href="https://demo.shapedplugin.com/easy-accordion/"  target="_blank"><b>16+ Premium Pre-designed</b></a> Accordion Themes!', 'easy-accordion-free' ),
 				'options'    => array(
 					'sp-ea-one' => array(
@@ -212,8 +212,8 @@ SP_EAP::createSection(
 				'id'       => 'eap_accordion_mode',
 				'class'    => 'eap_accordion_open_mode',
 				'type'     => 'radio',
-				'title'    => __( 'Accordion Mode', 'easy-accordion-free' ),
-				'subtitle' => __( 'Expand or collapse accordion option on page load.', 'easy-accordion-free' ),
+				'title'    => __( 'Accordion Mode on Load', 'easy-accordion-free' ),
+				'subtitle' => __( 'Keep expanded or collapsed accordion item(s) on page load.', 'easy-accordion-free' ),
 				'options'  => array(
 					'ea-first-open' => __( 'First Open', 'easy-accordion-free' ),
 					'ea-multi-open' => __( 'All Open', 'easy-accordion-free' ),
@@ -226,7 +226,7 @@ SP_EAP::createSection(
 				'id'         => 'eap_mutliple_collapse',
 				'type'       => 'switcher',
 				'title'      => __( 'Multiple Opening Together', 'easy-accordion-free' ),
-				'subtitle'   => __( 'Enable/Disable multiple opening accordions together.', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Don\'t collapse while expanding another item.', 'easy-accordion-free' ),
 				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
 				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
 				'text_width' => 94,
@@ -393,11 +393,11 @@ SP_EAP::createSection(
 						'pro_only' => true,
 					),
 					'8'  => array(
-						'image'    => SP_EA_URL . 'admin/img/8-carret.png',
+						'image'    => SP_EA_URL . 'admin/img/8-caret.png',
 						'pro_only' => true,
 					),
 					'9'  => array(
-						'image'    => SP_EA_URL . 'admin/img/9-agnle-2.png',
+						'image'    => SP_EA_URL . 'admin/img/9-angle-2.png',
 						'pro_only' => true,
 					),
 					'10' => array(
@@ -409,7 +409,7 @@ SP_EAP::createSection(
 						'pro_only' => true,
 					),
 					'12' => array(
-						'image'    => SP_EA_URL . 'admin/img/12-agnle-bold-up.png',
+						'image'    => SP_EA_URL . 'admin/img/12-angle-bold-up.png',
 						'pro_only' => true,
 					),
 					'13' => array(
@@ -417,7 +417,7 @@ SP_EAP::createSection(
 						'pro_only' => true,
 					),
 					'14' => array(
-						'image'    => SP_EA_URL . 'admin/img/14-carret-up.png',
+						'image'    => SP_EA_URL . 'admin/img/14-caret-up.png',
 						'pro_only' => true,
 					),
 					'15' => array(
@@ -473,7 +473,7 @@ SP_EAP::createSection(
 				'id'         => 'eap_icon_position',
 				'type'       => 'button_set',
 				'title'      => __( 'Expand & Collapse Icon Position', 'easy-accordion-free' ),
-				'subtitle'   => __( 'Set accordion expand and collapse icon position or alingment.', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Set accordion expand and collapse icon position or alignment.', 'easy-accordion-free' ),
 				'options'    => array(
 					'left'  => array(
 						'text' => __( 'Left', 'easy-accordion-free' ),
@@ -590,7 +590,7 @@ SP_EAP::createSection(
 			array(
 				'type'    => 'notice',
 				'class'   => 'only_pro_notice',
-				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description</b>, <a href="//shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
+				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description, Animation, Ajax Pagination</b>, <a href="//shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
 			),
 			array(
 				'type'    => 'subheading',
@@ -621,11 +621,83 @@ SP_EAP::createSection(
 				'id'       => 'eap_animation_time',
 				'type'     => 'spinner',
 				'title'    => __( 'Transition Time', 'easy-accordion-free' ),
-				'subtitle' => __( 'Set accordion expand and collapse transition time. Default value is 300 milliseconds.', 'easy-accordion-free' ),
+				'subtitle' => __( 'Set accordion expand and collapse transition time. Default value is 500 milliseconds.', 'easy-accordion-free' ),
 				'unit'     => 'ms',
 				'min'      => 0,
 				'max'      => 99999,
 				'default'  => 300,
+			),
+			array(
+				'type'    => 'subheading',
+				'content' => __( 'Ajax Pagination', 'easy-accordion-free' ),
+			),
+			array(
+				'id'         => 'show_pagination',
+				'type'       => 'switcher',
+				'class'      => 'only-for-pro-switcher',
+				'title'      => __( 'Ajax Pagination', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Enabled/Disabled accordion item pagination.', 'easy-accordion-free' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
+				'default'    => true,
+				'text_width' => 94,
+			),
+			array(
+				'id'         => 'pagination_type',
+				'type'       => 'radio',
+				'title'      => __( 'Ajax Pagination Type', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Choose an accordion item pagination type.', 'easy-accordion-free' ),
+				'class'      => 'only-for-pro',
+				'options'    => array(
+					'ajax_load_more'     => __( 'Ajax Load More', 'easy-accordion-free' ),
+					'ajax_infinite_scrl' => __( 'Ajax Infinite Scroll', 'easy-accordion-free' ),
+					'ajax_number'        => __( 'Ajax Number', 'easy-accordion-free' ),
+				),
+				'default'    => 'ajax_load_more',
+				'dependency' => array( 'show_pagination', '==', 'true' ),
+			),
+			array(
+				'id'         => 'load_more_label',
+				'type'       => 'text',
+				'title'      => __( 'Load More Label', 'easy-accordion-free' ),
+				'default'    => __( 'Load More', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Change load more label text.', 'easy-accordion-free' ),
+				'class'      => 'only-for-pro',
+				'dependency' => array( 'show_pagination|pagination_type', '==|==', 'true|ajax_load_more' ),
+			),
+			array(
+				'id'         => 'pagination_show_per_page',
+				'type'       => 'spinner',
+				'title'      => __( 'Accordion Items Per Page', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Set number of accordion items to show per page/click.', 'easy-accordion-free' ),
+				'class'      => 'only-for-pro',
+				'default'    => 8,
+				'dependency' => array( 'show_pagination|pagination_type', '==|any', 'true|ajax_number,ajax_load_more,ajax_infinite_scrl' ),
+			),
+			array(
+				'id'         => 'pagination_color',
+				'class'      => 'pagination_color',
+				'type'       => 'color_group',
+				'title'      => __( 'Color', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Set Pagination color.', 'easy-accordion-free' ),
+				'class'      => 'only-for-pro',
+				'options'    => array(
+					'text_color'        => __( 'Text Color', 'easy-accordion-free' ),
+					'text_active_clr'   => __( 'Text Active Color', 'easy-accordion-free' ),
+					'border_color'      => __( 'Border Color', 'easy-accordion-free' ),
+					'border_active_clr' => __( 'Border Active Color', 'easy-accordion-free' ),
+					'background'        => __( 'Background', 'easy-accordion-free' ),
+					'active_background' => __( 'Active Background', 'easy-accordion-free' ),
+				),
+				'default'    => array(
+					'text_color'        => '#5e5e5e',
+					'text_active_clr'   => '#ffffff',
+					'border_color'      => '#bbbbbb',
+					'border_active_clr' => '#FE7C4D',
+					'background'        => '#ffffff',
+					'active_background' => '#FE7C4D',
+				),
+				'dependency' => array( 'show_pagination', '==', 'true' ),
 			),
 		),
 	)
@@ -643,7 +715,7 @@ SP_EAP::createSection(
 		'fields'          => array(
 			array(
 				'type'    => 'notice',
-				'content' => __( 'To unlock These Typography (940+ Google Fonts) options,<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite version.', 'easy-accordion-free' ),
+				'content' => __( 'To unlock These Typography (940+ Google Fonts) options,<a href="https://shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"> <b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite version.', 'easy-accordion-free' ),
 			),
 			array(
 				'id'         => 'section_title_font_load',
