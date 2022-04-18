@@ -15,6 +15,18 @@
 class Easy_Accordion_Free_Admin {
 
 	/**
+	 * Instance
+	 *
+	 * @since 2.1.10
+	 *
+	 * @access private
+	 * @static
+	 *
+	 * @var Easy_Accordion_Free_Admin The single instance of the class.
+	 */
+	private static $instance = null;
+
+	/**
 	 * Allows for accessing single instance of class. Class should only be constructed once per call.
 	 *
 	 * @since 2.0.0
@@ -22,10 +34,10 @@ class Easy_Accordion_Free_Admin {
 	 * @return self Main instance.
 	 */
 	public static function instance() {
-		if ( is_null( self::$_instance ) ) {
-			self::$_instance = new self();
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
 		}
-		return self::$_instance;
+		return self::$instance;
 	}
 
 	/**
@@ -40,7 +52,7 @@ class Easy_Accordion_Free_Admin {
 		if ( 'sp_easy_accordion' === $the_current_post_type ) {
 			wp_enqueue_style( 'font-awesome', esc_url( SP_EA_URL . 'public/assets/css/font-awesome.min.css' ), array(), SP_EA_VERSION, 'all' );
 		}
-		wp_enqueue_style( SP_PLUGIN_NAME . 'admin', esc_url( SP_EA_URL . 'admin/css/easy-accordion-free-admin.css' ), array(), SP_EA_VERSION, 'all' );
+		wp_enqueue_style( SP_PLUGIN_NAME . 'admin', esc_url( SP_EA_URL . 'admin/css/easy-accordion-free-admin.min.css' ), array(), SP_EA_VERSION, 'all' );
 	}
 
 	/**

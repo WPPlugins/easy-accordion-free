@@ -64,7 +64,7 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 							<a href="https://demo.shapedplugin.com/easy-accordion/" class="btn btn-two" target="_blank" title="">All Features & Demo</a>
 						</div>
 					</div>
-					<img src="' . esc_url( SP_EA_URL . 'admin/img/aa-img.jpg' ) . '" alt="">
+					<img src="' . esc_url( SP_EA_URL . 'admin/img/premium-themes.jpg' ) . '" alt="">
 			</div>
 	
 		<div class="sp-ea-upgrade-body">

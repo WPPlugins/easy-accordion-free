@@ -1,45 +1,38 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Accordion 2.1.7\n"
-"POT-Creation-Date: 2022-02-10 12:41+0600\n"
-"PO-Revision-Date: 2022-02-10 12:41+0600\n"
+"Project-Id-Version: Easy Accordion\n"
+"POT-Creation-Date: 2022-03-09 18:59+0600\n"
+"PO-Revision-Date: 2022-03-09 18:59+0600\n"
 "Last-Translator: \n"
-"Language-Team: ShapedPlugin <support@shapedplugin.com>\n"
-"Language: en_US\n"
+"Language-Team: ShapedPlugin - support@shapedplugin.com\n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 2.4.2\n"
 "X-Poedit-Basepath: ..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_x;esc_html__;esc_html_e;esc_html_x;esc_attr__;"
-"esc_attr_e;esc_attr_x\n"
-"X-Poedit-SearchPath-0: admin\n"
-"X-Poedit-SearchPath-1: includes\n"
-"X-Poedit-SearchPath-2: index.php\n"
-"X-Poedit-SearchPath-3: languages\n"
-"X-Poedit-SearchPath-4: plugin-main.php\n"
-"X-Poedit-SearchPath-5: public\n"
-"X-Poedit-SearchPath-6: readme.txt\n"
-"X-Poedit-SearchPath-7: uninstall.php\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __;_e;_x;_ex;_n;_nx;_n_noop;_nx_noop;esc_html__;"
+"esc_html_e;esc_html_x;esc_attr__;esc_attr_e;esc_attr_x;number_format_i18n;"
+"date_i18n\n"
+"X-Poedit-SearchPath-0: .\n"
 
-#: admin/ElementAddons/Shortcode_Widget.php:30
-#: admin/GutenbergBlock/build/index.js:206
-#: admin/GutenbergBlock/build/index.js:276
-#: admin/GutenbergBlock/build/index.js:296 admin/GutenbergBlock/src/index.js:17
+#: admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php:30
+#: admin/GutenbergBlock/build/index.js:216
+#: admin/GutenbergBlock/build/index.js:286
+#: admin/GutenbergBlock/build/index.js:306 admin/GutenbergBlock/src/index.js:17
 #: admin/GutenbergBlock/src/index.js:82 admin/GutenbergBlock/src/index.js:113
 #: admin/views/metabox-config.php:53
 #: includes/class-easy-accordion-free-post-types.php:96
 msgid "Easy Accordion"
 msgstr ""
 
-#: admin/ElementAddons/Shortcode_Widget.php:102
+#: admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php:89
 #: admin/views/metabox-config.php:79 admin/views/metabox-config.php:92
 msgid "Content"
 msgstr ""
 
-#: admin/ElementAddons/Shortcode_Widget.php:110
+#: admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php:97
 msgid "Easy Accordion Shortcode(s)"
 msgstr ""
 
@@ -48,64 +41,64 @@ msgstr ""
 msgid "-- Select a shortcode --"
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:207 admin/GutenbergBlock/src/index.js:19
+#: admin/GutenbergBlock/build/index.js:217 admin/GutenbergBlock/src/index.js:19
 msgid "Use Easy Accordion to insert an accordion shortcode in your page."
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:278 admin/GutenbergBlock/src/index.js:85
+#: admin/GutenbergBlock/build/index.js:288 admin/GutenbergBlock/src/index.js:85
 msgid "No shortcode found. "
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:280 admin/GutenbergBlock/src/index.js:87
+#: admin/GutenbergBlock/build/index.js:290 admin/GutenbergBlock/src/index.js:87
 msgid "Create a shortcode now!"
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:298
+#: admin/GutenbergBlock/build/index.js:308
 #: admin/GutenbergBlock/src/index.js:115
 msgid "Select a shortcode"
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:56
+#: admin/class-easy-accordion-free-admin.php:68
 msgid "Accordion updated."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:59
+#: admin/class-easy-accordion-free-admin.php:71
 msgid " updated."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:61
+#: admin/class-easy-accordion-free-admin.php:73
 msgid "Accordion published."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:62
+#: admin/class-easy-accordion-free-admin.php:74
 msgid "Accordion saved."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:63
+#: admin/class-easy-accordion-free-admin.php:75
 msgid "Accordion submitted."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:64
+#: admin/class-easy-accordion-free-admin.php:76
 msgid "M j, Y @ G:i"
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:65
+#: admin/class-easy-accordion-free-admin.php:77
 msgid "Accordion draft updated."
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:77
+#: admin/class-easy-accordion-free-admin.php:89
 msgid "Accordion Group Title"
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:78
+#: admin/class-easy-accordion-free-admin.php:90
 msgid "Shortcode"
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:79
+#: admin/class-easy-accordion-free-admin.php:91
 msgid "Date"
 msgstr ""
 
-#: admin/class-easy-accordion-free-admin.php:126
+#: admin/class-easy-accordion-free-admin.php:138
 msgid "Live Demo"
 msgstr ""
 
@@ -184,7 +177,7 @@ msgstr ""
 #: admin/views/metabox-config.php:178
 msgid ""
 "Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a "
-"href=\"https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1\" target="
+"href=\"https://shapedplugin.com/plugin/easy-accordion-free/?ref=1\" target="
 "\"_blank\"> <b>Upgrade To Pro!</b> </a>"
 msgstr ""
 
@@ -223,11 +216,11 @@ msgid "AutoPlay"
 msgstr ""
 
 #: admin/views/metabox-config.php:215
-msgid "Accordion Mode"
+msgid "Accordion Mode on Load"
 msgstr ""
 
 #: admin/views/metabox-config.php:216
-msgid "Expand or collapse accordion option on page load."
+msgid "Keep expanded or collapsed accordion item(s) on page load."
 msgstr ""
 
 #: admin/views/metabox-config.php:218
@@ -251,18 +244,18 @@ msgid "Multiple Opening Together"
 msgstr ""
 
 #: admin/views/metabox-config.php:229
-msgid "Enable/Disable multiple opening accordions together."
+msgid "Don't collapse while expanding another item."
 msgstr ""
 
 #: admin/views/metabox-config.php:230 admin/views/metabox-config.php:267
 #: admin/views/metabox-config.php:277 admin/views/metabox-config.php:564
-#: admin/views/metabox-config.php:605
+#: admin/views/metabox-config.php:605 admin/views/metabox-config.php:640
 msgid "Enabled"
 msgstr ""
 
 #: admin/views/metabox-config.php:231 admin/views/metabox-config.php:268
 #: admin/views/metabox-config.php:278 admin/views/metabox-config.php:565
-#: admin/views/metabox-config.php:606
+#: admin/views/metabox-config.php:606 admin/views/metabox-config.php:641
 msgid "Disabled"
 msgstr ""
 
@@ -397,7 +390,7 @@ msgid "Expand & Collapse Icon Position"
 msgstr ""
 
 #: admin/views/metabox-config.php:476
-msgid "Set accordion expand and collapse icon position or alingment."
+msgid "Set accordion expand and collapse icon position or alignment."
 msgstr ""
 
 #: admin/views/metabox-config.php:479
@@ -480,9 +473,9 @@ msgstr ""
 
 #: admin/views/metabox-config.php:593
 msgid ""
-"To unlock the more settings for <b>Accordion Item Title & Description</b>, "
-"<a href=\"//shapedplugin.com/plugin/easy-accordion-pro/?ref=1\" target="
-"\"_blank\"><b>Upgrade To Pro!</b></a>"
+"To unlock the more settings for <b>Accordion Item Title & Description, "
+"Animation, Ajax Pagination</b>, <a href=\"//shapedplugin.com/plugin/easy-"
+"accordion-free/?ref=1\" target=\"_blank\"><b>Upgrade To Pro!</b></a>"
 msgstr ""
 
 #: admin/views/metabox-config.php:597
@@ -515,71 +508,151 @@ msgstr ""
 
 #: admin/views/metabox-config.php:624
 msgid ""
-"Set accordion expand and collapse transition time. Default value is 300 "
+"Set accordion expand and collapse transition time. Default value is 500 "
 "milliseconds."
 msgstr ""
 
-#: admin/views/metabox-config.php:640
+#: admin/views/metabox-config.php:632 admin/views/metabox-config.php:638
+msgid "Ajax Pagination"
+msgstr ""
+
+#: admin/views/metabox-config.php:639
+msgid "Enabled/Disabled accordion item pagination."
+msgstr ""
+
+#: admin/views/metabox-config.php:648
+msgid "Ajax Pagination Type"
+msgstr ""
+
+#: admin/views/metabox-config.php:649
+msgid "Choose an accordion item pagination type."
+msgstr ""
+
+#: admin/views/metabox-config.php:652
+msgid "Ajax Load More"
+msgstr ""
+
+#: admin/views/metabox-config.php:653
+msgid "Ajax Infinite Scroll"
+msgstr ""
+
+#: admin/views/metabox-config.php:654
+msgid "Ajax Number"
+msgstr ""
+
+#: admin/views/metabox-config.php:662
+msgid "Load More Label"
+msgstr ""
+
+#: admin/views/metabox-config.php:663
+msgid "Load More"
+msgstr ""
+
+#: admin/views/metabox-config.php:664
+msgid "Change load more label text."
+msgstr ""
+
+#: admin/views/metabox-config.php:671
+msgid "Accordion Items Per Page"
+msgstr ""
+
+#: admin/views/metabox-config.php:672
+msgid "Set number of accordion items to show per page/click."
+msgstr ""
+
+#: admin/views/metabox-config.php:681
+msgid "Color"
+msgstr ""
+
+#: admin/views/metabox-config.php:682
+msgid "Set Pagination color."
+msgstr ""
+
+#: admin/views/metabox-config.php:685
+msgid "Text Color"
+msgstr ""
+
+#: admin/views/metabox-config.php:686
+msgid "Text Active Color"
+msgstr ""
+
+#: admin/views/metabox-config.php:687
+msgid "Border Color"
+msgstr ""
+
+#: admin/views/metabox-config.php:688
+msgid "Border Active Color"
+msgstr ""
+
+#: admin/views/metabox-config.php:689
+msgid "Background"
+msgstr ""
+
+#: admin/views/metabox-config.php:690
+msgid "Active Background"
+msgstr ""
+
+#: admin/views/metabox-config.php:712
 msgid "Typography"
 msgstr ""
 
-#: admin/views/metabox-config.php:646
+#: admin/views/metabox-config.php:718
 msgid ""
 "To unlock These Typography (940+ Google Fonts) options,<a href=\"https://"
-"shapedplugin.com/plugin/easy-accordion-pro/?ref=1\" target=\"_blank\"> "
+"shapedplugin.com/plugin/easy-accordion-free/?ref=1\" target=\"_blank\"> "
 "<b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite "
 "version."
 msgstr ""
 
-#: admin/views/metabox-config.php:651
+#: admin/views/metabox-config.php:723
 msgid "Load Accordion Section Title Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:652
+#: admin/views/metabox-config.php:724
 msgid "On/Off google font for the section title."
 msgstr ""
 
-#: admin/views/metabox-config.php:664
+#: admin/views/metabox-config.php:736
 msgid "Accordion Section Title Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:665
+#: admin/views/metabox-config.php:737
 msgid "Set Accordion section title font properties."
 msgstr ""
 
-#: admin/views/metabox-config.php:690
+#: admin/views/metabox-config.php:762
 msgid "Load Accordion Item Title Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:691
+#: admin/views/metabox-config.php:763
 msgid "On/Off google font for the accordion item title."
 msgstr ""
 
-#: admin/views/metabox-config.php:697
+#: admin/views/metabox-config.php:769
 msgid "Item Title Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:698
+#: admin/views/metabox-config.php:770
 msgid "Set accordion item title font properties."
 msgstr ""
 
-#: admin/views/metabox-config.php:719
+#: admin/views/metabox-config.php:791
 msgid "Load Accordion Item Description Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:720
+#: admin/views/metabox-config.php:792
 msgid "On/Off google font for the accordion item description."
 msgstr ""
 
-#: admin/views/metabox-config.php:726
+#: admin/views/metabox-config.php:798
 msgid "Description Font"
 msgstr ""
 
-#: admin/views/metabox-config.php:727
+#: admin/views/metabox-config.php:799
 msgid "Set accordion item description font properties."
 msgstr ""
 
-#: admin/views/metabox-config.php:749
+#: admin/views/metabox-config.php:821
 msgid "Upgrade to Pro"
 msgstr ""
 
