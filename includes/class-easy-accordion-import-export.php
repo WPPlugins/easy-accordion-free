@@ -22,7 +22,7 @@ class Easy_Accordion_Import_Export {
 	 * Export
 	 *
 	 * @param  mixed $accordion_ids Export accordion ids.
-	 * @return array
+	 * @return object
 	 */
 	public function export( $accordion_ids ) {
 		$export = array();
@@ -99,7 +99,7 @@ class Easy_Accordion_Import_Export {
 	 *
 	 * @param  array $accordions Import accordion array.
 	 * @throws \Exception Error message.
-	 * @return string
+	 * @return object
 	 */
 	public function import( $accordions ) {
 		$errors = array();

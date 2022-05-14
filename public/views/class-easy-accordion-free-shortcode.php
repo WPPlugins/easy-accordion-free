@@ -15,11 +15,6 @@
  * The Shortcode class.
  *
  * This is used to define shortcode, shortcode attributes.
- *
- * @since      2.0.0
- * @package   easy-accordion-free
- * @subpackage easy-accordion-free/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Easy_Accordion_Free_Shortcode {
 

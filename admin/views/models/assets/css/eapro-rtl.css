@@ -13,22 +13,14 @@
  *     02. 01. Field: typography
  *     02. 02. Field: checkbox, radio
  *     02. 03. Field: switcher
- *     02. 04. Field: upload
- *     02. 05. Field: group
- *     02. 06. Field: repeater
  *     02. 07. Field: help
- *     02. 10. Field: sorter
  *     02. 13. Field: notice
  *     02. 14. Field: border, spacing, dimensions
- *     02. 15. Field: background
  *     02. 16. Field: spinner
- *     02. 17. Field: slider
  *     02. 18. Field: button_set
  *     02. 19. Field: link_color
  *     02. 20. Field: color_group
  *     02. 21. Field: palette
- *     02. 22. Field: accordion
- *     02. 25. Field: sortable
  *     02. 26. Field: number
  * 05. Modal
  * 07. Responsive
@@ -229,34 +221,6 @@
 }
 
 /**
- * 02. 04. Field: upload
- */
-.eapro-field-upload .eapro--remove,
-.eapro-field-upload .eapro--button {
-  margin-left: 0;
-  margin-right: 5px;
-}
-
-/**
- * 02. 05. Field: group
- */
-.eapro-field-group .eapro-cloneable-title {
-  padding: 15px 10px 15px 65px;
-}
-.eapro-field-group .eapro-cloneable-helper {
-  right: auto;
-  left: 10px;
-}
-
-/**
- * 02. 06. Field: repeater
- */
-.eapro-field-repeater .eapro-repeater-helper {
-  border-left: 0;
-  border-right: 1px solid #eee;
-}
-
-/**
  * 02. 07. Field: help
  */
 .eapro-help {
@@ -300,37 +264,10 @@
 }
 
 /**
- * 02. 15. Field: background
- */
-.eapro-field-background .eapro--block {
-  float: right;
-}
-.eapro-field-background .eapro--select,
-.eapro-field-background .eapro--media {
-  padding-right: 0;
-}
-.eapro-field-background .eapro--title {
-  margin-right: 0;
-  margin-left: 5px;
-}
-
-/**
  * 02. 16. Field: spinner
  */
 .eapro-field-spinner .eapro--spin {
   float: right;
-  direction: ltr;
-}
-
-/**
- * 02. 17. Field: slider
- */
-.eapro-field-slider .eapro-slider-ui {
-  direction: ltr;
-  margin-right: 0;
-  margin-left: 15px;
-}
-.eapro-field-slider .eapro--input {
   direction: ltr;
 }
 
@@ -367,21 +304,6 @@
   margin-left: 10px;
 }
 
-/**
- * 02. 22. Field: accordion
- */
-.eapro-field-accordion .eapro--icon {
-  margin-right: 0;
-  margin-left: 2px;
-}
-
-/**
- * 02. 25. Field: sortable
- */
-.eapro-field-sortable .eapro--sortable-helper {
-  border-left: none;
-  border-right: 1px solid #eee;
-}
 
 /**
  * 02. 26. Field: number

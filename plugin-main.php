@@ -5,7 +5,7 @@
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.1.11
+ * Version:     2.1.12
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -51,7 +51,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.1.11';
+	public $version = '2.1.12';
 
 	/**
 	 * The name of the plugin.
@@ -119,31 +119,17 @@ class SP_EASY_ACCORDION_FREE {
 	}
 
 	/**
-	 * Define constant if not already set
-	 *
-	 * @since 2.0.0
-	 *
-	 * @param string      $name Define constant.
-	 * @param string|bool $value Define constant.
-	 */
-	public function define( $name, $value ) {
-		if ( ! defined( $name ) ) {
-			define( $name, $value );
-		}
-	}
-
-	/**
 	 * Define constants
 	 *
 	 * @since 2.0.0
 	 */
 	public function define_constants() {
-		$this->define( 'SP_EA_VERSION', $this->version );
-		$this->define( 'SP_PLUGIN_NAME', $this->plugin_name );
-		$this->define( 'SP_EA_PATH', plugin_dir_path( __FILE__ ) );
-		$this->define( 'SP_EA_URL', plugin_dir_url( __FILE__ ) );
-		$this->define( 'SP_EA_BASENAME', plugin_basename( __FILE__ ) );
-		$this->define( 'SP_EA_INCLUDES', SP_EA_PATH . '/includes' );
+		define( 'SP_EA_VERSION', $this->version );
+		define( 'SP_PLUGIN_NAME', $this->plugin_name );
+		define( 'SP_EA_PATH', plugin_dir_path( __FILE__ ) );
+		define( 'SP_EA_URL', plugin_dir_url( __FILE__ ) );
+		define( 'SP_EA_BASENAME', plugin_basename( __FILE__ ) );
+		define( 'SP_EA_INCLUDES', SP_EA_PATH . '/includes' );
 	}
 
 	/**
@@ -229,7 +215,6 @@ class SP_EASY_ACCORDION_FREE {
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-loader.php';
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-post-types.php';
 		require_once SP_EA_INCLUDES . '/class-easy-accordion-free-i18n.php';
-		require_once SP_EA_PATH . 'admin/views/eap-mce-button/button.php';
 		require_once SP_EA_PATH . '/public/views/scripts.php';
 		require_once SP_EA_PATH . '/admin/class-easy-accordion-free-admin.php';
 		require_once SP_EA_PATH . '/admin/views/help.php';

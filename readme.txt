@@ -4,7 +4,7 @@ Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
 Tested up to: 5.9.3
-Stable tag: 2.1.11
+Stable tag: 2.1.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -259,6 +259,13 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.1.12 - May 10, 2022 =
+* Improved: SVG preloading icon has been added as a pre-loader image.
+* Fix: Extra p tag added in ul tag after saving accordion shortcode.
+* Fix: Some backend assets are not loaded properly when the hosting directory is different.
+* Removed: The Tinymce button from the classic editor.
+* Removed: Unused codes from the plugin folder.
 
 = 2.1.11 - Apr 18, 2022 =
 * Fix: Media formatting issues.

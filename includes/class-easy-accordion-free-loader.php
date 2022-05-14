@@ -15,10 +15,6 @@
  * Maintain a list of all hooks that are registered throughout
  * the plugin, and register them with the WordPress API. Call the
  * run function to execute the list of actions and filters.
- *
- * @package    Easy_Accordion_Free
- * @subpackage Easy_Accordion_Free/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Easy_Accordion_Free_Loader {
 

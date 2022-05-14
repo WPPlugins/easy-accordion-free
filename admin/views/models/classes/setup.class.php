@@ -279,7 +279,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 		 * @param string $file Plugin url.
 		 */
 		public static function include_plugin_url( $file ) {
-			return esc_url( self::$url ) . '/' . ltrim( $file, '/' );
+			return esc_url( SP_EA_URL . '/admin/views/models' ) . '/' . ltrim( $file, '/' );
 		}
 
 		/**
@@ -291,7 +291,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 			// includes helpers.
 			self::include_plugin_file( 'functions/actions.php' );
-			self::include_plugin_file( 'functions/deprecated.php' );
 			self::include_plugin_file( 'functions/helpers.php' );
 			self::include_plugin_file( 'functions/sanitize.php' );
 			self::include_plugin_file( 'functions/validate.php' );

@@ -16,12 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The file that defines the carousel post type.
  *
  * A class the that defines the carousel post type and make the plugins' menu.
- *
- * @link http://shapedplugin.com
- * @since 2.0.0
- *
- * @package easy_accordion_free
- * @subpackage Easy_Accordion_pro/includes
  */
 
 /**

@@ -1,11 +1,14 @@
 <?php
-
 /**
  * Elementor shortcode block.
  *
  * @since      2.1.6
  * @package     easy-accordion-free
  * @subpackage  easy-accordion-free/admin
+ */
+
+/**
+ * Easy_Accordion_Free_Element_Shortcode_Addons
  */
 class Easy_Accordion_Free_Element_Shortcode_Addons {
 	/**
@@ -117,7 +120,7 @@ class Easy_Accordion_Free_Element_Shortcode_Addons {
 	 */
 	public function init() {
 		// Add Plugin actions.
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'init_widgets' ) );
+		add_action( 'elementor/widgets/register', array( $this, 'init_widgets' ) );
 	}
 
 	/**
@@ -132,7 +135,7 @@ class Easy_Accordion_Free_Element_Shortcode_Addons {
 	public function init_widgets() {
 		// Register widget.
 		require_once SP_EA_PATH . 'admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php';
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Sp_Easy_Accordion_Shortcode_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new Sp_Easy_Accordion_Shortcode_Widget() );
 
 	}
 

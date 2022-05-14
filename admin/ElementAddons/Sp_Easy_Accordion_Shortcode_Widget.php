@@ -1,4 +1,11 @@
 <?php
+/**
+ * Elementor addons init.
+ *
+ * @since      2.1.6
+ * @package     easy-accordion-free
+ * @subpackage  easy-accordion-free/admin
+ */
 
 /**
  * Elementor easy accordion free shortcode Widget.

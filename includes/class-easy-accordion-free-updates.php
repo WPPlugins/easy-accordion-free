@@ -18,11 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Fired during plugin updates.
  *
  * This class defines all code necessary to run during the plugin's updates.
- *
- * @since      2.0.6
- * @package    Easy_Accordion_Free
- * @subpackage Easy_Accordion_Free/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Easy_Accordion_Free_Updates {
 

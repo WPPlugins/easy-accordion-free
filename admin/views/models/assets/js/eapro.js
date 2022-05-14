@@ -482,134 +482,6 @@
     });
   };
 
-  //
-  // Field: accordion
-  //
-  $.fn.eapro_field_accordion = function () {
-    return this.each(function () {
-
-      var $titles = $(this).find('.eapro-accordion-title');
-
-      $titles.on('click', function () {
-
-        var $title = $(this),
-          $icon = $title.find('.eapro-accordion-icon'),
-          $content = $title.next();
-
-        if ($icon.hasClass('fa-angle-right')) {
-          $icon.removeClass('fa-angle-right').addClass('fa-angle-down');
-        } else {
-          $icon.removeClass('fa-angle-down').addClass('fa-angle-right');
-        }
-
-        if (!$content.data('opened')) {
-
-          $content.eapro_reload_script();
-          $content.data('opened', true);
-
-        }
-
-        $content.toggleClass('eapro-accordion-open');
-
-      });
-
-    });
-  };
-
-  //
-  // Field: backup
-  //
-  $.fn.eapro_field_backup = function () {
-    return this.each(function () {
-
-      if (window.wp.customize === undefined) { return; }
-
-      var base = this,
-        $this = $(this),
-        $body = $('body'),
-        $import = $this.find('.eapro-import'),
-        $reset = $this.find('.eapro-reset');
-
-      base.notification = function (message_text) {
-
-        if (wp.customize.notifications && wp.customize.OverlayNotification) {
-
-          // clear if there is any saved data.
-          if (!wp.customize.state('saved').get()) {
-            wp.customize.state('changesetStatus').set('trash');
-            wp.customize.each(function (setting) { setting._dirty = false; });
-            wp.customize.state('saved').set(true);
-          }
-
-          // then show a notification overlay
-          wp.customize.notifications.add(new wp.customize.OverlayNotification('eapro_field_backup_notification', {
-            type: 'info',
-            message: message_text,
-            loading: true
-          }));
-
-        }
-
-      };
-
-      $reset.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (SP_EAP.vars.is_confirm) {
-
-          base.notification(window.eapro_vars.i18n.reset_notification);
-
-          window.wp.ajax.post('eapro-reset', {
-            unique: $reset.data('unique'),
-            nonce: $reset.data('nonce')
-          })
-            .done(function (response) {
-              window.location.reload(true);
-            })
-            .fail(function (response) {
-              alert(response.error);
-              wp.customize.notifications.remove('eapro_field_backup_notification');
-            });
-
-        }
-
-      });
-
-      $import.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (SP_EAP.vars.is_confirm) {
-
-          base.notification(window.eapro_vars.i18n.import_notification);
-
-          window.wp.ajax.post('eapro-import', {
-            unique: $import.data('unique'),
-            nonce: $import.data('nonce'),
-            data: $this.find('.eapro-import-data').val()
-          }).done(function (response) {
-            window.location.reload(true);
-          }).fail(function (response) {
-            alert(response.error);
-            wp.customize.notifications.remove('eapro_field_backup_notification');
-          });
-
-        }
-
-      });
-
-    });
-  };
-
-  //
-  // Field: background
-  //
-  $.fn.eapro_field_background = function () {
-    return this.each(function () {
-      $(this).find('.eapro--background-image').eapro_reload_script();
-    });
-  };
 
   //
   // Field: code_editor
@@ -666,470 +538,218 @@
 
     });
   };
+	//
+	// Field: group
+	//
+	$.fn.eapro_field_group = function () {
+		return this.each(function () {
+
+			var $this = $(this),
+				$fieldset = $this.children('.eapro-fieldset'),
+				$group = $fieldset.length ? $fieldset : $this,
+				$wrapper = $group.children('.eapro-cloneable-wrapper'),
+				$hidden = $group.children('.eapro-cloneable-hidden'),
+				$max = $group.children('.eapro-cloneable-max'),
+				$min = $group.children('.eapro-cloneable-min'),
+				field_id = $wrapper.data('field-id'),
+				unique_id = $wrapper.data('unique-id'),
+				is_number = Boolean(Number($wrapper.data('title-number'))),
+				max = parseInt($wrapper.data('max')),
+				min = parseInt($wrapper.data('min'));
+
+			// clear accordion arrows if multi-instance
+			if ($wrapper.hasClass('ui-accordion')) {
+				$wrapper.find('.ui-accordion-header-icon').remove();
+			}
+
+			var update_title_numbers = function ($selector) {
+				$selector.find('.eapro-cloneable-title-number').each(function (index) {
+					$(this).html(($(this).closest('.eapro-cloneable-item').index() + 1) + '.');
+				});
+			};
+
+			$wrapper.accordion({
+				header: '> .eapro-cloneable-item > .eapro-cloneable-title',
+				collapsible: true,
+				active: false,
+				animate: false,
+				heightStyle: 'content',
+				icons: {
+					'header': 'eapro-cloneable-header-icon fa fa-angle-right',
+					'activeHeader': 'eapro-cloneable-header-icon fa fa-angle-down'
+				},
+				activate: function (event, ui) {
 
-  //
-  // Field: fieldset
-  //
-  $.fn.eapro_field_fieldset = function () {
-    return this.each(function () {
-      $(this).find('.eapro-fieldset-content').eapro_reload_script();
-    });
-  };
-
-  //
-  // Field: group
-  //
-  $.fn.eapro_field_group = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $fieldset = $this.children('.eapro-fieldset'),
-        $group = $fieldset.length ? $fieldset : $this,
-        $wrapper = $group.children('.eapro-cloneable-wrapper'),
-        $hidden = $group.children('.eapro-cloneable-hidden'),
-        $max = $group.children('.eapro-cloneable-max'),
-        $min = $group.children('.eapro-cloneable-min'),
-        field_id = $wrapper.data('field-id'),
-        unique_id = $wrapper.data('unique-id'),
-        is_number = Boolean(Number($wrapper.data('title-number'))),
-        max = parseInt($wrapper.data('max')),
-        min = parseInt($wrapper.data('min'));
-
-      // clear accordion arrows if multi-instance
-      if ($wrapper.hasClass('ui-accordion')) {
-        $wrapper.find('.ui-accordion-header-icon').remove();
-      }
-
-      var update_title_numbers = function ($selector) {
-        $selector.find('.eapro-cloneable-title-number').each(function (index) {
-          $(this).html(($(this).closest('.eapro-cloneable-item').index() + 1) + '.');
-        });
-      };
-
-      $wrapper.accordion({
-        header: '> .eapro-cloneable-item > .eapro-cloneable-title',
-        collapsible: true,
-        active: false,
-        animate: false,
-        heightStyle: 'content',
-        icons: {
-          'header': 'eapro-cloneable-header-icon fa fa-angle-right',
-          'activeHeader': 'eapro-cloneable-header-icon fa fa-angle-down'
-        },
-        activate: function (event, ui) {
+					var $panel = ui.newPanel;
+					var $header = ui.newHeader;
 
-          var $panel = ui.newPanel;
-          var $header = ui.newHeader;
+					if ($panel.length && !$panel.data('opened')) {
 
-          if ($panel.length && !$panel.data('opened')) {
+						var $fields = $panel.children();
+						var $first = $fields.first().find(':input').first();
+						var $title = $header.find('.eapro-cloneable-value');
 
-            var $fields = $panel.children();
-            var $first = $fields.first().find(':input').first();
-            var $title = $header.find('.eapro-cloneable-value');
+						$first.on('change keyup', function (event) {
+							$title.text($first.val());
+						});
 
-            $first.on('change keyup', function (event) {
-              $title.text($first.val());
-            });
+						$panel.eapro_reload_script();
+						$panel.data('opened', true);
+						$panel.data('retry', false);
 
-            $panel.eapro_reload_script();
-            $panel.data('opened', true);
-            $panel.data('retry', false);
+					} else if ($panel.data('retry')) {
 
-          } else if ($panel.data('retry')) {
+						$panel.eapro_reload_script_retry();
+						$panel.data('retry', false);
 
-            $panel.eapro_reload_script_retry();
-            $panel.data('retry', false);
-
-          }
+					}
 
-        }
-      });
+				}
+			});
 
-      $wrapper.sortable({
-        axis: 'y',
-        handle: '.eapro-cloneable-title,.eapro-cloneable-sort',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        start: function (event, ui) {
+			$wrapper.sortable({
+				axis: 'y',
+				handle: '.eapro-cloneable-title,.eapro-cloneable-sort',
+				helper: 'original',
+				cursor: 'move',
+				placeholder: 'widget-placeholder',
+				start: function (event, ui) {
 
-          $wrapper.accordion({ active: false });
-          $wrapper.sortable('refreshPositions');
-          ui.item.children('.eapro-cloneable-content').data('retry', true);
+					$wrapper.accordion({ active: false });
+					$wrapper.sortable('refreshPositions');
+					ui.item.children('.eapro-cloneable-content').data('retry', true);
 
-        },
-        update: function (event, ui) {
+				},
+				update: function (event, ui) {
 
-          SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
-          $wrapper.eapro_customizer_refresh();
+					SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
+					$wrapper.eapro_customizer_refresh();
 
-          if (is_number) {
-            update_title_numbers($wrapper);
-          }
+					if (is_number) {
+						update_title_numbers($wrapper);
+					}
 
-        },
-      });
+				},
+			});
 
-      $group.children('.eapro-cloneable-add').on('click', function (e) {
+			$group.children('.eapro-cloneable-add').on('click', function (e) {
 
-        e.preventDefault();
+				e.preventDefault();
 
-        var count = $wrapper.children('.eapro-cloneable-item').length;
+				var count = $wrapper.children('.eapro-cloneable-item').length;
 
-        $min.hide();
+				$min.hide();
 
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
+				if (max && (count + 1) > max) {
+					$max.show();
+					return;
+				}
 
-        var new_field_id = unique_id + field_id + '[' + count + ']';
+				var new_field_id = unique_id + field_id + '[' + count + ']';
 
-        var $cloned_item = $hidden.eapro_clone(true);
+				var $cloned_item = $hidden.eapro_clone(true);
 
-        $cloned_item.removeClass('eapro-cloneable-hidden');
+				$cloned_item.removeClass('eapro-cloneable-hidden');
 
-        $cloned_item.find(':input[name!="_pseudo"]').each(function () {
-          this.name = new_field_id + this.name.replace((this.name.startsWith('_nonce') ? '_nonce' : unique_id), '');
-        });
+				$cloned_item.find(':input[name!="_pseudo"]').each(function () {
+					this.name = new_field_id + this.name.replace((this.name.startsWith('_nonce') ? '_nonce' : unique_id), '');
+				});
 
-        $cloned_item.find('.eapro-data-wrapper').each(function () {
-          $(this).attr('data-unique-id', new_field_id);
-        });
+				$cloned_item.find('.eapro-data-wrapper').each(function () {
+					$(this).attr('data-unique-id', new_field_id);
+				});
 
-        $wrapper.append($cloned_item);
-        $wrapper.accordion('refresh');
-        $wrapper.accordion({ active: count });
-        $wrapper.eapro_customizer_refresh();
-        $wrapper.eapro_customizer_listen({ closest: true });
+				$wrapper.append($cloned_item);
+				$wrapper.accordion('refresh');
+				$wrapper.accordion({ active: count });
+				$wrapper.eapro_customizer_refresh();
+				$wrapper.eapro_customizer_listen({ closest: true });
 
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
+				if (is_number) {
+					update_title_numbers($wrapper);
+				}
 
-      });
+			});
 
-      var event_clone = function (e) {
+			var event_clone = function (e) {
 
-        e.preventDefault();
+				e.preventDefault();
 
-        var count = $wrapper.children('.eapro-cloneable-item').length;
+				var count = $wrapper.children('.eapro-cloneable-item').length;
 
-        $min.hide();
+				$min.hide();
 
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
+				if (max && (count + 1) > max) {
+					$max.show();
+					return;
+				}
 
-        var $this = $(this),
-          $parent = $this.parent().parent(),
-          $cloned_helper = $parent.children('.eapro-cloneable-helper').eapro_clone(true),
-          $cloned_title = $parent.children('.eapro-cloneable-title').eapro_clone(),
-          $cloned_content = $parent.children('.eapro-cloneable-content').eapro_clone(),
-          cloned_regex = new RegExp('(' + SP_EAP.helper.preg_quote(field_id) + ')\\[(\\d+)\\]', 'g');
+				var $this = $(this),
+					$parent = $this.parent().parent(),
+					$cloned_helper = $parent.children('.eapro-cloneable-helper').eapro_clone(true),
+					$cloned_title = $parent.children('.eapro-cloneable-title').eapro_clone(),
+					$cloned_content = $parent.children('.eapro-cloneable-content').eapro_clone(),
+					cloned_regex = new RegExp('(' + SP_EAP.helper.preg_quote(field_id) + ')\\[(\\d+)\\]', 'g');
 
-        $cloned_content.find('.eapro-data-wrapper').each(function () {
-          var $this = $(this);
-          $this.attr('data-unique-id', $this.attr('data-unique-id').replace(cloned_regex, field_id + '[' + ($parent.index() + 1) + ']'));
-        });
+				$cloned_content.find('.eapro-data-wrapper').each(function () {
+					var $this = $(this);
+					$this.attr('data-unique-id', $this.attr('data-unique-id').replace(cloned_regex, field_id + '[' + ($parent.index() + 1) + ']'));
+				});
 
-        var $cloned = $('<div class="eapro-cloneable-item" />');
+				var $cloned = $('<div class="eapro-cloneable-item" />');
 
-        $cloned.append($cloned_helper);
-        $cloned.append($cloned_title);
-        $cloned.append($cloned_content);
+				$cloned.append($cloned_helper);
+				$cloned.append($cloned_title);
+				$cloned.append($cloned_content);
 
-        $wrapper.children().eq($parent.index()).after($cloned);
+				$wrapper.children().eq($parent.index()).after($cloned);
 
-        SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
+				SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
 
-        $wrapper.accordion('refresh');
-        $wrapper.eapro_customizer_refresh();
-        $wrapper.eapro_customizer_listen({ closest: true });
+				$wrapper.accordion('refresh');
+				$wrapper.eapro_customizer_refresh();
+				$wrapper.eapro_customizer_listen({ closest: true });
 
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
+				if (is_number) {
+					update_title_numbers($wrapper);
+				}
 
-      };
+			};
 
-      $wrapper.children('.eapro-cloneable-item').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-clone', event_clone);
-      $group.children('.eapro-cloneable-hidden').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-clone', event_clone);
+			$wrapper.children('.eapro-cloneable-item').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-clone', event_clone);
+			$group.children('.eapro-cloneable-hidden').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-clone', event_clone);
 
-      var event_remove = function (e) {
+			var event_remove = function (e) {
 
-        e.preventDefault();
+				e.preventDefault();
 
-        var count = $wrapper.children('.eapro-cloneable-item').length;
+				var count = $wrapper.children('.eapro-cloneable-item').length;
 
-        $max.hide();
-        $min.hide();
+				$max.hide();
+				$min.hide();
 
-        if (min && (count - 1) < min) {
-          $min.show();
-          return;
-        }
+				if (min && (count - 1) < min) {
+					$min.show();
+					return;
+				}
 
-        $(this).closest('.eapro-cloneable-item').remove();
+				$(this).closest('.eapro-cloneable-item').remove();
 
-        SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
+				SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-cloneable-item'), field_id);
 
-        $wrapper.eapro_customizer_refresh();
+				$wrapper.eapro_customizer_refresh();
 
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
+				if (is_number) {
+					update_title_numbers($wrapper);
+				}
 
-      };
+			};
 
-      $wrapper.children('.eapro-cloneable-item').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-remove', event_remove);
-      $group.children('.eapro-cloneable-hidden').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-remove', event_remove);
+			$wrapper.children('.eapro-cloneable-item').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-remove', event_remove);
+			$group.children('.eapro-cloneable-hidden').children('.eapro-cloneable-helper').on('click', '.eapro-cloneable-remove', event_remove);
 
-    });
-  };
-
-  //
-  // Field: repeater
-  //
-  $.fn.eapro_field_repeater = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $fieldset = $this.children('.eapro-fieldset'),
-        $repeater = $fieldset.length ? $fieldset : $this,
-        $wrapper = $repeater.children('.eapro-repeater-wrapper'),
-        $hidden = $repeater.children('.eapro-repeater-hidden'),
-        $max = $repeater.children('.eapro-repeater-max'),
-        $min = $repeater.children('.eapro-repeater-min'),
-        field_id = $wrapper.data('field-id'),
-        unique_id = $wrapper.data('unique-id'),
-        max = parseInt($wrapper.data('max')),
-        min = parseInt($wrapper.data('min'));
-
-
-      $wrapper.children('.eapro-repeater-item').children('.eapro-repeater-content').eapro_reload_script();
-
-      $wrapper.sortable({
-        axis: 'y',
-        handle: '.eapro-repeater-sort',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        update: function (event, ui) {
-
-          SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-repeater-item'), field_id);
-          $wrapper.eapro_customizer_refresh();
-          ui.item.eapro_reload_script_retry();
-
-        }
-      });
-
-      $repeater.children('.eapro-repeater-add').on('click', function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.eapro-repeater-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var new_field_id = unique_id + field_id + '[' + count + ']';
-
-        var $cloned_item = $hidden.eapro_clone(true);
-
-        $cloned_item.removeClass('eapro-repeater-hidden');
-
-        $cloned_item.find(':input[name!="_pseudo"]').each(function () {
-          this.name = new_field_id + this.name.replace((this.name.startsWith('_nonce') ? '_nonce' : unique_id), '');
-        });
-
-        $cloned_item.find('.eapro-data-wrapper').each(function () {
-          $(this).attr('data-unique-id', new_field_id);
-        });
-
-        $wrapper.append($cloned_item);
-        $cloned_item.children('.eapro-repeater-content').eapro_reload_script();
-        $wrapper.eapro_customizer_refresh();
-        $wrapper.eapro_customizer_listen({ closest: true });
-
-      });
-
-      var event_clone = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.eapro-repeater-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var $this = $(this),
-          $parent = $this.parent().parent().parent(),
-          $cloned_content = $parent.children('.eapro-repeater-content').eapro_clone(),
-          $cloned_helper = $parent.children('.eapro-repeater-helper').eapro_clone(true),
-          cloned_regex = new RegExp('(' + SP_EAP.helper.preg_quote(field_id) + ')\\[(\\d+)\\]', 'g');
-
-        $cloned_content.find('.eapro-data-wrapper').each(function () {
-          var $this = $(this);
-          $this.attr('data-unique-id', $this.attr('data-unique-id').replace(cloned_regex, field_id + '[' + ($parent.index() + 1) + ']'));
-        });
-
-        var $cloned = $('<div class="eapro-repeater-item" />');
-
-        $cloned.append($cloned_content);
-        $cloned.append($cloned_helper);
-
-        $wrapper.children().eq($parent.index()).after($cloned);
-
-        $cloned.children('.eapro-repeater-content').eapro_reload_script();
-
-        SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-repeater-item'), field_id);
-
-        $wrapper.eapro_customizer_refresh();
-        $wrapper.eapro_customizer_listen({ closest: true });
-
-      };
-
-      $wrapper.children('.eapro-repeater-item').children('.eapro-repeater-helper').on('click', '.eapro-repeater-clone', event_clone);
-      $repeater.children('.eapro-repeater-hidden').children('.eapro-repeater-helper').on('click', '.eapro-repeater-clone', event_clone);
-
-      var event_remove = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.eapro-repeater-item').length;
-
-        $max.hide();
-        $min.hide();
-
-        if (min && (count - 1) < min) {
-          $min.show();
-          return;
-        }
-
-        $(this).closest('.eapro-repeater-item').remove();
-
-        SP_EAP.helper.name_nested_replace($wrapper.children('.eapro-repeater-item'), field_id);
-
-        $wrapper.eapro_customizer_refresh();
-
-      };
-
-      $wrapper.children('.eapro-repeater-item').children('.eapro-repeater-helper').on('click', '.eapro-repeater-remove', event_remove);
-      $repeater.children('.eapro-repeater-hidden').children('.eapro-repeater-helper').on('click', '.eapro-repeater-remove', event_remove);
-
-    });
-  };
-
-  //
-  // Field: slider
-  //
-  $.fn.eapro_field_slider = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $input = $this.find('input'),
-        $slider = $this.find('.eapro-slider-ui'),
-        data = $input.data(),
-        value = $input.val() || 0;
-
-      if ($slider.hasClass('ui-slider')) {
-        $slider.empty();
-      }
-
-      $slider.slider({
-        range: 'min',
-        value: value,
-        min: data.min,
-        max: data.max,
-        step: data.step,
-        slide: function (e, o) {
-          $input.val(o.value).trigger('change');
-        }
-      });
-
-      $input.on('keyup', function () {
-        $slider.slider('value', $input.val());
-      });
-
-    });
-  };
-
-  //
-  // Field: sortable
-  //
-  $.fn.eapro_field_sortable = function () {
-    return this.each(function () {
-
-      var $sortable = $(this).find('.eapro--sortable');
-
-      $sortable.sortable({
-        axis: 'y',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        update: function (event, ui) {
-          $sortable.eapro_customizer_refresh();
-        }
-      });
-
-      $sortable.find('.eapro--sortable-content').eapro_reload_script();
-
-    });
-  };
-
-  //
-  // Field: sorter
-  //
-  $.fn.eapro_field_sorter = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $enabled = $this.find('.eapro-enabled'),
-        $has_disabled = $this.find('.eapro-disabled'),
-        $disabled = ($has_disabled.length) ? $has_disabled : false;
-
-      $enabled.sortable({
-        connectWith: $disabled,
-        placeholder: 'ui-sortable-placeholder',
-        update: function (event, ui) {
-
-          var $el = ui.item.find('input');
-
-          if (ui.item.parent().hasClass('eapro-enabled')) {
-            $el.attr('name', $el.attr('name').replace('disabled', 'enabled'));
-          } else {
-            $el.attr('name', $el.attr('name').replace('enabled', 'disabled'));
-          }
-
-          $this.eapro_customizer_refresh();
-
-        }
-      });
-
-      if ($disabled) {
-
-        $disabled.sortable({
-          connectWith: $enabled,
-          placeholder: 'ui-sortable-placeholder',
-          update: function (event, ui) {
-            $this.eapro_customizer_refresh();
-          }
-        });
-
-      }
-
-    });
-  };
+		});
+	};
 
   //
   // Field: spinner
@@ -1609,71 +1229,6 @@
       base.init();
 
     });
-  };
-
-  //
-  // Field: upload
-  //
-  $.fn.eapro_field_upload = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $input = $this.find('input'),
-        $upload_button = $this.find('.eapro--button'),
-        $remove_button = $this.find('.eapro--remove'),
-        $library = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
-        wp_media_frame;
-
-      $input.on('change', function (e) {
-        if ($input.val()) {
-          $remove_button.removeClass('hidden');
-        } else {
-          $remove_button.addClass('hidden');
-        }
-      });
-
-      $upload_button.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) {
-          return;
-        }
-
-        if (wp_media_frame) {
-          wp_media_frame.open();
-          return;
-        }
-
-        wp_media_frame = window.wp.media({
-          library: {
-            type: $library
-          },
-        });
-
-        wp_media_frame.on('select', function () {
-
-          var attributes = wp_media_frame.state().get('selection').first().attributes;
-
-          if ($library.length && $library.indexOf(attributes.subtype) === -1 && $library.indexOf(attributes.type) === -1) {
-            return;
-          }
-
-          $input.val(attributes.url).trigger('change');
-
-        });
-
-        wp_media_frame.open();
-
-      });
-
-      $remove_button.on('click', function (e) {
-        e.preventDefault();
-        $input.val('').trigger('change');
-      });
-
-    });
-
   };
 
   //
@@ -2729,28 +2284,18 @@
       if (!$this.data('inited')) {
 
         // Field plugins
-        $this.children('.eapro-field-accordion').eapro_field_accordion();
-        $this.children('.eapro-field-backup').eapro_field_backup();
-        $this.children('.eapro-field-background').eapro_field_background();
         $this.children('.eapro-field-code_editor').eapro_field_code_editor();
-        $this.children('.eapro-field-fieldset').eapro_field_fieldset();
-        $this.children('.eapro-field-group').eapro_field_group();
-        $this.children('.eapro-field-repeater').eapro_field_repeater();
-        $this.children('.eapro-field-slider').eapro_field_slider();
-        $this.children('.eapro-field-sortable').eapro_field_sortable();
-        $this.children('.eapro-field-sorter').eapro_field_sorter();
+		  $this.children('.eapro-field-group').eapro_field_group();
+
         $this.children('.eapro-field-spinner').eapro_field_spinner();
         $this.children('.eapro-field-switcher').eapro_field_switcher();
         $this.children('.eapro-field-typography').eapro_field_typography();
-        $this.children('.eapro-field-upload').eapro_field_upload();
         $this.children('.eapro-field-wp_editor').eapro_field_wp_editor();
 
         // Field colors
         $this.children('.eapro-field-border').find('.eapro-color').eapro_color();
-        $this.children('.eapro-field-background').find('.eapro-color').eapro_color();
         $this.children('.eapro-field-color').find('.eapro-color').eapro_color();
         $this.children('.eapro-field-color_group').find('.eapro-color').eapro_color();
-        $this.children('.eapro-field-link_color').find('.eapro-color').eapro_color();
         $this.children('.eapro-field-typography').find('.eapro-color').eapro_color();
 
         // Field chosenjs
@@ -2762,7 +2307,6 @@
         // Field Siblings
         $this.children('.eapro-field-button_set').find('.eapro-siblings').eapro_siblings();
         $this.children('.eapro-field-image_select').find('.eapro-siblings').eapro_siblings();
-        $this.children('.eapro-field-palette').find('.eapro-siblings').eapro_siblings();
 
         // Help Tooptip
         $this.children('.eapro-field').find('.eapro-help').eapro_help();
