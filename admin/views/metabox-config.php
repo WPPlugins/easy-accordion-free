@@ -175,7 +175,7 @@ SP_EAP::createSection(
 				'type'       => 'theme_select',
 				'title'      => __( 'Choose a Theme', 'easy-accordion-free' ),
 				'class'      => 'sp_eap_accordion_theme',
-				'subtitle'   => __( 'Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a href="https://shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"> <b>Upgrade To Pro!</b> </a>', 'easy-accordion-free' ),
+				'subtitle'   => __('Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b> </a>', 'easy-accordion-free'),
 				'desc'       => __( 'Check out <a href="https://demo.shapedplugin.com/easy-accordion/"  target="_blank"><b>16+ Premium Pre-designed</b></a> Accordion Themes!', 'easy-accordion-free' ),
 				'options'    => array(
 					'sp-ea-one' => array(
@@ -715,7 +715,7 @@ SP_EAP::createSection(
 		'fields'          => array(
 			array(
 				'type'    => 'notice',
-				'content' => __( 'To unlock These Typography (940+ Google Fonts) options,<a href="https://shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"> <b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite version.', 'easy-accordion-free' ),
+				'content' => __('To unlock These Typography (940+ Google Fonts) options,<a href="https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"> <b>Upgrade To Pro!</b></a> P.S. Note: The color fields work in the lite version.', 'easy-accordion-free'),
 			),
 			array(
 				'id'         => 'section_title_font_load',

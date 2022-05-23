@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Plugin name: Easy Accordion
  * Plugin URI:  https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1
  * Description: The best Responsive and Touch-friendly drag & drop <strong>Accordion FAQ</strong> builder plugin for WordPress.
  * Author:      ShapedPlugin
  * Author URI:  https://shapedplugin.com/
- * Version:     2.1.12
+ * Version:     2.1.13
  * Text Domain: easy-accordion-free
  * Domain Path: /languages/
  *
@@ -51,7 +52,7 @@ class SP_EASY_ACCORDION_FREE {
 	 *
 	 * @var string
 	 */
-	public $version = '2.1.12';
+	public $version = '2.1.13';
 
 	/**
 	 * The name of the plugin.

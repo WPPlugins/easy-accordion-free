@@ -177,7 +177,7 @@ msgstr ""
 #: admin/views/metabox-config.php:178
 msgid ""
 "Select an accordion theme style.To unlock 16+ Premium Accordion Themes,  <a "
-"href=\"https://shapedplugin.com/plugin/easy-accordion-free/?ref=1\" target="
+"href=\"https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1\" target="
 "\"_blank\"> <b>Upgrade To Pro!</b> </a>"
 msgstr ""
 
