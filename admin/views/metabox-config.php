@@ -590,7 +590,7 @@ SP_EAP::createSection(
 			array(
 				'type'    => 'notice',
 				'class'   => 'only_pro_notice',
-				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description, Animation, Ajax Pagination</b>, <a href="//shapedplugin.com/plugin/easy-accordion-free/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
+				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description, Animation, Ajax Pagination</b>, <a href="//shapedplugin.com/plugin/easy-accordion-pro/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
 			),
 			array(
 				'type'    => 'subheading',

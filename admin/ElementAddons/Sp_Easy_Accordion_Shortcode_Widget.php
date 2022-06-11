@@ -22,7 +22,7 @@ class Sp_Easy_Accordion_Shortcode_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget name.
 	 */
 	public function get_name() {
-		return 'sp_easy_accordion_free_shortcode';
+		return 'sp_easy_accordion_pro_shortcode';
 	}
 
 	/**
@@ -99,7 +99,7 @@ class Sp_Easy_Accordion_Shortcode_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
-			'sp_easy_accordion_free_shortcode',
+			'sp_easy_accordion_pro_shortcode',
 			array(
 				'label'       => __( 'Easy Accordion Shortcode(s)', 'easy-accordion-free' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
@@ -114,7 +114,7 @@ class Sp_Easy_Accordion_Shortcode_Widget extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Render woo category slider free shortcode widget output on the frontend.
+	 * Render easy accordion free shortcode widget output on the frontend.
 	 *
 	 * @since 2.1.6
 	 * @access protected
@@ -122,7 +122,7 @@ class Sp_Easy_Accordion_Shortcode_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 
 		$settings          = $this->get_settings_for_display();
-		$sp_wcsp_shortcode = $settings['sp_easy_accordion_free_shortcode'];
+		$sp_wcsp_shortcode = $settings['sp_easy_accordion_pro_shortcode'];
 
 		if ( '' === $sp_wcsp_shortcode ) {
 			echo '<div style="text-align: center; margin-top: 0; padding: 10px" class="elementor-add-section-drag-title">Select a shortcode</div>';

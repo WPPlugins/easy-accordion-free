@@ -2423,8 +2423,15 @@
   }
   );
 
+function isValidJSONString(str) {
+	try {
+		JSON.parse(str);
+	} catch (e) {
+		return false;
+	}
+	return true;
+}
   // Accordion export.
-
   var $export_type = $('.eap_what_export').find('input:checked').val();
   $('.eap_what_export').on('change', function () {
     $export_type = $(this).find('input:checked').val();
@@ -2442,11 +2449,14 @@
       }
       $.post(ajaxurl, data, function (resp) {
         if (resp) {
-          // Convert JSON Array to string.
-          var json = JSON.stringify(resp);
-          // Convert JSON string to BLOB.
-          json = [json];
-          var blob = new Blob(json);
+			// Convert JSON Array to string.
+			if (isValidJSONString(resp)) {
+				var json = JSON.stringify(JSON.parse(resp));
+			} else {
+				var json = JSON.stringify(resp);
+			}
+		  // Convert JSON string to BLOB.
+		  var blob = new Blob([json], { type: 'application/json' });
           var link = document.createElement('a');
           var eap_time = $.now();
           link.href = window.URL.createObjectURL(blob);

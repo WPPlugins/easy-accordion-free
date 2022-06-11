@@ -43,7 +43,7 @@ if ( ! class_exists( 'SP_EAP_Field_color' ) ) {
 		public function render() {
 
 			$default_attr = ( ! empty( $this->field['default'] ) ) ? ' data-default-color="' . esc_attr( $this->field['default'] ) . '"' : '';
-
+			$this->value  = is_string( $this->value ) ? $this->value : '';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $this->field_before();
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

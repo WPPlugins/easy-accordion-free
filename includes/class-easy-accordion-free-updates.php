@@ -27,8 +27,9 @@ class Easy_Accordion_Free_Updates {
 	 * @var array
 	 */
 	private static $updates = array(
-		'2.0.6' => 'updates/update-2.0.6.php',
-		'2.0.7' => 'updates/update-2.0.7.php',
+		'2.0.6'  => 'updates/update-2.0.6.php',
+		'2.0.7'  => 'updates/update-2.0.7.php',
+		'2.1.14' => 'updates/update-2.1.14.php',
 	);
 
 	/**

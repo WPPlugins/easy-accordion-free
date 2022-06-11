@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Accordion\n"
+"Project-Id-Version: Easy Accordion v2.1.14\n"
 "POT-Creation-Date: 2022-03-09 18:59+0600\n"
 "PO-Revision-Date: 2022-03-09 18:59+0600\n"
 "Last-Translator: \n"
@@ -16,6 +16,7 @@ msgstr ""
 "esc_html_e;esc_html_x;esc_attr__;esc_attr_e;esc_attr_x;number_format_i18n;"
 "date_i18n\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Domain: easy-accordion-free"
 
 #: admin/ElementAddons/Sp_Easy_Accordion_Shortcode_Widget.php:30
 #: admin/GutenbergBlock/build/index.js:216
