@@ -170,7 +170,6 @@ if ( ! class_exists( 'Easy_Accordion_Free_Gutenberg_Block_Init' ) ) {
 			}
 
 			if ( ! $attributes['is_admin'] ) {
-				ob_start();
 				return '<div ' . $class_name . '>' . do_shortcode( '[sp_easyaccordion id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
 			}
 

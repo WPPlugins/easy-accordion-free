@@ -72,9 +72,8 @@ class Easy_Accordion_Premium {
 				'sslverify' => false,
 			);
 
-			$raw = wp_remote_retrieve_body( wp_remote_get( 'http://wptally.com/api/' . $username, $params ) );
+			$raw = wp_remote_retrieve_body( wp_remote_get( 'https://wptally.com/api/' . $username, $params ) );
 			$raw = json_decode( $raw, true );
-
 			if ( is_array( $raw ) && array_key_exists( 'error', $raw ) ) {
 				$data = array(
 					'error' => $raw['error'],
@@ -132,25 +131,27 @@ class Easy_Accordion_Premium {
 				<div class="sp-eap-count-area">
 					<div class="count-item">
 						<h3 class="sp-eap-font-24">
-					<?php
-					$plugin_data  = $this->happy_users();
-					$plugin_names = array();
-					if ( is_array( $plugin_data ) && ! array_key_exists( 'error', $plugin_data ) ) {
-						$plugin_names         = array_values( $plugin_data['plugins'] );
-						$active_installations = array_column( $plugin_names, 'installs', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/easy-accordion-free'] ) . '+';
-					}
-					?>
+						<?php
+						$plugin_data  = $this->happy_users();
+						if ( isset( $plugin_data['plugins'] ) ) {
+							$plugin_names         = array_values( $plugin_data['plugins'] );
+							$active_installations = array_column( $plugin_names, 'installs', 'url' );
+							echo esc_attr( $active_installations['http://wordpress.org/plugins/easy-accordion-free'] ) . '+';
+						} else {
+							echo '30000+';
+						}
+						?>
 						</h3>
 						<span class="sp-eap-font-weight-400">Active Installations</span>
 					</div>
 					<div class="count-item">
 						<h3 class="sp-eap-font-24">
 						<?php
-
-						if ( ! empty( $plugin_names ) ) {
+						if ( isset( $plugin_data['plugins'] ) ) {
 							$active_downloads = array_column( $plugin_names, 'downloads', 'url' );
 							echo esc_attr( $active_downloads['http://wordpress.org/plugins/easy-accordion-free'] );
+						} else {
+							echo '356559';
 						}
 						?>
 						</h3>
@@ -159,9 +160,11 @@ class Easy_Accordion_Premium {
 					<div class="count-item">
 						<h3 class="sp-eap-font-24">
 						<?php
-						if ( ! empty( $plugin_names ) ) {
+						if ( isset( $plugin_data['plugins'] ) ) {
 							$active_ratings = array_column( $plugin_names, 'rating', 'url' );
 							echo esc_attr( $active_ratings['http://wordpress.org/plugins/easy-accordion-free'] ) . '/5';
+						} else {
+							echo '4.8/5';
 						}
 						?>
 						</h3>
@@ -358,13 +361,17 @@ class Easy_Accordion_Premium {
 						<div class="buy-content text-center">
 							<h2 class="sp-eap-font-28">
 							Join 
-						<?php
-						$install = 0;
-						foreach ( $plugin_names as &$plugin_name ) {
-							$install += $plugin_name['installs'];
-						}
-						echo esc_attr( $install + '15000' ) . '+';
-						?>
+							<?php
+							$install = 0;
+							if ( isset( $plugin_data['plugins'] ) ) {
+								foreach ( $plugin_names as &$plugin_name ) {
+									$install += $plugin_name['installs'];
+								}
+								echo esc_attr( $install + '15000' ) . '+';
+							} else {
+								echo '242000+';
+							}
+							?>
 							Happy Users in 160+ Countries
 							</h2>
 							<p class="sp-eap-font-16 sp-eap-mt-25 sp-eap-line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>

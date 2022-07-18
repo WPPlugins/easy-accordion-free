@@ -46,10 +46,14 @@ if ( ! class_exists( 'SP_EAP_Field_upgrade' ) ) {
 			$post_id      = get_the_ID();
 			$premium_page = new Easy_Accordion_Premium( SP_PLUGIN_NAME, SP_EA_VERSION );
 			$plugin_data  = $premium_page->happy_users();
-			$plugin_names = array_values( $plugin_data['plugins'] );
+			$plugin_names = isset( $plugin_data['plugins'] ) ? array_values( $plugin_data['plugins'] ) : array();
 			$install      = 0;
-			foreach ( $plugin_names as &$plugin_name ) {
-				$install += $plugin_name['installs'];
+			if ( $plugin_names ) {
+				foreach ( $plugin_names as &$plugin_name ) {
+					$install += $plugin_name['installs'];
+				}
+			} else {
+				$install = 227000;
 			}
 
 			echo ( ! empty( $post_id ) ) ? '<div class="sp-ea-upgrade-area">

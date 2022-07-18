@@ -141,8 +141,8 @@ class Easy_Accordion_Free_Shortcode {
 		wp_enqueue_script( 'sp-ea-accordion-config' );
 		ob_start();
 		include SP_EA_PATH . '/public/views/templates/default-accordion.php';
-		$html = ob_get_contents();
-		return apply_filters( 'sp_easy_accordion', $html, $post_id );
+		$html = ob_get_clean();
+		echo apply_filters( 'sp_easy_accordion', $html, $post_id ); // phpcs:ignore
 	}
 
 	/**
@@ -163,6 +163,7 @@ class Easy_Accordion_Free_Shortcode {
 		$upload_data        = get_post_meta( $post_id, 'sp_eap_upload_options', true );
 		$shortcode_data     = get_post_meta( $post_id, 'sp_eap_shortcode_options', true );
 		$main_section_title = get_the_title( $post_id );
+		ob_start();
 		self::sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title );
 		return ob_get_clean();
 	}
