@@ -3,8 +3,8 @@ Contributors: shapedplugin, khalilu, rubel_miah, shamimmiashuhagh
 Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
-Tested up to: 6.0
-Stable tag: 2.1.15
+Tested up to: 6.0.1
+Stable tag: 2.1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,14 +20,14 @@ We believe that you shouldn’t be a programmer or hire a developer to create a 
 [youtube https://www.youtube.com/watch?v=jQwLyM0Zb3M&list=PLoUb-7uG-5jPBSfjZalo6KKrc4jniAuix]
 
 
-[__Live Demo__](https://demo.shapedplugin.com/easy-accordion/) | [__Docs__](https://docs.shapedplugin.com/docs/easy-accordion-pro/introduction/) | [__Support__](https://shapedplugin.com/support/?user=lite) | [__Premium features &raquo;__](https://demo.shapedplugin.com/easy-accordion/#feature)
+[__Live Demo__](https://shapedplugin.com/easy-accordion/easy-accordion-free-demo/) | [__Docs__](https://docs.shapedplugin.com/docs/easy-accordion/introduction/) | [__Support__](https://shapedplugin.com/support/?user=lite) | [__Upgrade to Pro!__](https://shapedplugin.com/easy-accordion/?ref=1)
 
 
 = Easy Accordion 2.0 =
 
 **Easy Accordion 2.0** has completely been rebuilt and this provides you now many improvements and new amazing features. In this version, you get a totally usable accordion plugin with One Theme (Default Theme) which is the product of many hours development. 
 
-If you want [__16+ Extra Beautiful Premium Themes__](https://demo.shapedplugin.com/easy-accordion/) with their own customizable settings and lot of stunning features with excellent support, please purchase the [__PRO version__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1). 
+If you want [__16+ Extra Beautiful Premium Themes__](https://shapedplugin.com/easy-accordion/all-accordion-themes/) with their own customizable settings and lot of stunning features with excellent support, please purchase the [__PRO version__](https://shapedplugin.com/easy-accordion/?ref=1). 
 
 
 = Key Features = 
@@ -75,7 +75,7 @@ If you want [__16+ Extra Beautiful Premium Themes__](https://demo.shapedplugin.c
 
 = Easy Accordion Pro =
 
-[__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1) is a highly flexible and customizable accordion plugin designed for everyone including designers & developers. The premium plugin vastly improves your styling & user experience and lets you create beautiful and touch-friendly accordion quickly in the easiest way.
+[__Easy Accordion Pro__](https://shapedplugin.com/easy-accordion/?ref=1) is a highly flexible and customizable accordion plugin designed for everyone including designers & developers. The premium plugin vastly improves your styling & user experience and lets you create beautiful and touch-friendly accordion quickly in the easiest way.
 
 It comes with intuitive admin panel, horizontal and vertical layout and color picker for unlimited color & styling option with **16+ Modern Pre-designed Accordion Themes.** You can put the content of any type inside accordion expandable section including Shortcodes, Images, YouTube, Audio or any custom HTML code.
 
@@ -112,11 +112,16 @@ The Easy Accordion Pro plugin brings the best of both worlds, offering a modern,
 * And much more options.  
 
 
-= Premium Support = 
+= Documentation =
 
-The premium version of the plugin entitles you to get fast, friendly, and priority support with replies posted within 24 hours (without holidays). Please submit a support ticket here. This will create a [__support ticket__](https://shapedplugin.com/support/?user=lite) in our support portal.
+If you have any question about working with Easy Accordion, you can take a look at online [__documentation__](https://docs.shapedplugin.com/docs/easy-accordion/introduction/).
 
-For documentation and tutorials go to our [__Documentation.__](https://docs.shapedplugin.com/docs/easy-accordion-pro/introduction/)
+
+= For Fast Support, and Bug Reporting =
+
+We are very responsive about support requests – so if you face a problem or find any bugs, post it in the [support](https://shapedplugin.com/create-support-ticket/), and we will respond within 15 hours (except holidays).
+
+>Ask us at either via our [Support](https://shapedplugin.com/create-support-ticket/) or [WordPress.org](https://wordpress.org/support/plugin/easy-accordion-free/)
 
 
 = Author =
@@ -203,11 +208,11 @@ For including on the template, copy and paste the PHP code into your template fi
 
 
 = Q. I’d like access to more features. How can I get them? =
-**A.** You can get access to more features when you purchase a license of the plugin. Purchasing a license of [__Easy Accordion Pro__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1) gets you to access the full version of Easy Accordion, including 16+ Premium Themes, Automatic Lifetime Updates, and Dedicated Support.
+**A.** You can get access to more features when you purchase a license of the plugin. Purchasing a license of [__Easy Accordion Pro__](https://shapedplugin.com/easy-accordion/?ref=1) gets you to access the full version of Easy Accordion, including 16+ Premium Themes, Automatic Lifetime Updates, and Dedicated Support.
 
 
 = Q. What if I update to Premium version? =
-**A.** Your existing accordion content will work with [__Premium Version__](https://shapedplugin.com/plugin/easy-accordion-pro/?ref=1). So you won’t lose your developed contents.
+**A.** Your existing accordion content will work with [__Premium Version__](https://shapedplugin.com/easy-accordion/?ref=1). So you won’t lose your developed contents.
 
 
 = Q. Is Easy Accordion is totally responsive? =
@@ -232,13 +237,13 @@ Test the plugin with a WordPress default theme, to be sure that the error is not
 
 Deactivate all plugins you are using and check if the problem is still occurring.
 
-If none of the previously listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and plugin versions you are using and any other information that might help us solve your problem as quickly as possible. Please create a support thread here: [__support.__](https://shapedplugin.com/support/?user=lite)
+If none of the previously listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and plugin versions you are using and any other information that might help us solve your problem as quickly as possible. Please create a support thread here: [__support.__](https://shapedplugin.com/create-support-ticket/)
 
 Note: Support will be delayed If you post on Sunday (Sunday is our official holiday).
 
 
 = Q. Where can I report bugs? =
-**A.** If you find a bug, please report it in our active [__support.__](https://shapedplugin.com/support/?user=lite) You will be replied once the issue is resolved.
+**A.** If you find a bug, please report it in our active [__support.__](https://shapedplugin.com/create-support-ticket/) You will be replied once the issue is resolved.
 
 
 = Q. Do you want to encourage the developer team for future improvement? =
@@ -259,6 +264,9 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.1.16 - Jul 18, 2022 =
+* Fix: The overlap issue of the left-aligned image with small text.
 
 = 2.1.15 - Jun 11, 2022 =
 * Fix: The accordion section goes above the header section rarely.

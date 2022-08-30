@@ -75,7 +75,8 @@
 }
 
 .sp-ea-one.sp-easy-accordion .sp-ea-single .ea-body {
-    padding: 15px
+    padding: 15px;
+    overflow: hidden;
 }
 
 .sp-ea-one.sp-easy-accordion .sp-ea-single .ea-header a {
