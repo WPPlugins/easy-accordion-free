@@ -1,10 +1,10 @@
-﻿=== Easy Accordion - Best Accordion FAQ Plugin for WordPress ===
+=== Easy Accordion - Best Accordion FAQ Plugin for WordPress ===
 Contributors: shapedplugin, khalilu, rubel_miah, shamimmiashuhagh
 Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
-Tested up to: 6.0.2
-Stable tag: 2.1.18
+Tested up to: 6.1.1
+Stable tag: 2.1.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -262,6 +262,9 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.1.19 - Oct 14, 2022 =
+* Fix: PHP 5.6 compatibility issue.
 
 = 2.1.18 - Sept 30, 2022 =
 * New: The option to add 'rel=nofollow' in the accordion title to avoid search engine crawling.

@@ -73,7 +73,7 @@ foreach ( $content_sources as $key => $content_source ) {
 			wp_kses_post( $eap_icon_markup ),
 			wp_kses_post( $content_title ),
 			esc_attr( $aria_expanded ),
-			esc_attr( $nofollow_link_text ),
+			esc_attr( $nofollow_link_text )
 		);
 	echo '<div class="sp-collapse spcollapse ' . esc_attr( $a_open_first ) . '" id="collapse' . esc_attr( $post_id . $key ) . '" ' . esc_attr( $data_parent_id ) . '>';
 	echo $content_description_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
