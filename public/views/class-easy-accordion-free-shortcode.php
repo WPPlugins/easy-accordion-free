@@ -72,6 +72,8 @@ class Easy_Accordion_Free_Shortcode {
 	 */
 	public function __construct() {
 		add_shortcode( 'sp_easyaccordion', array( $this, 'sp_easy_accordion_shortcode' ) );
+		add_action( 'save_post', array( $this, 'delete_page_accordion_option_on_save' ) );
+
 	}
 
 
@@ -98,13 +100,15 @@ class Easy_Accordion_Free_Shortcode {
 		$accordion_item_class    = 'sp-ea-single';
 		$eap_schema_markup       = isset( $shortcode_data['eap_schema_markup'] ) ? $shortcode_data['eap_schema_markup'] : false;
 		// Accordion settings.
-		$eap_preloader           = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;
-		$eap_active_event        = isset( $shortcode_data['eap_accordion_event'] ) ? $shortcode_data['eap_accordion_event'] : '';
-		$eap_accordion_mode      = isset( $shortcode_data['eap_accordion_mode'] ) ? $shortcode_data['eap_accordion_mode'] : '';
-		$eap_mutliple_collapse   = isset( $shortcode_data['eap_mutliple_collapse'] ) ? $shortcode_data['eap_mutliple_collapse'] : '';
-		$eap_accordion_fillspace = isset( $shortcode_data['eap_accordion_fillspace'] ) ? $shortcode_data['eap_accordion_fillspace'] : '';
-		$eap_nofollow_link       = isset( $shortcode_data['eap_nofollow_link'] ) ? $shortcode_data['eap_nofollow_link'] : false;
-		$nofollow_link_text      = $eap_nofollow_link ? 'rel=nofollow' : '';
+		$eap_preloader             = isset( $shortcode_data['eap_preloader'] ) ? $shortcode_data['eap_preloader'] : false;
+		$eap_active_event          = isset( $shortcode_data['eap_accordion_event'] ) ? $shortcode_data['eap_accordion_event'] : '';
+		$eap_accordion_mode        = isset( $shortcode_data['eap_accordion_mode'] ) ? $shortcode_data['eap_accordion_mode'] : '';
+		$eap_mutliple_collapse     = isset( $shortcode_data['eap_mutliple_collapse'] ) ? $shortcode_data['eap_mutliple_collapse'] : '';
+		$eap_accordion_fillspace   = isset( $shortcode_data['eap_accordion_fillspace'] ) ? $shortcode_data['eap_accordion_fillspace'] : '';
+		$eap_nofollow_link         = isset( $shortcode_data['eap_nofollow_link'] ) ? $shortcode_data['eap_nofollow_link'] : false;
+		$nofollow_link_text        = $eap_nofollow_link ? 'rel=nofollow' : '';
+		$eap_scroll_to_active_item = isset( $shortcode_data['eap_scroll_to_active_item'] ) ? $shortcode_data['eap_scroll_to_active_item'] : false;
+		$eap_offset_to_scroll      = apply_filters( 'eap_offset_to_scroll', 0 );
 
 		$eap_accordion_fillspace_height  = isset( $shortcode_data['eap_accordion_fillspace_height']['all'] ) ? $shortcode_data['eap_accordion_fillspace_height']['all'] : $shortcode_data['eap_accordion_fillspace_height'];
 		$acc_section_title               = isset( $shortcode_data['section_title'] ) ? $shortcode_data['section_title'] : '';
@@ -165,10 +169,42 @@ class Easy_Accordion_Free_Shortcode {
 		// Content Accordion.
 		$upload_data        = get_post_meta( $post_id, 'sp_eap_upload_options', true );
 		$shortcode_data     = get_post_meta( $post_id, 'sp_eap_shortcode_options', true );
+		$settings           = get_option( 'sp_eap_settings' );
 		$main_section_title = get_the_title( $post_id );
 		ob_start();
+		// Stylesheet loading problem solving here. Shortcode id to push page id option for getting how many shortcode in the page.
+		$get_page_data      = SP_EA_Front_Scripts::get_page_data();
+		$found_generator_id = $get_page_data['generator_id'];
+		if ( ! is_array( $found_generator_id ) || ! $found_generator_id || ! in_array( $post_id, $found_generator_id ) ) {
+			// CSS Files.
+			wp_enqueue_style( 'sp-ea-font-awesome' );
+			wp_enqueue_style( 'sp-ea-style' );
+			$ea_dynamic_css = SP_EA_Front_Scripts::load_dynamic_style( $post_id, $shortcode_data );
+			echo '<style>' . $ea_dynamic_css['dynamic_css'] . '</style>';
+		}
+		// Update options if the existing shortcode id option not found.
+		SP_EA_Front_Scripts::easy_accordion_update_options( $post_id, $get_page_data );
 		self::sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title );
 		return ob_get_clean();
+	}
+	/**
+	 * Delete page shortcode ids array option on save
+	 *
+	 * @param  int $post_ID current post id.
+	 * @return void
+	 */
+	public function delete_page_accordion_option_on_save( $post_ID ) {
+		if ( is_multisite() ) {
+			$option_key = 'easy_accordion_page_id' . get_current_blog_id() . $post_ID;
+			if ( get_site_option( $option_key ) ) {
+				delete_site_option( $option_key );
+			}
+		} else {
+			if ( get_option( 'easy_accordion_page_id' . $post_ID ) ) {
+				delete_option( 'easy_accordion_page_id' . $post_ID );
+			}
+		}
+
 	}
 }
 new Easy_Accordion_Free_Shortcode();

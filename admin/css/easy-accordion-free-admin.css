@@ -74,9 +74,19 @@
     overflow: hidden;
   }
 
-  .sp-easy-accordion .ea-body p{
+  .sp-easy-accordion .ea-body :is(p, li, div){
       font-size: 16px;
       line-height: 24px;
+  }
+  .sp-easy-accordion .ea-body ul, .sp-easy-accordion .ea-body ol {
+	margin-block-start: 1em;
+	margin-block-end: 1em;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+	padding-inline-start: 40px;
+  }
+  .sp-easy-accordion .ea-body ul{
+	list-style: disc;
   }
 
   #sp_eap_live_preview .handle-order-higher,

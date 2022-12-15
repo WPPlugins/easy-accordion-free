@@ -240,12 +240,6 @@ SP_EAP::createSection(
 				'default'  => false,
 			),
 			array(
-				'id'      => 'eap_nofollow_link',
-				'type'    => 'checkbox',
-				'title'   => __( 'Add rel="nofollow" to Link', 'easy-accordion-free' ),
-				'default' => false,
-			),
-			array(
 				'id'              => 'eap_accordion_fillspace_height',
 				'type'            => 'spacing',
 				'title'           => __( 'Maximum Height', 'easy-accordion-free' ),
@@ -264,6 +258,22 @@ SP_EAP::createSection(
 					'min' => 50,
 				),
 				'dependency'      => array( 'eap_accordion_fillspace', '==', 'true' ),
+			),
+			array(
+				'id'      => 'eap_nofollow_link',
+				'type'    => 'checkbox',
+				'title'   => __( 'Add rel="nofollow" to Link', 'easy-accordion-free' ),
+				'default' => false,
+			),
+			array(
+				'id'         => 'eap_scroll_to_active_item',
+				'type'       => 'switcher',
+				'title'      => __( 'Scroll to Active Item', 'easy-accordion-free' ),
+				'subtitle'   => __( 'Enable/Disable this option to scroll to  active accordion item.', 'easy-accordion-free' ),
+				'text_on'    => __( 'Enabled', 'easy-accordion-free' ),
+				'text_off'   => __( 'Disabled', 'easy-accordion-free' ),
+				'text_width' => 94,
+				'default'    => false,
 			),
 			array(
 				'id'         => 'eap_schema_markup',
@@ -596,7 +606,7 @@ SP_EAP::createSection(
 			array(
 				'type'    => 'notice',
 				'class'   => 'only_pro_notice',
-				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description, Animation, Ajax Pagination</b>, https://shapedplugin.com/easy-accordion/pricing/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
+				'content' => __( 'To unlock the more settings for <b>Accordion Item Title & Description, Animation, Ajax Pagination</b>, <a href="https://shapedplugin.com/easy-accordion/pricing/?ref=1" target="_blank"><b>Upgrade To Pro!</b></a>', 'easy-accordion-free' ),
 			),
 			array(
 				'type'    => 'subheading',

@@ -1,10 +1,9 @@
-=== Easy Accordion - Best Accordion FAQ Plugin for WordPress ===
+﻿=== Easy Accordion - Best Accordion FAQ Plugin for WordPress ===
 Contributors: shapedplugin, khalilu, rubel_miah, shamimmiashuhagh
-Donate link: https://shapedplugin.com/donate
 Tags: accordion, accordions, accordion faq, vertical accordion, faq, faqs, faq widget, accordion widget, accordion menu, wordpress faq plugin, easy accordion, premium accordion, bootstrap accordion, horizontal accordion, responsive accordion, accordion jquery, css3 accordion, accordion shortcode, collapsible content, toggle, toggle accordion, wordpress accordion plugin, wordpress accordion, bootstrap collapse, post accordion, post faq, custom post accordion, accordion grid, accordion bar, product faq, woocommerce product accordion, woocommerce accordion, wordpress post accordion, content hide, hidden content, expand content
 Requires at least: 4.3
 Tested up to: 6.1.1
-Stable tag: 2.1.19
+Stable tag: 2.1.20
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -262,6 +261,16 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.1.20 - Dec 09, 2022 =
+* New: The Scroll to Active Item option added.
+* New: A hook 'eap_offset_to_scroll' added to modify offset as per need.
+* Improved: Load Stylesheets in the header based on shortcodes on the page.
+* Improved: SVG preloading icon has been added as a pre-loader image.
+* Fix: In preview, ul li tags do not show with bullet points as frontend.
+* Fix: Few styling issues with the plugin admin panel for the RTL site.
+* Tested: WordPress 6.1.1 compatibility.
+* Tested: Compatibility with the ‘Youtube Embed Plus‘ plugin.
 
 = 2.1.19 - Oct 14, 2022 =
 * Fix: PHP 5.6 compatibility issue.

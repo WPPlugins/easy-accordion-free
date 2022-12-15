@@ -6,6 +6,8 @@
 		var ea_active = _this.data('ea-active');
 		var ea_mode = _this.data('ea-mode');
 		var preloader = _this.data('preloader');
+		var scroll_active_item = _this.data('scroll-active-item'),
+			offset_to_scroll = _this.data('offset-to-scroll');
 		if (ea_mode === 'vertical') {
 			if (ea_active === 'ea-click') {
 				$("#" + accordion_id).each(function () {
@@ -56,6 +58,16 @@
 		if ($("#" + accordion_id + ' .wp-easy-accordion-iframe-container').length <= 1) {
 			$("#" + accordion_id + ' iframe').addClass('wp-ea-iframe').wrap("<div class='wp-easy-accordion-iframe-container'></div>");
 		}
-
+		// Scroll to active item scripts.
+		if (scroll_active_item) {
+			$("#" + accordion_id + ' .sp-collapse').on('show.bs.spcollapse', function (e) {
+				var $panel = $(this).closest('.ea-card');
+				setTimeout(function (e) {
+					$('html,body').animate({
+						scrollTop: $panel.offset().top - offset_to_scroll
+					}, 500);
+				}, 500)
+			});
+		}
 	});
 })(jQuery);

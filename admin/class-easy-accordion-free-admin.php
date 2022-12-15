@@ -50,9 +50,12 @@ class Easy_Accordion_Free_Admin {
 		$current_screen        = get_current_screen();
 		$the_current_post_type = $current_screen->post_type;
 		if ( 'sp_easy_accordion' === $the_current_post_type ) {
-			wp_enqueue_style( 'font-awesome', esc_url( SP_EA_URL . 'public/assets/css/font-awesome.min.css' ), array(), SP_EA_VERSION, 'all' );
+			wp_enqueue_style( 'sp-ea-font-awesome' );
+			wp_enqueue_style( 'sp-ea-style' );
+
+			wp_enqueue_script( 'sp-ea-accordion-js' );
 		}
-		wp_enqueue_style( SP_PLUGIN_NAME . 'admin', esc_url( SP_EA_URL . 'admin/css/easy-accordion-free-admin.min.css' ), array(), SP_EA_VERSION, 'all' );
+		wp_enqueue_style( 'sp-ea-style-admin' );
 	}
 
 	/**
