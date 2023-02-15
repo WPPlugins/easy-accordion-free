@@ -258,7 +258,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 		/**
 		 * Add metabox content.
 		 *
-		 * @param array  $post post.
+		 * @param object $post post.
 		 * @param string $callback callback function.
 		 */
 		public function add_meta_box_content( $post, $callback ) {
@@ -348,7 +348,7 @@ if ( ! class_exists( 'SP_EAP_Metabox' ) ) {
 
 			echo '</div>';
 
-			echo '<a class="btn btn-success" id="sp__eap-show-preview" data-id="' . $post->ID . '"href=""> <i class="fa fa-eye" aria-hidden="true"></i> Show Preview</a>';
+			echo '<a class="btn btn-success" id="sp__eap-show-preview" data-id="' . esc_attr( $post->ID ) . '"href=""> <i class="fa fa-eye" aria-hidden="true"></i> Show Preview</a>';
 
 			echo '<div class="clear"></div>';
 

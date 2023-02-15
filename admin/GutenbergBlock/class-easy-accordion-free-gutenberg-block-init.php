@@ -159,7 +159,7 @@ if ( ! class_exists( 'Easy_Accordion_Free_Gutenberg_Block_Init' ) ) {
 
 			$class_name = '';
 			if ( ! empty( $attributes['className'] ) ) {
-				$class_name = 'class="' . $attributes['className'] . '"';
+				$class_name = 'class="' . esc_attr( $attributes['className'] ) . '"';
 			}
 
 			if ( ! $attributes['is_admin'] ) {

@@ -11,10 +11,6 @@
 
 /**
  * The admin preview.
- *
- * @package    Easy_Accordion_Free
- * @subpackage Easy_Accordion_Free/admin
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Easy_Accordion_Free_Preview {
 	/**

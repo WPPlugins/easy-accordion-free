@@ -160,11 +160,11 @@ class Easy_Accordion_Free_Shortcode {
 	 * @return array
 	 */
 	public function sp_easy_accordion_shortcode( $attributes, $content = null ) {
-		if ( empty( $attributes['id'] ) || ( get_post_status( $attributes['id'] ) === 'trash' ) ) {
+		if ( empty( $attributes['id'] ) || ( get_post_status( $attributes['id'] ) === 'trash' ) || 'sp_easy_accordion' !== get_post_type( $attributes['id'] ) ) {
 			return;
 		}
 
-		$post_id = intval( $attributes['id'] );
+		$post_id = esc_attr( intval( $attributes['id'] ) );
 
 		// Content Accordion.
 		$upload_data        = get_post_meta( $post_id, 'sp_eap_upload_options', true );
