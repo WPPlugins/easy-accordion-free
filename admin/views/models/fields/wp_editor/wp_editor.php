@@ -77,6 +77,7 @@ if ( ! class_exists( 'SP_EAP_Field_wp_editor' ) ) {
 				'allowfullscreen' => array(),
 				'title'           => array(),
 				'alt'             => array(),
+				'class'           => array(),
 			);
 			$allowed_tags['style']  = array();
 

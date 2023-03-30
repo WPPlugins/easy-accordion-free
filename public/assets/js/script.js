@@ -56,7 +56,7 @@
 		}
 
 		if ($("#" + accordion_id + ' .wp-easy-accordion-iframe-container').length <= 1) {
-			$("#" + accordion_id + ' iframe').addClass('wp-ea-iframe').wrap("<div class='wp-easy-accordion-iframe-container'></div>");
+			$("#" + accordion_id + ' iframe:not(.skip)').addClass('wp-ea-iframe').wrap("<div class='wp-easy-accordion-iframe-container'></div>");
 		}
 		// Scroll to active item scripts.
 		if (scroll_active_item) {
