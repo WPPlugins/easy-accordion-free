@@ -30,6 +30,8 @@ class Easy_Accordion_Free_Updates {
 		'2.0.6'  => 'updates/update-2.0.6.php',
 		'2.0.7'  => 'updates/update-2.0.7.php',
 		'2.1.14' => 'updates/update-2.1.14.php',
+		'2.3.0'  => 'updates/update-2.3.0.php',
+		'3.0.0'  => 'updates/update-3.0.0.php',
 	);
 
 	/**
@@ -63,7 +65,7 @@ class Easy_Accordion_Free_Updates {
 			update_option( 'easy_accordion_free_first_version', SP_EA_VERSION );
 		}
 		if ( false === $activation_date ) {
-			update_option( 'easy_accordion_free_activation_date', current_time( 'timestamp' ) );
+			update_option( 'easy_accordion_free_activation_date', time() );
 		}
 
 		if ( version_compare( $installed_version, SP_EA_VERSION, '<' ) ) {
@@ -106,8 +108,6 @@ class Easy_Accordion_Free_Updates {
 		}
 
 		update_option( 'easy_accordion_free_version', SP_EA_VERSION );
-
 	}
-
 }
 new Easy_Accordion_Free_Updates();

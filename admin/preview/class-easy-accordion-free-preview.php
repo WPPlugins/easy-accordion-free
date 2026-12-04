@@ -9,6 +9,10 @@
  * @subpackage Easy_Accordion_Free/admin
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 /**
  * The admin preview.
  */
@@ -30,7 +34,6 @@ class Easy_Accordion_Free_Preview {
 	private function easy_accordion_preview_action() {
 		// admin Preview.
 		add_action( 'wp_ajax_sp_eap_preview_meta_box', array( $this, 'sp_eap_backend_preview' ) );
-
 	}
 
 	/**
@@ -39,6 +42,11 @@ class Easy_Accordion_Free_Preview {
 	 * @since 2.2.5
 	 */
 	public function sp_eap_backend_preview() {
+		$capability = apply_filters( 'sp_easy_accordion_ui_permission', 'manage_options' );
+		if ( ! current_user_can( $capability ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have permission to perform this action.', 'easy-accordion-free' ) ) );
+		}
+
 		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'eapro_metabox_nonce' ) ) {
 			return;
@@ -57,15 +65,10 @@ class Easy_Accordion_Free_Preview {
 		$main_section_title = $setting['post_title'];
 
 		$ea_dynamic_css = SP_EA_Front_Scripts::load_dynamic_style( $post_id, $shortcode_data );
-		echo '<style>' . $ea_dynamic_css['dynamic_css'] . '</style>';
+		echo '<style>' . $ea_dynamic_css['dynamic_css'] . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-		Easy_Accordion_Free_Shortcode::sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title );
-		?>
-		<script src="<?php echo esc_url( SP_EA_URL . 'public/assets/js/collapse.min.js' ); ?>" ></script>
-		<script src="<?php echo esc_url( SP_EA_URL . 'public/assets/js/script.min.js' ); ?>" ></script>
-		<?php
+		SP_EAP_FRONTEND::sp_eap_html_show( $post_id, $upload_data, $shortcode_data, $main_section_title );
 		die();
 	}
-
 }
 new Easy_Accordion_Free_Preview();

@@ -96,7 +96,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 			add_action( 'switch_theme', array( 'SP_EAP', 'setup' ) );
 			add_action( 'admin_enqueue_scripts', array( 'SP_EAP', 'add_admin_enqueue_scripts' ), 20 );
 			add_action( 'admin_head', array( 'SP_EAP', 'add_admin_head_css' ), 99 );
-
 		}
 
 		/**
@@ -105,6 +104,13 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 		 * @return void
 		 */
 		public static function setup() {
+			// Include plugin meta field config file.
+			self::include_plugin_file( 'configs/option-config.php' );
+			self::include_plugin_file( 'configs/metabox-config.php' );
+			// load tools if module active.
+			// if ( self::eap_manage_module_settings( 'eap_tools' ) ) {
+			// 	self::include_plugin_file( 'configs/tools-config.php' );
+			// }
 
 			// setup options.
 			$params = array();
@@ -137,15 +143,12 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 						$params['args']       = $value;
 						$params['sections']   = self::$args['sections'][ $key ];
 						self::$inited[ $key ] = true;
-
 						SP_EAP_Metabox::instance( $key, $params );
-
 					}
 				}
 			}
 
 			do_action( 'eapro_loaded' );
-
 		}
 
 		/**
@@ -193,7 +196,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 		public static function constants() {
 
 			// we need this path-finder code for set URL of framework.
-			$dirname        = wp_normalize_path( dirname( dirname( __FILE__ ) ) );
+			$dirname        = wp_normalize_path( dirname( __DIR__ ) );
 			$theme_dir      = wp_normalize_path( get_parent_theme_file_path() );
 			$plugin_dir     = wp_normalize_path( WP_PLUGIN_DIR );
 			$located_plugin = ( preg_match( '#' . self::sanitize_dirname( $plugin_dir ) . '#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
@@ -205,7 +208,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 			self::$dir = $dirname;
 			self::$url = $directory_uri . $foldername;
-
 		}
 
 		/**
@@ -250,7 +252,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 				return self::$dir . '/' . $file;
 
 			}
-
 		}
 
 		/**
@@ -300,7 +301,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 			self::include_plugin_file( 'classes/fields.class.php' );
 			self::include_plugin_file( 'classes/options.class.php' );
 			self::include_plugin_file( 'classes/metabox.class.php' );
-
 		}
 
 		/**
@@ -344,7 +344,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 					}
 				}
 			}
-
 		}
 
 		/**
@@ -357,7 +356,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 			$current_screen        = get_current_screen();
 			$the_current_post_type = $current_screen->post_type;
-			if ( 'sp_easy_accordion' === $the_current_post_type ) {
+			if ( 'sp_easy_accordion' === $the_current_post_type || in_array( $hook, array( 'sp_easy_accordion_page_eap_form', 'sp_easy_accordion_page_eap_tools', 'sp_easy_accordion_page_eap_settings', 'sp_easy_accordion_page_eap_analytics' ), true ) ) {
 
 				// check for developer mode.
 				$min = ( apply_filters( 'eapro_dev_mode', false ) || WP_DEBUG ) ? '' : '.min';
@@ -369,13 +368,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 				wp_enqueue_style( 'wp-color-picker' );
 				wp_enqueue_script( 'wp-color-picker' );
 
-				// font awesome 4 and 5.
-				if ( apply_filters( 'eapro_fa4', false ) ) {
-					wp_enqueue_style( 'eapro-fa', SP_EA_URL . 'public/assets/css/font-awesome' . $min . '.css', array(), SP_EA_VERSION, 'all' );
-				} else {
-					wp_enqueue_style( 'eapro-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all' . $min . '.css', array(), SP_EA_VERSION, 'all' );
-					wp_enqueue_style( 'eapro-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/v4-shims' . $min . '.css', array(), SP_EA_VERSION, 'all' );
-				}
+				wp_enqueue_style( 'eapro-font-awesome-icons', self::include_plugin_url( 'assets/css/font-awesome.min.css' ), array(), self::$version, 'all' );
 
 				// framework core styles.
 				wp_enqueue_style( 'eapro', self::include_plugin_url( 'assets/css/eapro' . $min . '.css' ), array(), SP_EA_VERSION, 'all' );
@@ -393,6 +386,10 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 					'eapro',
 					'eapro_vars',
 					array(
+						'previewJS'     => array(
+							'collapse' => esc_url( SP_EA_URL . 'public/assets/js/collapse' . $min . '.js' ),
+							'script'   => esc_url( SP_EA_URL . 'public/assets/js/script' . $min . '.js' ),
+						),
 						'pluginsUrl'    => SP_EA_URL,
 						'color_palette' => apply_filters( 'eapro_color_palette', array() ),
 						'i18n'          => array(
@@ -401,7 +398,7 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 							'reset_notification'  => esc_html__( 'Restoring options.', 'easy-accordion-free' ),
 							'import_notification' => esc_html__( 'Importing options.', 'easy-accordion-free' ),
 
-							// chosen localize.
+							/* translators: %s: modify typing text. */
 							'typing_text'         => esc_html__( 'Please enter %s or more characters', 'easy-accordion-free' ),
 							'searching_text'      => esc_html__( 'Searching...', 'easy-accordion-free' ),
 							'no_results_text'     => esc_html__( 'No results match', 'easy-accordion-free' ),
@@ -430,7 +427,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 				do_action( 'eapro_enqueue' );
 			}
-
 		}
 
 		/**
@@ -465,7 +461,6 @@ if ( ! class_exists( 'SP_EAP' ) ) {
         </style>';
 
 			}
-
 		}
 
 		/**
@@ -485,7 +480,8 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 
 				$field_type = $field['type'];
 
-				$field            = array();
+				$field = array();
+				/* translators: %s: modify field type. */
 				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'easy-accordion-free' ), '<strong>' . $field_type . '</strong>' );
 				$field['type']    = 'notice';
 				$field['style']   = 'danger';
@@ -537,9 +533,9 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 				}
 
 				if ( ! empty( $field['title'] ) ) {
-					$title_help = ( ! empty( $field['title_help'] ) ) ? '<div class="eapro-help eapro-title-help"><span class="eapro-help-text">' . wp_kses_post( $field['title_help'] ) . '</span><i class="fa fa-question-circle"></i></div>' : '';
+					$title_info = ( ! empty( $field['title_info'] ) ) ? '<span class="eapro-help title-info"><div class="eapro-help-text">' . wp_kses_post( $field['title_info'] ) . '</div><span class="tooltip-icon"><img src="' . self::include_plugin_url( 'assets/images/info.svg' ) . '"></span></span>' : '';
 					echo '<div class="eapro-title">';
-					echo '<h4>' . wp_kses_post( $field['title'] ) . '</h4>' . wp_kses_post( $title_help );
+					echo '<h4>' . wp_kses_post( $field['title'] . $title_info ) . '</h4>';
 					echo ( ! empty( $field['subtitle'] ) ) ? '<div class="eapro-text-subtitle">' . wp_kses_post( $field['subtitle'] ) . '</div>' : '';
 					echo '</div>';
 				}
@@ -566,9 +562,18 @@ if ( ! class_exists( 'SP_EAP' ) ) {
 			echo ( ! empty( $field['title'] ) || ! empty( $field['fancy_title'] ) ) ? '</div>' : '';
 			echo '<div class="clear"></div>';
 			echo '</div>';
-
 		}
-
+		/**
+		 * Method eap_manage_module_settings.
+		 *
+		 * @param string $module_name is module name.
+		 * @return boolean
+		 */
+		public static function eap_manage_module_settings( $module_name ) {
+			$settings  = get_option( 'sp_eap_dashboard_settings', array() );
+			$is_active = isset( $settings['modules'][ $module_name ] ) ? $settings['modules'][ $module_name ]['is_active'] : true;
+			return $is_active;
+		}
 	}
 
 	SP_EAP::init();

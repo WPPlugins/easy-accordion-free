@@ -21,6 +21,11 @@ if ( ! function_exists( 'eapro_import_ajax' ) ) {
 	 * @version 1.0.0
 	 */
 	function eapro_import_ajax() {
+		$capability = apply_filters( 'sp_easy_accordion_ui_permission', 'manage_options' );
+
+		if ( ! current_user_can( $capability ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'easy-accordion-free' ) ) );
+		}
 
 		$nonce  = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		$unique = ( ! empty( $_POST['unique'] ) ) ? sanitize_text_field( wp_unslash( $_POST['unique'] ) ) : '';
@@ -34,6 +39,19 @@ if ( ! function_exists( 'eapro_import_ajax' ) ) {
 			wp_send_json_error( array( 'error' => esc_html__( 'Error: Options unique id could not valid.', 'easy-accordion-free' ) ) );
 		}
 
+		// Only the framework's own option keys may be written.
+		$allowed_uniques = apply_filters(
+			'eapro_allowed_option_uniques',
+			array_merge(
+				array( 'sp_eap_tools' ),
+				( class_exists( 'SP_EAP' ) && isset( SP_EAP::$args['options'] ) ) ? array_keys( (array) SP_EAP::$args['options'] ) : array()
+			)
+		);
+
+		if ( ! in_array( $unique, $allowed_uniques, true ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Error: Options unique id could not valid.', 'easy-accordion-free' ) ) );
+		}
+
 		if ( empty( $data ) || ! is_array( $data ) ) {
 			wp_send_json_error( array( 'error' => esc_html__( 'Error: Import data could not valid.', 'easy-accordion-free' ) ) );
 		}
@@ -42,7 +60,6 @@ if ( ! function_exists( 'eapro_import_ajax' ) ) {
 		update_option( $unique, $data );
 
 		wp_send_json_success();
-
 	}
 	add_action( 'wp_ajax_eapro-import', 'eapro_import_ajax' );
 }
@@ -57,6 +74,11 @@ if ( ! function_exists( 'eapro_reset_ajax' ) ) {
 	 * @version 1.0.0
 	 */
 	function eapro_reset_ajax() {
+		$capability = apply_filters( 'sp_easy_accordion_ui_permission', 'manage_options' );
+
+		if ( ! current_user_can( $capability ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'easy-accordion-free' ) ) );
+		}
 
 		$nonce  = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		$unique = ( ! empty( $_POST['unique'] ) ) ? sanitize_text_field( wp_unslash( $_POST['unique'] ) ) : '';
@@ -65,11 +87,23 @@ if ( ! function_exists( 'eapro_reset_ajax' ) ) {
 			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'easy-accordion-free' ) ) );
 		}
 
+		// Only the framework's own option keys may be deleted.
+		$allowed_uniques = apply_filters(
+			'eapro_allowed_option_uniques',
+			array_merge(
+				array( 'sp_eap_tools' ),
+				( class_exists( 'SP_EAP' ) && isset( SP_EAP::$args['options'] ) ) ? array_keys( (array) SP_EAP::$args['options'] ) : array()
+			)
+		);
+
+		if ( ! in_array( $unique, $allowed_uniques, true ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Error: Options unique id could not valid.', 'easy-accordion-free' ) ) );
+		}
+
 		// Success.
 		delete_option( $unique );
 
 		wp_send_json_success();
-
 	}
 	add_action( 'wp_ajax_eapro-reset', 'eapro_reset_ajax' );
 }
@@ -107,7 +141,6 @@ if ( ! function_exists( 'eapro_chosen_ajax' ) ) {
 		$options = SP_EAP_Fields::field_data( $type, $term, $query );
 
 		wp_send_json_success( $options );
-
 	}
 	add_action( 'wp_ajax_eapro-chosen', 'eapro_chosen_ajax' );
 }
